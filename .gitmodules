@@ -1,0 +1,3 @@
+[submodule "skills/ordinotarum"]
+	path = skills/ordinotarum
+	url = https://github.com/ursa-minor-alkaid/OrdiNotarum.git
