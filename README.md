@@ -17,7 +17,7 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 | Skill | Purpose | Entry point |
 |---|---|---|
 | OrdiNotarum | General note organization: extraction, denoising, standardization, merging, enrichment, export | `skills/ordinotarum/SKILL.md` |
-| TexturaNexus | Project structure: PARA-based structure checks, clustering, conservative deduplication, AI long-text compression, file tracking | `skills/texturanexus/SKILL.md` |
+| TexturaNexus | Project structure: PARA-based structure checks, clustering, AI long-text compression, file tracking | `skills/texturanexus/SKILL.md` |
 
 ## Layout
 

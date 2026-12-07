@@ -17,7 +17,7 @@
 | 技能 | 用途 | 入口 |
 |---|---|---|
 | OrdiNotarum | 通用笔记整理：提取、去噪、规范化、合并、补充、导出 | `skills/ordinotarum/SKILL.md` |
-| TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、保守去重、AI 长文本压缩、文件追踪 | `skills/texturanexus/SKILL.md` |
+| TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、AI 长文本压缩、文件追踪 | `skills/texturanexus/SKILL.md` |
 
 ## 目录
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.0.3] - 2026-12-07
+
+### Changed
+
+- 更新 TexturaNexus 子模块至 0.6.0。
+
+### Removed
+
+- 移除 TexturaNexus 的内容去重（prune）功能，删除 `references/texturanexus-prune.md`，并清理技能入口、约束、功能表与交叉引用。
+- 插件描述与技能清单不再包含去重相关表述。
+
 ## [0.0.2] - 2026-12-07
 
 ### Added
