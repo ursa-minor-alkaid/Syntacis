@@ -1,14 +1,14 @@
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.0.4" src="https://img.shields.io/badge/version-0.0.4-3fb950">
-  <img alt="2 skills" src="https://img.shields.io/badge/skills-2-8957e5">
+  <img alt="version 0.0.5" src="https://img.shields.io/badge/version-0.0.5-3fb950">
+  <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
 </p>
 
 <h1 align="center">Syntacis</h1>
 
 <p align="center"><a href="README.md">English</a> | 简体中文</p>
 
-按 Agent Plugins 1.0 布局组织的笔记与项目结构整理插件。当前包含 OrdiNotarum 与 TexturaNexus 两个技能，均以 Git 子模块方式纳入，保留独立仓库与完整历史。
+按 Agent Plugins 1.0 布局组织的笔记与项目结构整理插件。当前包含 OrdiNotarum、TexturaNexus 与 NovaCodium 三个技能：前两者以 Git 子模块方式纳入，保留独立仓库与完整历史；NovaCodium 直接置于本仓库的 `skills/` 目录。
 
 ## 组件
 
@@ -16,8 +16,9 @@
 
 | 技能 | 用途 | 入口 |
 |---|---|---|
-| OrdiNotarum | 通用笔记整理：提取、去噪、规范化、合并、补充、导出 | `skills/ordinotarum/SKILL.md` |
+| OrdiNotarum | 通用笔记整理：提取、去噪、规范化、合并、导出 | `skills/ordinotarum/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、AI 长文本压缩、图片引用格式化、文件追踪 | `skills/texturanexus/SKILL.md` |
+| NovaCodium | 笔记内容加工：略写与缩写补充完善、笔记逻辑调整 | `skills/novacodium/SKILL.md` |
 
 ## 目录
 
@@ -31,10 +32,13 @@ Syntacis/
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── local/            # 已忽略
-│   └── texturanexus/         # Git 子模块
+│   ├── texturanexus/         # Git 子模块
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   └── local/            # 已忽略
+│   └── novacodium/           # 本仓库目录
 │       ├── SKILL.md
-│       ├── references/
-│       └── local/            # 已忽略
+│       └── references/
 ├── README.md
 ├── README.zh-CN.md
 ├── CHANGELOG.md
@@ -57,3 +61,4 @@ Syntacis/
 - `md2docx.py`：python-docx、markdown-it-py
 - `mineru_api.py`：仅标准库；需要环境变量 `MINERU_API_TOKEN`
 - TexturaNexus：无额外运行时依赖。
+- NovaCodium：无额外运行时依赖。

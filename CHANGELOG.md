@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.0.5] - 2026-12-07
+
+### Added
+
+- 新增 NovaCodium 技能（`skills/novacodium`），直接置于本仓库，包含补充完善（enrich）与逻辑调整（cohere）两个功能。
+- 原 OrdiNotarum 的补充完善功能迁入 NovaCodium，规范文件为 `references/novacodium-enrich.md`，约束不变（原有内容零改动、新增内容淡粉色高亮）。
+- 新增笔记逻辑调整功能（cohere）：诊断逻辑断裂、补齐承接与铺垫、调整结构与列表形态，允许改写与调序；新增内容仍用淡粉色高亮，所有删除须逐条汇报。
+
+### Changed
+
+- 更新 OrdiNotarum 子模块至 2.1.0：移除补充完善功能，功能编号重排为 1–5，并补充指向 NovaCodium 的分工说明。
+- 更新 TexturaNexus 子模块至 0.7.1：修正 `ordinote-organizer` 等旧技能名引用，补充完善与逻辑调整指向 NovaCodium。
+- 插件描述与双语 README 同步 NovaCodium，技能数量更新为 3。
+
+### Removed
+
+- `commands/ParaSmooth.md` 与 `commands/EnrichEnhancer.md` 已整合为 NovaCodium 的逻辑调整功能（cohere），不再作为独立命令保留。
+- OrdiNotarum 移除 `references/ordinotarum-enrich.md` 与对应的技能入口、功能表与工作流节点。
+
 ## [0.0.4] - 2026-12-07
 
 ### Added
