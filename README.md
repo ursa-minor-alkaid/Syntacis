@@ -1,14 +1,14 @@
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.0.1" src="https://img.shields.io/badge/version-0.0.1-3fb950">
-  <img alt="1 skill" src="https://img.shields.io/badge/skills-1-8957e5">
+  <img alt="version 0.0.2" src="https://img.shields.io/badge/version-0.0.2-3fb950">
+  <img alt="2 skills" src="https://img.shields.io/badge/skills-2-8957e5">
 </p>
 
 <h1 align="center">Syntacis</h1>
 
 <p align="center">English | <a href="README.zh-CN.md">简体中文</a></p>
 
-A note-organization plugin organized around the Agent Plugins 1.0 layout. One skill, OrdiNotarum, is included as a Git submodule so it keeps its own repository and full history.
+A note and project-structure plugin organized around the Agent Plugins 1.0 layout. Two skills, OrdiNotarum and TexturaNexus, are included as Git submodules so each keeps its own repository and full history.
 
 ## Components
 
@@ -17,6 +17,7 @@ A note-organization plugin organized around the Agent Plugins 1.0 layout. One sk
 | Skill | Purpose | Entry point |
 |---|---|---|
 | OrdiNotarum | General note organization: extraction, denoising, standardization, merging, enrichment, export | `skills/ordinotarum/SKILL.md` |
+| TexturaNexus | Project structure: PARA-based structure checks, clustering, conservative deduplication, AI long-text compression, file tracking | `skills/texturanexus/SKILL.md` |
 
 ## Layout
 
@@ -25,10 +26,14 @@ Syntacis/
 ├── plugin.json
 ├── .gitmodules
 ├── skills/
-│   └── ordinotarum/          # Git submodule
+│   ├── ordinotarum/          # Git submodule
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   ├── scripts/
+│   │   └── local/            # ignored
+│   └── texturanexus/         # Git submodule
 │       ├── SKILL.md
 │       ├── references/
-│       ├── scripts/
 │       └── local/            # ignored
 ├── README.md
 ├── README.zh-CN.md
@@ -41,7 +46,7 @@ Syntacis/
 - Clone with submodules: `git clone --recurse-submodules https://github.com/ursa-minor-alkaid/Syntacis.git`
 - Existing clone: `git submodule update --init --recursive`
 - Client loading: read `plugin.json` at the root, scan direct subdirectories of `skills/`, and treat every directory containing `SKILL.md` as a skill.
-- Updating the submodule: commit and push inside `skills/ordinotarum`, then run `git add skills/ordinotarum` in this repository and commit the updated gitlink.
+- Updating a submodule: commit and push inside `skills/<skill>`, then run `git add skills/<skill>` in this repository and commit the updated gitlink.
 - Distribution: GitHub source archives do not include submodule contents. Build release packages from a worktree with initialized submodules.
 
 ## Dependencies
@@ -51,5 +56,4 @@ Syntacis/
 - `md2pdf.py`: markdown-it-py, Markdown Preview Enhanced extension, Chrome or Edge
 - `md2docx.py`: python-docx, markdown-it-py
 - `mineru_api.py`: standard library only; requires the `MINERU_API_TOKEN` environment variable
-
-TexturaNexus (`textura-nexus`) and other note skills belong to the Notewright plugin and are not included here.
+- TexturaNexus: no additional runtime dependencies.

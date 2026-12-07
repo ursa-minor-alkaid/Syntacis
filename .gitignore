@@ -1,7 +1,11 @@
-# 本地工作区与缓存
+# 本地工作区与缓存，仅限插件根目录
 /local/
 /.screenshots/
 /tmp/
+
+# 子模块策略
+# skills/ 下的技能目录是独立 Git 仓库，父仓库只跟踪 .gitmodules 与 gitlink。
+# 不要新增 skills/、skills/* 或 skills/texturanexus/ 形式的忽略规则。
 
 # Python 缓存与虚拟环境
 __pycache__/
@@ -9,8 +13,9 @@ __pycache__/
 .venv/
 venv/
 
-# 打包产物
+# 打包与本地备份产物
 *.zip
+*.bundle
 
 # 凭据
 mineru_token.txt
@@ -24,5 +29,6 @@ mineru_token.txt
 Thumbs.db
 desktop.ini
 
-# 日志
+# 日志与临时文件
 *.log
+*.tmp
