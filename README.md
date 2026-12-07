@@ -1,6 +1,6 @@
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.0.2" src="https://img.shields.io/badge/version-0.0.2-3fb950">
+  <img alt="version 0.0.4" src="https://img.shields.io/badge/version-0.0.4-3fb950">
   <img alt="2 skills" src="https://img.shields.io/badge/skills-2-8957e5">
 </p>
 
@@ -17,7 +17,7 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 | Skill | Purpose | Entry point |
 |---|---|---|
 | OrdiNotarum | General note organization: extraction, denoising, standardization, merging, enrichment, export | `skills/ordinotarum/SKILL.md` |
-| TexturaNexus | Project structure: PARA-based structure checks, clustering, AI long-text compression, file tracking | `skills/texturanexus/SKILL.md` |
+| TexturaNexus | Project structure: PARA-based structure checks, clustering, AI long-text compression, image reference formatting, file tracking | `skills/texturanexus/SKILL.md` |
 
 ## Layout
 

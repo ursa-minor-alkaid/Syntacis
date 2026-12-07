@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.0.4] - 2026-12-07
+
+### Added
+
+- TexturaNexus 新增图片格式化（imgformat）功能：归档图片与 svg、按出现顺序重命名，并统一改写为 `<img>` 引用。
+
+### Changed
+
+- 更新 TexturaNexus 子模块至 0.7.0。
+
+### Removed
+
+- `commands/ImgFormat.md` 已迁移为 TexturaNexus 的 imgformat 功能，不再作为独立命令保留。
+
 ## [0.0.3] - 2026-12-07
 
 ### Changed

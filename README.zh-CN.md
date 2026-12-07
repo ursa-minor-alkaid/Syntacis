@@ -1,6 +1,6 @@
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.0.2" src="https://img.shields.io/badge/version-0.0.2-3fb950">
+  <img alt="version 0.0.4" src="https://img.shields.io/badge/version-0.0.4-3fb950">
   <img alt="2 skills" src="https://img.shields.io/badge/skills-2-8957e5">
 </p>
 
@@ -17,7 +17,7 @@
 | 技能 | 用途 | 入口 |
 |---|---|---|
 | OrdiNotarum | 通用笔记整理：提取、去噪、规范化、合并、补充、导出 | `skills/ordinotarum/SKILL.md` |
-| TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、AI 长文本压缩、文件追踪 | `skills/texturanexus/SKILL.md` |
+| TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、AI 长文本压缩、图片引用格式化、文件追踪 | `skills/texturanexus/SKILL.md` |
 
 ## 目录
 
