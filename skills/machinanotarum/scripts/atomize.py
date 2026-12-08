@@ -18,10 +18,10 @@ atomize.py —— 阶段二原子化：chunks.jsonl → atoms/<序号>.jsonl
 用法
 ----
     python atomize.py --init-config atomize.toml
-    python atomize.py chunks/chunks.jsonl --config atomize.toml --atoms-dir atoms
-    python atomize.py chunks/chunks.jsonl --config atomize.toml --atoms-dir atoms --limit 5
-    python atomize.py chunks/chunks.jsonl --config atomize.toml --retry validation/retry.jsonl
-    python atomize.py chunks/chunks.jsonl --config atomize.toml --validate-cmd "python validate_cards.py ..."
+    python atomize.py ai/machina/chunks/chunks.jsonl --config atomize.toml
+    python atomize.py ai/machina/chunks/chunks.jsonl --config atomize.toml --limit 5
+    python atomize.py ai/machina/chunks/chunks.jsonl --config atomize.toml --retry ai/machina/validation/retry.jsonl
+    python atomize.py ai/machina/chunks/chunks.jsonl --config atomize.toml --validate-cmd "python validate_cards.py ..."
 
 退出码：0 = 全部成功；1 = 有失败块或校验 ERROR 未归零；2 = 输入/配置/依赖问题。
 """
@@ -86,10 +86,10 @@ DEFAULT_CONFIG: dict = {
         "output_per_mtok": 0.0,
     },
     "output": {
-        "dir": "atomize",
+        "dir": "ai/machina/atomize",
         "cache": "atomize_cache.jsonl",
         "report": "atomize-report.txt",
-        "atoms_dir": "atoms",
+        "atoms_dir": "ai/machina/atoms",
         "full_dir": "",
     },
 }
@@ -137,10 +137,10 @@ output_per_mtok = 0.0   # 每百万输出 Token 的单价
 
 # ───────────── 输出 ─────────────
 [output]
-dir = "atomize"                     # 账本、报告所在目录
+dir = "ai/machina/atomize"          # 账本、报告所在目录，相对当前工作目录（一般即项目根），不存在会自动新建
 cache = "atomize_cache.jsonl"       # 账本，断点续跑靠它
 report = "atomize-report.txt"
-atoms_dir = "atoms"                 # 紧凑原子目录（默认产物，一块一行）
+atoms_dir = "ai/machina/atoms"      # 紧凑原子目录（默认产物，一块一行），不存在会自动新建
 full_dir = ""                       # 可选：完整版原子目录，带 id/doc/section_path/source 等溯源字段；留空不写
 '''
 

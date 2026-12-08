@@ -27,9 +27,9 @@ chunk_notes.py —— 长笔记 → 抽取用文本块（结构感知切分）
 
 产出
 ----
-    chunks/*.md        每块一个文件（带 front matter，可直接喂给抽取提示词）
-    chunks/chunks.jsonl 同内容机器可读版，校验脚本用它回查原文
-    chunk-report.txt   统计与警告
+    ai/machina/chunks/*.md        每块一个文件（带 front matter，可直接喂给抽取提示词）
+    ai/machina/chunks/chunks.jsonl 同内容机器可读版，校验脚本用它回查原文
+    ai/machina/chunks/chunk-report.txt   统计与警告
 """
 
 from __future__ import annotations
@@ -91,7 +91,7 @@ DEFAULT_CONFIG = {
         "drop_title_date": True,       # 只有「一级标题 + 日期」的块（课程元信息）直接丢弃
     },
     "output": {
-        "dir": "chunks",
+        "dir": "ai/machina/chunks",
         "jsonl": "chunks.jsonl",
         "write_md": True,
     },
@@ -135,7 +135,7 @@ drop_title_date = true     # 只有「一级标题 + 日期」的块直接丢弃
 
 # ───────────── 输出 ─────────────
 [output]
-dir = "chunks"          # 块文件目录
+dir = "ai/machina/chunks"  # 块文件目录，相对当前工作目录（一般即项目根），不存在会自动新建
 jsonl = "chunks.jsonl"  # 机器可读索引（校验脚本靠它回查原文）
 write_md = true         # 是否同时写每块一个 .md
 """

@@ -33,7 +33,7 @@ machinanotarum/
 │   ├── atomize.py         并发原子化、账本续跑、靶向修复
 │   └── validate_cards.py  原子校验与分流
 ├── references/
-│   └── atomization.md     原子契约、字段约束、修复规则
+│   └── machinanotarum-atomize.md  原子契约、字段约束、修复规则
 ├── docs/
 │   └── atomize-接口配置教程.md
 ├── tests/
@@ -45,7 +45,7 @@ machinanotarum/
     └── validate.example.toml
 ```
 
-`references/atomization.md` 进入原子化阶段时读取。改动脚本后用 `python -m unittest discover -s "<skill>/tests" -p "test_*.py"` 验证，测试全部通过才继续跑流水线。
+`references/machinanotarum-atomize.md` 进入原子化阶段时读取。改动脚本后用 `python -m unittest discover -s "<skill>/tests" -p "test_*.py"` 验证，测试全部通过才继续跑流水线。
 
 ## 运行目录
 
@@ -61,6 +61,8 @@ machinanotarum/
 ├── atoms_full/            可选：完整版原子（带溯源字段），仅 --full-dir 时生成
 └── validation/            validate-result.json、review.md、retry.jsonl、validate-report.txt
 ```
+
+脚本自身的默认输出是当前工作目录（一般即项目根）下的 `ai/machina/chunks`、`ai/machina/atomize`、`ai/machina/atoms`、`ai/machina/validation`，目录不存在时自动新建。流水线仍按下述结构显式传路径，避免与其它批次混淆。
 
 `atoms/` 是脚本专用目录，不放手工文件。每个输入笔记对应一个 `<序号>.jsonl`；该笔记没有原子时也要产出空文件。
 
@@ -112,7 +114,7 @@ python "<skill>/scripts/atomize.py" "<run>/chunks/chunks.jsonl" `
 | `--only <chunk_id>` | 只处理指定块，可重复；配合 `--force` 做定点重抽 |
 | `--force` | 忽略账本，整批重跑 |
 | `--concurrency N` | 覆盖配置里的并发数 |
-| `--atoms-dir <dir>` | 紧凑原子输出目录，默认 `atoms` |
+| `--atoms-dir <dir>` | 紧凑原子输出目录，默认 `ai/machina/atoms` |
 | `--full-dir <dir>` | 额外写出完整版原子（带 `id`、`doc`、`section_path`、`source`），一般不需要；也可在配置 `[output] full_dir` 里设 |
 | `--dry-run` | 只打印待处理块数、序号文件与配置摘要，不调接口 |
 
@@ -126,7 +128,7 @@ python "<skill>/scripts/atomize.py" "<run>/chunks/chunks.jsonl" `
 - `atoms/` 的 `.jsonl` 文件数等于本批输入笔记数；每个文件的每行可解析。
 - 零产出块逐个核一眼：原文确实没有可拆内容（如图片、流程提示词）才继续，否则改 Prompt 后加 `--force --only <chunk_id>` 重抽该块。
 
-提示词分层、字段约束、账本语义、零产出与修复规则见 [atomization.md](references/atomization.md)。
+提示词分层、字段约束、账本语义、零产出与修复规则见 [machinanotarum-atomize.md](references/machinanotarum-atomize.md)。
 
 ### 阶段 3 校验与定向重抽
 

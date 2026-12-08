@@ -3,8 +3,8 @@
 
 # ───────────── 输入 ─────────────
 [input]
-atoms  = "atoms"                  # 原子目录，或单个 .jsonl
-chunks = "chunks/chunks.jsonl"     # chunk_notes.py 的产出，用来回查原文
+atoms  = "ai/machina/atoms"                  # 原子目录，或单个 .jsonl
+chunks = "ai/machina/chunks/chunks.jsonl"     # chunk_notes.py 的产出，用来回查原文
 cache  = ""                       # 可选：atomize_cache.jsonl，用来读取零产出原因
 glob   = ["*.jsonl", "*.json"]
 encoding = "utf-8"

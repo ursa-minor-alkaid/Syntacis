@@ -20,8 +20,8 @@ validate_cards.py —— 原子化产物校验：atoms/<序号>.jsonl → 报告
 快速开始
 --------
     python validate_cards.py --init-config validate.toml
-    python validate_cards.py atoms/ --config validate.toml --chunks chunks/chunks.jsonl
-    python validate_cards.py atoms/ --chunks chunks/chunks.jsonl --cache atomize/atomize_cache.jsonl
+    python validate_cards.py ai/machina/atoms --config validate.toml --chunks ai/machina/chunks/chunks.jsonl
+    python validate_cards.py ai/machina/atoms --chunks ai/machina/chunks/chunks.jsonl --cache ai/machina/atomize/atomize_cache.jsonl
 
 退出码：0 = 无 ERROR；1 = 有 ERROR（CI 可用）；2 = 输入/配置问题。
 """
@@ -44,8 +44,8 @@ except ModuleNotFoundError:
 
 DEFAULT_CONFIG = {
     "input": {
-        "atoms": "atoms",
-        "chunks": "chunks/chunks.jsonl",
+        "atoms": "ai/machina/atoms",
+        "chunks": "ai/machina/chunks/chunks.jsonl",
         "cache": "",
         "glob": ["*.jsonl", "*.json"],
         "encoding": "utf-8",
@@ -84,8 +84,8 @@ CONFIG_TEMPLATE = """# validate_cards 配置模板
 
 # ───────────── 输入 ─────────────
 [input]
-atoms  = "atoms"                  # 原子目录，或单个 .jsonl
-chunks = "chunks/chunks.jsonl"     # chunk_notes.py 的产出，用来回查原文
+atoms  = "ai/machina/atoms"                  # 原子目录，或单个 .jsonl
+chunks = "ai/machina/chunks/chunks.jsonl"     # chunk_notes.py 的产出，用来回查原文
 cache  = ""                       # 可选：atomize_cache.jsonl，用来读取零产出原因
 glob   = ["*.jsonl", "*.json"]
 encoding = "utf-8"
@@ -630,7 +630,8 @@ def main() -> int:
     ap.add_argument("--init-config", metavar="PATH", help="生成配置模板后退出")
     ap.add_argument("--chunks", help="chunks.jsonl 路径（回查原文用）")
     ap.add_argument("--cache", help="atomize_cache.jsonl 路径（读取零产出原因）")
-    ap.add_argument("--out-dir", default=".", help="产出目录（默认当前目录）")
+    ap.add_argument("--out-dir", default="ai/machina/validation",
+                    help="产出目录（默认 ai/machina/validation，不存在会自动新建）")
     ap.add_argument("--strict", action="store_true", help="有 WARN 也返回非零（更严）")
     ap.add_argument("--no-files", action="store_true", help="只打印，不写文件")
     args = ap.parse_args()

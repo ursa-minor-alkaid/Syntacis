@@ -36,6 +36,6 @@ drop_title_date = true     # 只有「一级标题 + 日期」的块直接丢弃
 
 # ───────────── 输出 ─────────────
 [output]
-dir = "chunks"          # 块文件目录
+dir = "ai/machina/chunks"  # 块文件目录，相对当前工作目录（一般即项目根），不存在会自动新建
 jsonl = "chunks.jsonl"  # 机器可读索引（校验脚本靠它回查原文）
 write_md = true         # 是否同时写每块一个 .md

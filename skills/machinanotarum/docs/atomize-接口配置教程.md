@@ -107,6 +107,6 @@ ERROR 必须为 0；有 ERROR 按 `validation/retry.jsonl` 定向重抽。
 | `400` 提到 `json_schema` / `response_format` | 该服务商不支持严格 Schema | `structured_mode = "json_object"` |
 | `429` / `5xx` | 并发太高或被限流 | 把 `[run] max_concurrency` 从 8 调到 3 |
 | `序号前缀冲突` | 多个 Markdown 用了同一个 `-` 前前缀 | 重命名输入文件，保证一个序号一个文件 |
-| 输出目录报错 | 路径不存在或无权限 | 先手动建好 `local/syntacis/atomize` 与 `local/syntacis/atoms` |
+| 输出目录报错 | 路径无权限或被占用 | 默认目录会自动新建，此处仍报错多半是权限问题，换一个有写权限的 `--out-dir` / `--atoms-dir` |
 
 想让报告里显示费用估算，顺手填 `[cost]` 的 `input_per_mtok` 和 `output_per_mtok`，单价按你的服务商抄。不填不影响跑，只是报告里显示 0。
