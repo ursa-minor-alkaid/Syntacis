@@ -1,14 +1,14 @@
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.0.6" src="https://img.shields.io/badge/version-0.0.6-3fb950">
-  <img alt="2 skills" src="https://img.shields.io/badge/skills-2-8957e5">
+  <img alt="version 0.0.7" src="https://img.shields.io/badge/version-0.0.7-3fb950">
+  <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
 </p>
 
 <h1 align="center">Syntacis</h1>
 
 <p align="center"><a href="README.md">English</a> | 简体中文</p>
 
-按 Agent Plugins 1.0 布局组织的笔记与项目结构整理插件。当前包含 OrdiNotarum 与 TexturaNexus 两个技能，均以 Git 子模块方式纳入，保留独立仓库与完整历史。
+按 Agent Plugins 1.0 布局组织的笔记与项目结构整理插件。当前包含 OrdiNotarum、TexturaNexus 与 MachinaNotarum 三个技能：前两者以 Git 子模块方式纳入，保留独立仓库与完整历史；MachinaNotarum 直接置于本仓库。
 
 ## 组件
 
@@ -18,6 +18,7 @@
 |---|---|---|
 | OrdiNotarum | 通用笔记整理：提取、去噪、规范化、合并、导出 | `skills/ordinotarum/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、AI 长文本压缩、图片引用格式化、文件追踪 | `skills/texturanexus/SKILL.md` |
+| MachinaNotarum | 课程笔记原子化：结构感知切块、并发抽取只含关键词与原文短句的 `{term,text}` 原子、机械原文校验与定向重抽 | `skills/machinanotarum/SKILL.md` |
 
 ## 目录
 
@@ -31,10 +32,17 @@ Syntacis/
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── local/            # 已忽略
-│   └── texturanexus/         # Git 子模块
+│   ├── texturanexus/         # Git 子模块
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   └── local/            # 已忽略
+│   └── machinanotarum/       # 直接跟踪
 │       ├── SKILL.md
+│       ├── scripts/
 │       ├── references/
-│       └── local/            # 已忽略
+│       ├── docs/
+│       ├── tests/
+│       └── assets/
 ├── README.md
 ├── README.zh-CN.md
 ├── CHANGELOG.md
@@ -57,3 +65,4 @@ Syntacis/
 - `md2docx.py`：python-docx、markdown-it-py
 - `mineru_api.py`：仅标准库；需要环境变量 `MINERU_API_TOKEN`
 - TexturaNexus：无额外运行时依赖。
+- MachinaNotarum：Python 3.11+、`pydantic`、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `atomize.toml` 的 `api_key_env` 为准）

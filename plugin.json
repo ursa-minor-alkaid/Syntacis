@@ -1,8 +1,8 @@
 {
   "name": "syntacis",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "description": "笔记与项目结构整理插件：以子模块方式纳入 OrdiNotarum 与 TexturaNexus 技能，覆盖笔记提取、规范化、导出，以及目录结构整理、压缩、文件追踪与图片引用格式化。",
+  "description": "笔记与项目结构整理插件：纳入 OrdiNotarum、TexturaNexus（Git 子模块）与 MachinaNotarum（直接跟踪）三个技能，覆盖笔记提取、规范化、导出、课程笔记原子化，以及目录结构整理、压缩、文件追踪与图片引用格式化。",
   "author": {
     "name": "Errui"
   },
@@ -12,6 +12,7 @@
     "ocr",
     "export",
     "structure",
-    "para"
+    "para",
+    "atomization"
   ]
 }

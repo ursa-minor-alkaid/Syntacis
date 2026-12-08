@@ -1,0 +1,41 @@
+# chunk_notes 配置模板
+# 常规只动 [split] 的 target_chars / overlap_ratio。
+# 块被切得太碎（多数块远小于 target）时，才动 merge_scope 与 sibling_merge_max_chars。
+
+# ───────────── 输入 ─────────────
+[input]
+glob = ["*.md", "*.txt"]      # 匹配哪些文件
+encoding = "utf-8"
+recursive = true              # 目录是否递归
+
+# ───────────── 切分 ─────────────
+[split]
+target_chars = 600      # 目标块大小（字符）。中文 600 字 ≈ 400~600 token
+max_chars = 1200        # 硬上限：单段超过它就按句子切
+overlap_ratio = 0.12    # 重叠比例（推荐 0.10~0.15）
+overlap_max_chars = 200 # 重叠绝对上限，防止大块把重叠撑爆
+min_chars_warn = 120    # 小于这个值的块在报告里警告
+min_merge_chars = 240   # 同一节内的碎块：小于此值并回上一块
+sibling_merge_max_chars = 360  # 同级兄弟节：后一块小于此值才打包（0 = 禁止）
+merge_target_ratio = 1.15      # 合并后总长 ≤ target × 此值
+empty_min_chars = 20    # 去掉标题/图片后正文少于此值 → 视为「无正文块」
+
+# ───────────── 结构 ─────────────
+[structure]
+heading_levels = 6      # 识别 # ~ ###### 几级标题（笔记用 ## 就够）
+keep_heading_level = 1  # 块内保留从几级标题开始的行（1 = 全保留，块能独立读懂）
+keep_together = ["table", "code", "list"]  # 这三类块整块保留，不切开
+drop_front_matter = true   # 输入若带 --- front matter，先剥掉
+split_sections = true      # 跨标题不合并：section_path 变化即封块
+merge_short_sections = true  # 碎块合并，避免「一句话一块」
+merge_scope = "parent"     # exact = 只合并同一节；parent = 同父的同级小节也打包
+drop_empty_chunks = true   # 无正文块（纯标题 / 纯图）并入下一块，无合适去处则丢弃
+drop_oversized_table = true  # 旧配置，保留兼容；未写 oversized_table_mode 时按它映射 drop/keep
+oversized_table_mode = "split"  # split = 带表头按行切片，drop = 整块丢弃，keep = 原样保留
+drop_title_date = true     # 只有「一级标题 + 日期」的块直接丢弃（那是课程元信息，不是知识）
+
+# ───────────── 输出 ─────────────
+[output]
+dir = "chunks"          # 块文件目录
+jsonl = "chunks.jsonl"  # 机器可读索引（校验脚本靠它回查原文）
+write_md = true         # 是否同时写每块一个 .md

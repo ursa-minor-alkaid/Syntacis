@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.7] - 2026-12-08
+
+### Added
+
+- 新增 MachinaNotarum 技能（`skills/machinanotarum`），由本地 machina 原子化流水线复制纳入，直接置于本仓库（非子模块）：结构感知切块、并发原子化、机械原文校验与定向重抽。
+
+### Changed
+
+- 技能内所有 machina 名称统一为 machinanotarum；接口教程中的旧工作区绝对路径迁移至本项目路径（脚本指向 `skills/machinanotarum/scripts/`，运行目录示例指向 `local/syntacis/`）。
+- 插件描述、双语 README 与技能数量同步为三个技能，版本升至 0.0.7。
+- `.gitignore` 技能目录策略注释更新：子模块与直接跟踪目录并存；`skills/machinanotarum/tests` 不入库。
+
 ## [0.0.6] - 2026-12-08
 
 ### Removed

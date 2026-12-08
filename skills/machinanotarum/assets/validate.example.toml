@@ -1,0 +1,44 @@
+# validate_cards 配置模板
+# 校验按讲义序号分组的原子 JSONL。通常只需要改 [input] 的路径。
+
+# ───────────── 输入 ─────────────
+[input]
+atoms  = "atoms"                  # 原子目录，或单个 .jsonl
+chunks = "chunks/chunks.jsonl"     # chunk_notes.py 的产出，用来回查原文
+cache  = ""                       # 可选：atomize_cache.jsonl，用来读取零产出原因
+glob   = ["*.jsonl", "*.json"]
+encoding = "utf-8"
+
+# ───────────── 字段映射 ─────────────
+# 左边是【规范名】（脚本内部用），右边是原子行里实际写的名字（可写多个别名）
+[fields]
+id       = ["id"]
+term     = ["term"]
+text     = ["text"]               # 防幻觉的核心字段：必须是原文连续片段
+chunk_id = ["chunk_id"]
+
+# 必填项（规范名）
+required = ["id", "term", "text", "chunk_id"]
+
+# ───────────── 检查开关 ─────────────
+[checks]
+required        = true   # 缺必填字段
+id_unique       = true   # id 重复
+chunk_exists    = true   # chunk_id 能在 chunks.jsonl 里找到
+require_text    = true   # 必须有 text
+text_grounded   = true   # text 必须是原文连续片段 ← 最重要的一条
+text_in_chunk   = true   # text 必须落在它声明的那个 chunk 里
+chunk_coverage  = true   # 块零产出检测（抓整块漏抽）
+
+# ───────────── 阈值 ─────────────
+[limits]
+min_text_chars = 8     # 太短的短句没有鉴别力
+min_coverage   = 0.88  # 子串匹配失败时，接近度高于此值只记 WARN（改写），低于则 ERROR（幻觉）
+min_chars_warn = 120   # 块可见字数达到此值却零产出 → W08，防止整块漏抽
+
+# ───────────── 输出 ─────────────
+[output]
+report = "validate-report.txt"
+review = "review.md"          # 给 LLM 或你自己看的清单
+retry  = "retry.jsonl"        # 按 chunk 聚合，只重跑这些块
+result = "validate-result.json"
