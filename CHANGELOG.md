@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.0.6] - 2026-12-08
+
+### Removed
+
+- 暂停 NovaCodium 开发：从父仓库移除 `skills/novacodium/` 的追踪，文件保留在本地 `local/novacodium/`，该目录已被 `.gitignore` 忽略。
+
+### Changed
+
+- 插件描述、双语 README 与技能数量同步为两个技能（OrdiNotarum、TexturaNexus）。
+- OrdiNotarum 与 TexturaNexus 移除指向 `novacodium` 的分工说明，补充完善与逻辑调整暂未提供。
+
 ## [0.0.5] - 2026-12-07
 
 ### Added

@@ -1,8 +1,8 @@
 {
   "name": "syntacis",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "description": "笔记与项目结构整理插件：以子模块方式纳入 OrdiNotarum 与 TexturaNexus 技能，并在仓库内内置 NovaCodium，覆盖笔记提取、规范化、导出、补充完善与逻辑调整，以及目录结构整理、压缩、文件追踪与图片引用格式化。",
+  "description": "笔记与项目结构整理插件：以子模块方式纳入 OrdiNotarum 与 TexturaNexus 技能，覆盖笔记提取、规范化、导出，以及目录结构整理、压缩、文件追踪与图片引用格式化。",
   "author": {
     "name": "Errui"
   },

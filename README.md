@@ -1,14 +1,14 @@
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.0.5" src="https://img.shields.io/badge/version-0.0.5-3fb950">
-  <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
+  <img alt="version 0.0.6" src="https://img.shields.io/badge/version-0.0.6-3fb950">
+  <img alt="2 skills" src="https://img.shields.io/badge/skills-2-8957e5">
 </p>
 
 <h1 align="center">Syntacis</h1>
 
 <p align="center">English | <a href="README.zh-CN.md">简体中文</a></p>
 
-A note and project-structure plugin organized around the Agent Plugins 1.0 layout. Three skills are included: OrdiNotarum and TexturaNexus as Git submodules so each keeps its own repository and full history, and NovaCodium directly in this repository's `skills/` directory.
+A note and project-structure plugin organized around the Agent Plugins 1.0 layout. Two skills, OrdiNotarum and TexturaNexus, are included as Git submodules so each keeps its own repository and full history.
 
 ## Components
 
@@ -18,7 +18,6 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 |---|---|---|
 | OrdiNotarum | General note organization: extraction, denoising, standardization, merging, export | `skills/ordinotarum/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, AI long-text compression, image reference formatting, file tracking | `skills/texturanexus/SKILL.md` |
-| NovaCodium | Note content processing: abbreviation and elision enrichment, note logic adjustment | `skills/novacodium/SKILL.md` |
 
 ## Layout
 
@@ -32,13 +31,10 @@ Syntacis/
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── local/            # ignored
-│   ├── texturanexus/         # Git submodule
-│   │   ├── SKILL.md
-│   │   ├── references/
-│   │   └── local/            # ignored
-│   └── novacodium/           # in-repo directory
+│   └── texturanexus/         # Git submodule
 │       ├── SKILL.md
-│       └── references/
+│       ├── references/
+│       └── local/            # ignored
 ├── README.md
 ├── README.zh-CN.md
 ├── CHANGELOG.md
@@ -61,4 +57,3 @@ Syntacis/
 - `md2docx.py`: python-docx, markdown-it-py
 - `mineru_api.py`: standard library only; requires the `MINERU_API_TOKEN` environment variable
 - TexturaNexus: no additional runtime dependencies.
-- NovaCodium: no additional runtime dependencies.
