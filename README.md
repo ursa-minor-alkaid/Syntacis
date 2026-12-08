@@ -18,7 +18,7 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 |---|---|---|
 | OrdiNotarum | General note organization: extraction, denoising, standardization, merging, export | `skills/ordinotarum/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, AI long-text compression, image reference formatting, file tracking | `skills/texturanexus/SKILL.md` |
-| MachinaNotarum | Course-note atomization: structure-aware chunking, concurrent extraction of `{term,text}` atoms, mechanical source-text validation and targeted re-extraction | `skills/machinanotarum/SKILL.md` |
+| MachinaNotarum | Course-note atomization: structure-aware chunking, concurrent high-density claim extraction with verbatim evidence, anchored Markdown compilation, mechanical grounding validation and targeted re-extraction | `skills/machinanotarum/SKILL.md` |
 
 ## Layout
 

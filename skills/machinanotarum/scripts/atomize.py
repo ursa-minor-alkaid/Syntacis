@@ -10,10 +10,10 @@ atomize.py —— 阶段二原子化：chunks.jsonl → atoms/<序号>.jsonl
 
 它做四件事
 ----------
-1. 调 OpenAI 兼容接口，把每个块拆成只含关键词与原文短句的原子；system 只放静态规则以命中 Prompt 缓存。
-2. 结果写进账本 atomize_cache.jsonl，按块幂等：重跑跳过已完成块，块文本变了自动重抽。
-3. 编译成按讲义序号分组的 atoms/<前缀>.jsonl，每个原子只有 term 与逐字 text，其余字段由代码注入。
-4. 读 retry.jsonl 做靶向修复，只重跑报错块；也可用 --validate-cmd 闭环直到 ERROR 归零。
+1. 调 OpenAI 兼容接口，把每个块拆成高密度命题原子（kind/entity/claim/quote）；system 只放静态规则以命中 Prompt 缓存。
+2. 结果写进账本 atomize_cache.jsonl，按块幂等：重跑跳过已完成块，块指纹变了自动重抽。
+3. 编译成按讲义序号分组的 compiled/<前缀>.md 与 _index.md，每个原子含 kind、entity、claim 与逐字 quote，其余字段由代码注入。
+4. 读 retry.jsonl 做靶向修复，只重跑报错块；也可用 --validate-cmd 自动修复到 ERROR 归零。
 
 用法
 ----
@@ -41,7 +41,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import ConfigDict, Field, ValidationError, create_model
 
@@ -89,8 +89,8 @@ DEFAULT_CONFIG: dict = {
         "dir": "ai/machina/atomize",
         "cache": "atomize_cache.jsonl",
         "report": "atomize-report.txt",
-        "atoms_dir": "ai/machina/atoms",
-        "full_dir": "",
+        "compiled_dir": "ai/machina/compiled",
+        "jsonl_dir": "",
     },
 }
 
@@ -140,8 +140,8 @@ output_per_mtok = 0.0   # 每百万输出 Token 的单价
 dir = "ai/machina/atomize"          # 账本、报告所在目录，相对当前工作目录（一般即项目根），不存在会自动新建
 cache = "atomize_cache.jsonl"       # 账本，断点续跑靠它
 report = "atomize-report.txt"
-atoms_dir = "ai/machina/atoms"      # 紧凑原子目录（默认产物，一块一行），不存在会自动新建
-full_dir = ""                       # 可选：完整版原子目录，带 id/doc/section_path/source 等溯源字段；留空不写
+compiled_dir = "ai/machina/compiled"  # 主产物：<序号>.md 锚点 Markdown 与 _index.md 导航索引
+jsonl_dir = ""                      # 可选：完整原子 JSONL 目录（保留 quote 与全部溯源字段）；留空不写
 '''
 
 # ══════════════════════════ 文本处理 ══════════════════════════
@@ -187,6 +187,16 @@ def text_sha1(text: str) -> str:
     return hashlib.sha1((text or "").encode("utf-8")).hexdigest()
 
 
+def chunk_fingerprint(chunk: dict) -> str:
+    """块指纹：正文、重叠上下文与表格角色任一变化都重抽，避免旧缓存误导。"""
+    payload = "\n".join([
+        str(chunk.get("text") or ""),
+        str(chunk.get("prev_context") or ""),
+        str(chunk.get("table_role") or "none"),
+    ])
+    return text_sha1(payload)
+
+
 # ══════════════════════════ 配置 ══════════════════════════
 
 def deep_merge(base: dict, extra: dict) -> dict:
@@ -217,10 +227,13 @@ def load_config(path: str | None) -> dict:
 # ══════════════════════════ 响应 Schema ══════════════════════════
 
 def build_atom_model() -> type:
-    """每个原子只有关键词与逐字短句；全部字段必填、禁止多余键。"""
+    """每个原子 = 类型 + 主语 + 高密度命题 + 逐字证据；全部字段必填、禁止多余键。"""
     fields: dict[str, Any] = {
-        "term": (str, Field(description="简短关键词或术语，优先使用原文写法")),
-        "text": (str, Field(description="从本块原文逐字复制的可见连续片段")),
+        "kind": (Literal["fact", "mechanism", "compare", "case"],
+                 Field(description="fact 定义/属性，mechanism 机制/步骤，compare 对比，case 案例")),
+        "entity": (str, Field(description="核心主语或概念锚点，多个对比主体用英文逗号分隔")),
+        "claim": (str, Field(description="补全主语、可脱离上下文读懂的高密度知识命题")),
+        "quote": (str, Field(description="从 extract_target 逐字复制的核心证据片段，不改写")),
     }
     return create_model("AtomItem", __config__=ConfigDict(extra="forbid"), **fields)
 
@@ -243,39 +256,76 @@ SYSTEM_TEMPLATE = '''你是课程笔记的原子化抽取器。每次只处理�
 atoms 为空时，no_atom_reason 写明这一块为什么拆不出原子；atoms 非空时，no_atom_reason 写空字符串。
 
 【字段规则】
-term 关键词或术语，优先使用原文写法。通常 2 到 10 个汉字，只表达一个概念；需要时可在括号里带外文术语。
-  不要写成机制长句，不要把并列的多个概念塞进同一个 term。示例：树突状细胞、CD3 复合体、无反应状态（anergy）。
-text 从本块原文逐字复制的连续可见文字，通常一句或一个自足句段。
-  必须能在本块原文中找到；不缩写、不改写、不补字、不跨段拼接、不把多句合成一句。
-  原文里的 <mark> 等标签只取标签之间的可见文字，标签本身不要写进 text。
-  只要一句原文不足以理解，就选包含必要主语的完整句段，不要为了短而失去语义。
+kind 四选一：
+  fact      概念定义、核心属性、分类标准、关键阈值
+  mechanism 因果链条、信号通路、免疫过程、技术原理或操作步骤
+  compare   多维对比或结构化小表
+  case      经典实验证据、动物模型、临床案例、代表药物与不良反应
+entity 核心主语或概念锚点，2 到 18 字；多个对比主体用英文逗号分隔（如 TCR-T,CAR-T）；只写名词短语，不写动词长句。
+claim 是给人读的命题。补全隐含主语，脱离上下文也能读懂；不出现「它/前者/该类细胞」。
+  用自己的句法重写，不要整句照搬原文。原文提供事实，quote 负责逐字证据。
+  通常 20 到 60 字；一句话能说清就不写两句。compare 表格不受这条限制。
+  只留支撑命题所需的条件、机制与边界，删掉铺垫、重复、课堂提醒和举例。
+  严禁改动或捏造任何分子名、标志物、药物名、百分比、剂量与年份。
+  kind = compare 且原文是表格时，claim 直接输出精简后的 Markdown 表格。
+quote 只供机械校验：从 <extract_target> 逐字复制的 10 到 40 个可见字的连续证据片段。
+  不改写、不缩写、不跨段拼接；原文里的 HTML 标签不要写进 quote。
+
+【写法】
+第一句直接给判断、机制或结论，再补条件与边界。
+主语明确，动词落实；少用无必要的「被」和空泛的名词化表达。
+按中文语序写，少堆「的」，不写「这一现象体现了……」这类空壳句。
+不用「值得注意的是」「综上所述」「总而言之」「毫无疑问」开头或收尾。
+不写对偶式强调，也不凑三项排比、不堆近义词；直接说是什么。
+命题之间的逻辑自己接上，不用「首先/其次/此外/同时」硬转场。
+不向读者解释自己正在做什么，不写「本块介绍」「下面说明」。
+原文的口语赘述可以删，术语、数值、条件和例外不能删。
+
+【只看 extract_target】
+<context_only> 是前块末尾，只用于补全代词与隐含主语。
+quote 必须 100% 出自 <extract_target>；绝不允许从 <context_only> 抽新原子或复制 quote。
 
 【原子性】
 一个原子只对应一个断言、一个术语或一个关系。复合句里并列多个机制、步骤、对比项时拆成多个原子。
 同一个块内不要重复同一个知识点。
 
-【忽略】
-<img> 与纯图片、页眉页脚、课程流程提示词、只有标题没有正文的片段不产出原子；图片承载的内容不要猜。
-公式看不清就照抄能抄的部分，不要补全。
+【禁止空壳与死词】
+不产出 entity 与 claim 相同、或只有名词罗列没有实质谓语的条目。
+孤立的图示标签与单独的动作词（如 CD40、迁移、增殖、细胞）直接跳过。
 
-【反幻觉】
-只拆本块明确讲过的内容。你认为属于常识但本块没写的，一律不写；不要用外部知识补全。
+【过滤教学事务】
+课堂练习规则、作业与展示排期、课程更名、学时说明等非学科内容直接忽略。
+整块只有这类内容时返回空 atoms，并在 no_atom_reason 说明。
 
-【块首尾的重叠】
-相邻块之间可能有重复句子。专注拆本块讲完整的内容，不必担心与其它块重复；漏抽比重复严重，下游统一做聚类和合并。
+【表格】
+table_role = compare：必须合并为 1 条 kind = compare 原子，claim 保留精简后的 Markdown 表格，不要按单元格拆成丢主语的碎条。
+table_role = catalog：清单型长表（临床试验注册表、文献清单）不逐行抄 NCT 编号、医院名、预计入组数；只提炼 1 到 2 条规律性总结，quote 摘表头或关键统计句。
+
+【忠实原文】
+只拆 <extract_target> 明确讲过的内容，不用外部知识补全。
+原文缺图或断句处保留 [待核对原图] 标记，严禁脑补。
 
 【课程】
 __COURSE__
 '''
 
 FEWSHOT = '''
-【正例】
+【正例｜机制重写与去指代】
 块原文：树突状细胞（dendritic cell, DC）摄取抗原后经淋巴管迁移至引流淋巴结，将抗原肽-MHC 复合物呈递给初始 T 细胞，使其活化。没有淋巴引流的组织不通过这条路径启动适应性免疫应答。
 输出：
-{"atoms":[{"term":"树突状细胞","text":"树突状细胞（dendritic cell, DC）摄取抗原后经淋巴管迁移至引流淋巴结，将抗原肽-MHC 复合物呈递给初始 T 细胞，使其活化。"},{"term":"淋巴引流依赖","text":"没有淋巴引流的组织不通过这条路径启动适应性免疫应答。"}],"no_atom_reason":""}
+{"atoms":[{"kind":"mechanism","entity":"树突状细胞","claim":"树突状细胞把抗原经淋巴管带到引流淋巴结，用抗原肽-MHC 复合物激活初始 T 细胞。","quote":"树突状细胞（dendritic cell, DC）摄取抗原后经淋巴管迁移至引流淋巴结"},{"kind":"fact","entity":"淋巴引流依赖","claim":"组织缺少淋巴引流时，适应性免疫应答无法通过这条路径启动。","quote":"没有淋巴引流的组织不通过这条路径启动适应性免疫应答。"}],"no_atom_reason":""}
 
-【反例】
-把一个原子的 text 写成「摄取抗原、迁移至淋巴结、呈递抗原、活化 T 细胞」四个环节的合成句；把 term 写成长描述「树突状细胞摄取抗原后迁移并活化T细胞的完整机制」；把 text 写成「DC 会把抗原带到淋巴结，然后激活 T 细胞」，这句原文里搜不到。
+【反例｜套话】
+把 claim 写成「值得注意的是，树突状细胞在免疫应答中发挥了至关重要的作用」。形容词删掉后没有新增事实，属于套话。
+把原文整句原样搬进 claim；quote 才是逐字证据，claim 要重写。
+
+【正例｜对比表保型】
+块原文：TCR-T 识别 MHC-肽复合物，适合胞内抗原；CAR-T 识别表面抗原，适合表面抗原。
+输出：
+{"atoms":[{"kind":"compare","entity":"TCR-T,CAR-T","claim":"| 维度 | TCR-T | CAR-T |\\n|---|---|---|\\n| 识别对象 | MHC-肽复合物 | 表面抗原 |\\n| 适用场景 | 胞内抗原 | 表面抗原 |","quote":"TCR-T 识别 MHC-肽复合物，适合胞内抗原"}],"no_atom_reason":""}
+
+【反例｜对比表】
+把上面这张表按单元格拆成「TCR-T」「胞内抗原」「CAR-T」四条，每条都缺少对照关系。
 '''
 
 REPAIR_RULES = '''
@@ -283,12 +333,16 @@ REPAIR_RULES = '''
 下面会给出块原文、该块当前原子、以及校验报出的问题。你的任务是只修这些问题，不重写整块。
 
 修复规则：
-1. 只改被点名的字段。没被点名的 term 与 text 逐字保留。
+1. 只改被点名的字段。没被点名的 entity 与 claim 逐字保留。
 2. 不删除没有被点名的原子。报错原子修好后仍要输出。
 3. 不新增原文没有的内容。
-4. E06 无短句 / W07 短句过短 / E07 原文找不到 / W09 短句被改写：把 text 换成原文里真实存在的连续可见片段，去掉标签后仍要够 8 个字。
-5. E01 缺字段：term 为空时补简短原文术语；text 为空时补原文片段。
-6. 输出的仍是完整的 {"atoms": [...], "no_atom_reason": "..."}，覆盖该块的全部原子。
+4. E06 无证据 / W07 quote 过短 / E07 quote 无出处 / W09 quote 被改写：换成本块原文真实存在的连续可见片段，去掉标签后仍要够 8 个字。
+5. E01 缺字段：entity 为空补核心主语；claim 为空补完整命题；quote 为空补原文片段；kind 为空按内容补类型。
+6. E09 跨区误抽：quote 来自 <context_only>，删除该原子，或从 <extract_target> 重新取证。
+7. E10 空壳死词：删除该原子，或把 entity 与 claim 合并成有谓语的完整断言。
+8. E11 实体或数值无出处：核对原文，把分子名、标志物、药物名、百分比、剂量、年份改回原文写法；原文没有的幻觉词必须删除。
+9. 改写 claim 时保持同样的写法：重写，不摘抄；删套话，不删术语、数值、条件与例外。
+10. 输出的仍是完整的 {"atoms": [...], "no_atom_reason": "..."}，覆盖该块的全部原子。
 '''
 
 
@@ -358,16 +412,26 @@ def build_prompts(cfg: dict) -> Prompts:
 
 def build_user_prompt(chunk: dict) -> str:
     order = int(chunk.get("order", 0) or 0)
-    return "\n".join([
+    lines = [
         "【块元信息】",
         f"doc: {chunk.get('doc', '')}",
         f"section_path: {chunk.get('section_path', '')}",
         f"heading: {chunk.get('heading', '')}",
+        f"table_role: {chunk.get('table_role', 'none')}",
         f"块序号: {order + 1}",
         "",
-        "【原文】",
-        chunk.get("text", ""),
-    ])
+    ]
+    prev = str(chunk.get("prev_context") or "").strip()
+    if prev:
+        lines += [
+            "<context_only>",
+            "（以下为前块末尾，仅用于理解指代与补全主语，严禁从中抽取原子或复制 quote）",
+            prev,
+            "</context_only>",
+            "",
+        ]
+    lines += ["<extract_target>", chunk.get("text", ""), "</extract_target>"]
+    return "\n".join(lines)
 
 
 def _issue_lines(items: list[dict]) -> str:
@@ -386,14 +450,27 @@ def _issue_lines(items: list[dict]) -> str:
 
 
 def build_repair_user(chunk: dict, atoms: list[dict], items: list[dict]) -> str:
-    return "\n".join([
+    lines = [
         f"【待修复块】{chunk.get('chunk_id', '')}",
         f"doc: {chunk.get('doc', '')}",
         f"section_path: {chunk.get('section_path', '')}",
+        f"table_role: {chunk.get('table_role', 'none')}",
         f"块序号: {int(chunk.get('order', 0) or 0) + 1}",
         "",
-        "【原文】",
+    ]
+    prev = str(chunk.get("prev_context") or "").strip()
+    if prev:
+        lines += [
+            "<context_only>",
+            "（以下为前块末尾，仅用于理解指代与补全主语，严禁从中抽取原子或复制 quote）",
+            prev,
+            "</context_only>",
+            "",
+        ]
+    lines += [
+        "<extract_target>",
         chunk.get("text", ""),
+        "</extract_target>",
         "",
         "【该块当前原子】",
         json.dumps(atoms, ensure_ascii=False, indent=2),
@@ -404,7 +481,8 @@ def build_repair_user(chunk: dict, atoms: list[dict], items: list[dict]) -> str:
         "【输出要求】",
         "输出该块的完整原子数组，只改动上面点名的字段，其余字段逐字保留；",
         "不删除未被点名的原子；不新增原文没有的内容。只输出 JSON，不要解释。",
-    ])
+    ]
+    return "\n".join(lines)
 
 
 # ══════════════════════════ 客户端与调用 ══════════════════════════
@@ -536,9 +614,13 @@ class Stats:
     repair_failed: int = 0
     repaired_ids: list[str] = field(default_factory=list)
     atoms: int = 0
+    deduped: int = 0
+    source_visible_chars: int = 0
+    compiled_chars: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0
     atom_files: list[str] = field(default_factory=list)
+    index_path: str = ""
     overfull: list[tuple[str, int]] = field(default_factory=list)
     failed_items: list[tuple[str, str]] = field(default_factory=list)
     empty_items: list[tuple[str, str]] = field(default_factory=list)
@@ -571,6 +653,7 @@ class Ledger:
             "latency_ms": result.latency_ms,
             "attempts": result.attempts,
             "text_sha1": text_sha1(chunk.get("text", "")),
+            "fingerprint": chunk_fingerprint(chunk),
             "error": result.error,
             "updated_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
         }
@@ -622,18 +705,22 @@ def doc_prefix(doc: str) -> str:
 
 
 def finalize_atoms(atoms: list[dict], chunk: dict) -> list[dict]:
-    """把模型输出压成写盘行：id、chunk_id、doc、order、section_path、source 全部由代码写死。"""
+    """把模型输出压成写盘行：其余字段全部由代码写死。"""
     cid = str(chunk.get("chunk_id", ""))
     doc = str(chunk.get("doc", "") or "")
     order = int(chunk.get("order", 0) or 0)
     section_path = str(chunk.get("section_path", "") or "")
     source = f"[{doc or 'doc'} chunk#{order + 1}]"
+    prefix = doc_prefix(doc)
     rows: list[dict] = []
     for idx, atom in enumerate(atoms, 1):
         rows.append({
             "id": f"{cid}-a{idx:02d}",
-            "term": str(atom.get("term", "") or "").strip(),
-            "text": str(atom.get("text", "") or "").strip(),
+            "short_id": f"{prefix}-{order + 1:02d}.{idx}",
+            "kind": str(atom.get("kind", "") or "").strip(),
+            "entity": str(atom.get("entity", "") or "").strip(),
+            "claim": str(atom.get("claim", "") or "").strip(),
+            "quote": str(atom.get("quote", "") or "").strip(),
             "chunk_id": cid,
             "doc": doc,
             "order": order,
@@ -646,8 +733,10 @@ def finalize_atoms(atoms: list[dict], chunk: dict) -> list[dict]:
 def row_to_model_atom(row: dict) -> dict:
     """修复时把账本行还原成模型字段形状。"""
     return {
-        "term": str(row.get("term", "") or ""),
-        "text": str(row.get("text", "") or ""),
+        "kind": str(row.get("kind", "") or ""),
+        "entity": str(row.get("entity", "") or ""),
+        "claim": str(row.get("claim", "") or ""),
+        "quote": str(row.get("quote", "") or ""),
     }
 
 
@@ -871,16 +960,135 @@ def check_doc_prefixes(chunks: list[dict]) -> dict[str, str]:
     return {prefix: next(iter(docs)) for prefix, docs in by_prefix.items()}
 
 
-def compile_outputs(chunks: list[dict], cache: dict[str, dict], cfg: dict,
-                    atoms_dir: Path, stats: Stats | None = None) -> list[dict]:
-    """按讲义序号前缀编译原子：默认只写紧凑格式，完整版仅在配置 full_dir 时写出。
+def norm_claim(text: str) -> str:
+    """去重用的归一化：去掉标点、空白与符号，只留字母数字与汉字。"""
+    return re.sub(r"[\W_]+", "", str(text or "")).lower()
 
-    紧凑格式一块一行 {"c": chunk_id, "a": [[term, text], ...]}。第 i 个二元组对应
-    原子 id 的 -aNN 后缀；doc/order/section_path/source 用 chunk_id 回查
-    chunks.jsonl 即得，不必逐条重复。
-    """
+
+def dedup_doc_atoms(atoms: list[dict], window: int = 40) -> tuple[list[dict], int]:
+    """文档内轻去重：完全重复丢弃；同节或相邻块的包含关系保留信息更全的一条。"""
+    seen: set[str] = set()
+    kept: list[dict] = []
+    dropped = 0
+    for atom in atoms:
+        key = norm_claim(atom.get("claim"))
+        if key and key in seen:
+            dropped += 1
+            continue
+        if key:
+            seen.add(key)
+        kept.append(atom)
+
+    drop: set[int] = set()
+    for i, atom in enumerate(kept):
+        claim = str(atom.get("claim") or "")
+        a_norm = norm_claim(claim)
+        if not a_norm or atom.get("kind") == "compare" or "|" in claim:
+            continue
+        for j in range(max(0, i - window), i):
+            if j in drop:
+                continue
+            other = kept[j]
+            if other.get("kind") != atom.get("kind"):
+                continue
+            same_section = str(other.get("section_path") or "") == str(atom.get("section_path") or "")
+            near_chunk = abs(int(other.get("order", 0) or 0) - int(atom.get("order", 0) or 0)) <= 1
+            if not (same_section or near_chunk):
+                continue
+            b_norm = norm_claim(other.get("claim"))
+            if len(b_norm) > len(a_norm) and a_norm in b_norm:
+                drop.add(i)
+                break
+            if len(a_norm) > len(b_norm) and b_norm in a_norm:
+                drop.add(j)
+                break
+    if drop:
+        kept = [a for idx, a in enumerate(kept) if idx not in drop]
+        dropped += len(drop)
+    return kept, dropped
+
+
+def _short_id(atom: dict) -> str:
+    sid = str(atom.get("short_id") or "").strip()
+    if sid:
+        return sid
+    prefix = doc_prefix(str(atom.get("doc") or ""))
+    order = int(atom.get("order", 0) or 0)
+    m = re.search(r"-a(\d+)$", str(atom.get("id") or ""))
+    idx = int(m.group(1)) if m else 0
+    return f"{prefix}-{order + 1:02d}.{idx}"
+
+
+def render_compiled_doc(doc_name: str, atoms: list[dict]) -> str:
+    """锚点 Markdown：## 小节 + 每行一条 [short_id|kind|entity] claim，不写 quote。"""
+    lines = [f"# {doc_name}", ""]
+    current: str | None = None
+    for atom in atoms:
+        section = str(atom.get("section_path") or "").strip() or "未分组"
+        if section != current:
+            if current is not None:
+                lines.append("")
+            lines += [f"## {section}", ""]
+            current = section
+        head = (f"- [{_short_id(atom)}|{str(atom.get('kind') or '').strip()}"
+                f"|{str(atom.get('entity') or '').strip()}]")
+        claim = str(atom.get("claim") or "").strip()
+        if "\n" in claim:
+            lines.append(head)
+            for ln in claim.splitlines():
+                lines.append("  " + ln if ln.strip() else "")
+        else:
+            lines.append(f"{head} {claim}")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def render_index(prefix_docs: dict[str, str], groups: dict[str, list[dict]]) -> str:
+    """全局导航索引：每讲按小节列原子数、编译字符数与核心实体。"""
+    lines = ["# 原子索引", "",
+             "每讲按小节列出原子数、编译字符数与核心实体，供下游跨讲去重与大纲重组。", ""]
+    for prefix in sorted(groups):
+        atoms = groups[prefix]
+        lines += [f"## {prefix_docs[prefix]}", ""]
+        if not atoms:
+            lines += ["（无原子）", ""]
+            continue
+        buckets: dict[str, list[dict]] = {}
+        for atom in atoms:
+            section = str(atom.get("section_path") or "").strip() or "未分组"
+            buckets.setdefault(section, []).append(atom)
+        for section, items in buckets.items():
+            entities: list[str] = []
+            for atom in items:
+                ent = str(atom.get("entity") or "").strip()
+                if ent and ent not in entities:
+                    entities.append(ent)
+            chars = sum(len(str(a.get("claim") or "")) for a in items)
+            lines.append(f"- **{section}**：{len(items)} 条 · {chars} 字符 · "
+                         f"{'、'.join(entities[:15]) or '—'}")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def _write_jsonl(target: Path, groups: dict[str, list[dict]]) -> None:
+    target.mkdir(parents=True, exist_ok=True)
+    expected = set()
+    for prefix in sorted(groups):
+        filename = f"{prefix}.jsonl"
+        expected.add(filename)
+        with (target / filename).open("w", encoding="utf-8") as fh:
+            for atom in groups[prefix]:
+                fh.write(json.dumps(atom, ensure_ascii=False) + "\n")
+    for path in sorted(target.glob("*.jsonl")):
+        if path.is_file() and path.name not in expected:
+            path.unlink()
+
+
+def compile_outputs(chunks: list[dict], cache: dict[str, dict], cfg: dict,
+                    compiled_dir: Path, stats: Stats | None = None,
+                    dedup: bool = True) -> list[dict]:
+    """按讲义序号编译锚点 Markdown 与导航索引；完整 JSONL 仅在配置 jsonl_dir 时写出。"""
     prefix_docs = check_doc_prefixes(chunks)
-    groups: dict[str, dict[str, list[dict]]] = {prefix: {} for prefix in prefix_docs}
+    raw: dict[str, list[dict]] = {prefix: [] for prefix in prefix_docs}
     seen: set[str] = set()
     overfull: list[tuple[str, int]] = []
     warn_at = int(cfg["run"].get("max_atoms_warn", 12) or 0)
@@ -896,7 +1104,6 @@ def compile_outputs(chunks: list[dict], cache: dict[str, dict], cfg: dict,
         if not atoms:
             continue
         prefix = doc_prefix(str(chunk.get("doc", "")))
-        bucket = groups[prefix].setdefault(cid, [])
         for atom in atoms:
             atom_id = str(atom.get("id", ""))
             if not atom_id:
@@ -904,48 +1111,82 @@ def compile_outputs(chunks: list[dict], cache: dict[str, dict], cfg: dict,
             if atom_id in seen:
                 sys.exit(f"原子 id 重复：{atom_id}")
             seen.add(atom_id)
-            bucket.append(atom)
+            raw[prefix].append(atom)
 
+    groups: dict[str, list[dict]] = {}
+    total_deduped = 0
+    for prefix in prefix_docs:
+        # 同一块内保持模型返回顺序，跨块按 order 排序（稳定排序不改变组内次序）
+        atoms = sorted(raw[prefix], key=lambda a: int(a.get("order", 0) or 0))
+        if dedup:
+            atoms, dropped = dedup_doc_atoms(atoms)
+            total_deduped += dropped
+        groups[prefix] = atoms
+
+    compiled_dir.mkdir(parents=True, exist_ok=True)
     expected: set[str] = set()
-    _write_grouped(atoms_dir, groups, expected, compact=True)
-    full_dir = str(cfg["output"].get("full_dir") or "").strip()
-    if full_dir:
-        _write_grouped(Path(full_dir), groups, set(), compact=False)
+    compiled_chars = 0
+    for prefix in sorted(groups):
+        filename = f"{prefix}.md"
+        expected.add(filename)
+        body = render_compiled_doc(prefix_docs[prefix], groups[prefix])
+        (compiled_dir / filename).write_text(body, encoding="utf-8")
+        compiled_chars += len(body)
+    for path in sorted(compiled_dir.glob("*.md")):
+        if path.is_file() and path.name not in expected and path.name != "_index.md":
+            path.unlink()
+    index_path = compiled_dir / "_index.md"
+    index_path.write_text(render_index(prefix_docs, groups), encoding="utf-8")
 
-    rows = [atom for prefix in sorted(prefix_docs)
-            for atoms in groups[prefix].values() for atom in atoms]
+    jsonl_dir = str(cfg["output"].get("jsonl_dir") or "").strip()
+    if jsonl_dir:
+        _write_jsonl(Path(jsonl_dir), groups)
+
+    rows = [atom for prefix in sorted(groups) for atom in groups[prefix]]
     if stats is not None:
         stats.atoms = len(rows)
+        stats.deduped = total_deduped
         stats.overfull = overfull
         stats.atom_files = sorted(expected)
+        stats.compiled_chars = compiled_chars
+        stats.source_visible_chars = sum(
+            int(chunk.get("n_visible_chars") or 0) for chunk in chunks)
+        stats.index_path = str(index_path)
     return rows
 
 
-def _write_grouped(target: Path, groups: dict[str, dict[str, list[dict]]],
-                   expected: set[str], compact: bool) -> None:
-    """写一个原子目录；compact=True 写块分组压缩行，False 写逐条完整行。
+# ══════════════════════════ 修复与自动循环 ══════════════════════════
 
-    target 是专用目录：本轮不存在的序号文件会被清掉，避免校验读到陈旧原子。
-    """
-    target.mkdir(parents=True, exist_ok=True)
-    for prefix in sorted(groups):
-        filename = f"{prefix}.jsonl"
-        expected.add(filename)
-        with (target / filename).open("w", encoding="utf-8") as fh:
-            for cid, atoms in groups[prefix].items():
-                if compact:
-                    pairs = [[str(a.get("term", "")), str(a.get("text", ""))]
-                             for a in atoms]
-                    fh.write(json.dumps({"c": cid, "a": pairs}, ensure_ascii=False) + "\n")
-                else:
-                    for atom in atoms:
-                        fh.write(json.dumps(atom, ensure_ascii=False) + "\n")
-    for path in sorted(target.glob("*.jsonl")):
-        if path.is_file() and path.name not in expected:
-            path.unlink()
+def _attach_issue_details(rows: list[dict], data: dict | None) -> list[dict]:
+    """把 validate-result.json 里 ERROR 的 field 与 detail 关联到每个坏原子。"""
+    details: dict[str, list[dict]] = {}
+    for issue in (data or {}).get("issues", []) or []:
+        if issue.get("level") != "ERROR":
+            continue
+        atom_id = str(issue.get("atom") or "")
+        if atom_id:
+            details.setdefault(atom_id, []).append(issue)
 
+    for row in rows:
+        items: list[dict] = []
+        for bad in row.get("atoms") or []:
+            atom_id = str(bad.get("atom") or "")
+            extra = details.get(atom_id, [])
+            fields: list[str] = []
+            for issue in extra:
+                fname = str(issue.get("field") or "").strip()
+                if fname and fname not in fields:
+                    fields.append(fname)
+            items.append({
+                "atom": atom_id,
+                "code": bad.get("code", ""),
+                "msg": bad.get("msg", ""),
+                "field": "、".join(fields),
+                "detail": "\n".join(str(x.get("detail") or "") for x in extra if x.get("detail")),
+            })
+        row["items"] = items
+    return rows
 
-# ══════════════════════════ 修复与闭环 ══════════════════════════
 
 def load_retry_rows(path: Path, validate_result: Path | None = None) -> list[dict]:
     if not path.exists():
@@ -962,33 +1203,13 @@ def load_retry_rows(path: Path, validate_result: Path | None = None) -> list[dic
         if isinstance(d, dict) and d.get("chunk_id"):
             rows.append(d)
 
-    details: dict[str, list[dict]] = {}
+    data: dict = {}
     if validate_result and validate_result.exists():
         try:
             data = json.loads(validate_result.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             data = {}
-        for issue in data.get("issues", []) or []:
-            if issue.get("level") != "ERROR":
-                continue
-            atom_id = str(issue.get("atom") or "")
-            if atom_id:
-                details.setdefault(atom_id, []).append(issue)
-
-    for row in rows:
-        items: list[dict] = []
-        for bad in row.get("atoms") or []:
-            atom_id = str(bad.get("atom") or "")
-            extra = details.get(atom_id, [])
-            items.append({
-                "atom": atom_id,
-                "code": bad.get("code", ""),
-                "msg": bad.get("msg", ""),
-                "field": extra[0].get("field", "") if extra else "",
-                "detail": "\n".join(str(x.get("detail") or "") for x in extra if x.get("detail")),
-            })
-        row["items"] = items
-    return rows
+    return _attach_issue_details(rows, data)
 
 
 def retry_rows_from_result(data: dict) -> list[dict]:
@@ -998,14 +1219,8 @@ def retry_rows_from_result(data: dict) -> list[dict]:
     out = []
     for row in rows:
         if isinstance(row, dict) and row.get("chunk_id"):
-            items = []
-            for bad in row.get("atoms") or []:
-                items.append({"atom": bad.get("atom", ""), "code": bad.get("code", ""),
-                              "msg": bad.get("msg", ""), "field": "", "detail": ""})
-            row = dict(row)
-            row["items"] = items
-            out.append(row)
-    return out
+            out.append(dict(row))
+    return _attach_issue_details(out, data)
 
 
 def read_validate_result(path: Path) -> tuple[int, dict]:
@@ -1036,12 +1251,12 @@ def needs_run(cache: dict[str, dict], chunk: dict, force: bool) -> bool:
         return True
     if row.get("status") not in ("ok", "empty", "skipped_too_short"):
         return True
-    return row.get("text_sha1") != text_sha1(chunk.get("text", ""))
+    return row.get("fingerprint") != chunk_fingerprint(chunk)
 
 
 async def extract_all(chunks: list[dict], cfg: dict, client: Any, out_dir: Path,
-                      atoms_dir: Path, force: bool = False, limit: int = 0,
-                      only: set[str] | None = None) -> Stats:
+                      compiled_dir: Path, force: bool = False, limit: int = 0,
+                      only: set[str] | None = None, dedup: bool = True) -> Stats:
     prompts = build_prompts(cfg)
     cache_path = out_dir / cfg["output"]["cache"]
     cache, bad = load_cache(cache_path)
@@ -1076,12 +1291,12 @@ async def extract_all(chunks: list[dict], cfg: dict, client: Any, out_dir: Path,
         runner = Runner(cfg, prompts, client, ledger, cache, stats)
         await runner.run_batch(runnable)
 
-    compile_outputs(chunks, cache, cfg, atoms_dir, stats)
+    compile_outputs(chunks, cache, cfg, compiled_dir, stats, dedup=dedup)
     return stats
 
 
 async def repair_all(chunks: list[dict], cfg: dict, client: Any, out_dir: Path,
-                     atoms_dir: Path, rows: list[dict]) -> Stats:
+                     compiled_dir: Path, rows: list[dict], dedup: bool = True) -> Stats:
     prompts = build_prompts(cfg)
     cache_path = out_dir / cfg["output"]["cache"]
     cache, _bad = load_cache(cache_path)
@@ -1090,7 +1305,7 @@ async def repair_all(chunks: list[dict], cfg: dict, client: Any, out_dir: Path,
     chunks_by_id = {str(c.get("chunk_id", "")): c for c in chunks}
     runner = Runner(cfg, prompts, client, ledger, cache, stats)
     await runner.run_repair(rows, chunks_by_id)
-    compile_outputs(chunks, cache, cfg, atoms_dir, stats)
+    compile_outputs(chunks, cache, cfg, compiled_dir, stats, dedup=dedup)
     return stats
 
 
@@ -1099,11 +1314,15 @@ async def repair_all(chunks: list[dict], cfg: dict, client: Any, out_dir: Path,
 def render_report(stats: Stats, cfg: dict, paths: dict) -> str:
     L = ["═" * 74, "atomize —— 原子化报告", "═" * 74]
     L.append(f"块 {stats.total} 个　复用账本 {stats.reused}　本轮处理 {stats.processed}"
-             f"　原子 {stats.atoms} 条")
+             f"　原子 {stats.atoms} 条（文档内去重 {stats.deduped} 条）")
     L.append(f"ok {stats.ok}　零产出 {stats.empty}　失败 {stats.failed}　过短跳过 {stats.skipped}"
              f"　修复成功 {stats.repaired}　修复失败 {stats.repair_failed}")
     if stats.ok:
         L.append(f"块均 {stats.atoms / max(1, stats.ok):.1f} 条（按成功块计）")
+    if stats.source_visible_chars:
+        ratio = stats.compiled_chars / stats.source_visible_chars
+        L.append(f"压缩：原文可见 {stats.source_visible_chars} 字符 → 编译后 "
+                 f"{stats.compiled_chars} 字符（{ratio:.0%}）")
     L.append("")
     L.append(f"Token：输入 {stats.prompt_tokens}　输出 {stats.completion_tokens}")
     price_in = float(cfg["cost"].get("input_per_mtok") or 0)
@@ -1134,10 +1353,11 @@ def render_report(stats: Stats, cfg: dict, paths: dict) -> str:
         L += ["", "校验轮次 ERROR 序列：" + " → ".join(str(x) for x in stats.error_history)]
 
     L += ["", "产物：",
-          f"  {paths.get('atoms', '')}（{len(stats.atom_files)} 个序号文件，紧凑格式）",
+          f"  {paths.get('compiled', '')}（{len(stats.atom_files)} 个序号 Markdown，主产物）",
+          f"  {paths.get('index', '')}（全局导航索引）",
           f"  {paths.get('cache', '')}"]
-    if paths.get("full"):
-        L.append(f"  {paths['full']}（完整版，含溯源字段）")
+    if paths.get("jsonl"):
+        L.append(f"  {paths['jsonl']}（完整 JSONL，含 quote 与溯源字段）")
     if stats.atom_files:
         L.append("  " + "、".join(stats.atom_files[:12])
                  + ("…" if len(stats.atom_files) > 12 else ""))
@@ -1178,15 +1398,15 @@ def load_chunks(path: Path) -> list[dict]:
 
 def _resolve(args: argparse.Namespace, cfg: dict) -> tuple[Path, Path, Path]:
     out_dir = Path(args.out_dir or cfg["output"]["dir"])
-    atoms_dir = Path(args.atoms_dir or cfg["output"]["atoms_dir"])
+    compiled_dir = Path(args.compiled_dir or cfg["output"]["compiled_dir"])
     report = Path(args.report) if args.report else out_dir / cfg["output"]["report"]
-    return out_dir, atoms_dir, report
+    return out_dir, compiled_dir, report
 
 
 async def _pipeline(args: argparse.Namespace, cfg: dict, chunks: list[dict], client: Any,
-                    out_dir: Path, atoms_dir: Path) -> Stats:
+                    out_dir: Path, compiled_dir: Path) -> Stats:
     try:
-        return await _run_phases(args, cfg, chunks, client, out_dir, atoms_dir)
+        return await _run_phases(args, cfg, chunks, client, out_dir, compiled_dir)
     finally:
         closer = getattr(client, "close", None)
         if callable(closer):
@@ -1197,16 +1417,17 @@ async def _pipeline(args: argparse.Namespace, cfg: dict, chunks: list[dict], cli
 
 
 async def _run_phases(args: argparse.Namespace, cfg: dict, chunks: list[dict], client: Any,
-                      out_dir: Path, atoms_dir: Path) -> Stats:
+                      out_dir: Path, compiled_dir: Path) -> Stats:
+    dedup = not bool(getattr(args, "no_dedup", False))
     stats: Stats
     if args.retry:
         rows = load_retry_rows(Path(args.retry),
                                Path(args.validate_result) if args.validate_result else None)
-        stats = await repair_all(chunks, cfg, client, out_dir, atoms_dir, rows)
+        stats = await repair_all(chunks, cfg, client, out_dir, compiled_dir, rows, dedup=dedup)
     else:
-        stats = await extract_all(chunks, cfg, client, out_dir, atoms_dir,
+        stats = await extract_all(chunks, cfg, client, out_dir, compiled_dir,
                                   force=bool(args.force), limit=int(args.limit or 0),
-                                  only=set(args.only or []))
+                                  only=set(args.only or []), dedup=dedup)
 
     if not args.validate_cmd:
         return stats
@@ -1221,16 +1442,16 @@ async def _run_phases(args: argparse.Namespace, cfg: dict, chunks: list[dict], c
         errors, data = read_validate_result(result_path)
         stats.error_history.append(errors)
         if rc == 2 or errors < 0:
-            print("⚠ 校验命令返回异常或结果文件不可读，闭环停止")
+            print("⚠ 校验命令返回异常或结果文件不可读，自动修复停止")
             break
         if errors == 0 or rounds >= max_rounds:
             break
         rows = retry_rows_from_result(data)
         if not rows:
-            print("⚠ 有 ERROR 但重跑清单为空，闭环停止")
+            print("⚠ 有 ERROR 但重跑清单为空，自动修复停止")
             break
         print(f"\n第 {rounds + 1} 轮修复：{len(rows)} 个块")
-        st = await repair_all(chunks, cfg, client, out_dir, atoms_dir, rows)
+        st = await repair_all(chunks, cfg, client, out_dir, compiled_dir, rows, dedup=dedup)
         done = set(st.repaired_ids)
         stats.repaired += len(done)
         stats.repair_failed += st.repair_failed
@@ -1238,6 +1459,10 @@ async def _run_phases(args: argparse.Namespace, cfg: dict, chunks: list[dict], c
         stats.failed_items += [x for x in st.failed_items if x[0] not in done]
         stats.add_tokens(st.prompt_tokens, st.completion_tokens)
         stats.atoms = st.atoms
+        stats.deduped = st.deduped
+        stats.compiled_chars = st.compiled_chars
+        stats.source_visible_chars = st.source_visible_chars
+        stats.index_path = st.index_path
         stats.atom_files = st.atom_files
         stats.overfull = st.overfull
         rounds += 1
@@ -1247,15 +1472,17 @@ async def _run_phases(args: argparse.Namespace, cfg: dict, chunks: list[dict], c
 def main() -> int:
     ap = argparse.ArgumentParser(
         prog="atomize",
-        description="阶段二原子化：chunks.jsonl → atoms/<序号>.jsonl",
+        description="阶段二原子化：chunks.jsonl → compiled/<序号>.md 与 _index.md",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="例：python atomize.py chunks/chunks.jsonl --config atomize.toml --atoms-dir atoms --limit 5")
+        epilog="例：python atomize.py chunks/chunks.jsonl --config atomize.toml "
+               "--compiled-dir compiled --limit 5")
     ap.add_argument("chunks", nargs="?", help="chunks.jsonl 路径")
     ap.add_argument("--config", help="TOML/JSON 配置")
     ap.add_argument("--init-config", metavar="PATH", help="生成配置模板后退出")
     ap.add_argument("--out-dir", help="账本、报告所在目录")
-    ap.add_argument("--atoms-dir", help="紧凑原子 JSONL 输出目录（默认产物）")
-    ap.add_argument("--full-dir", help="额外写出完整版原子目录（带溯源字段）；一般不需要")
+    ap.add_argument("--compiled-dir", help="锚点 Markdown 主产物目录（<序号>.md 与该 _index.md）")
+    ap.add_argument("--jsonl-dir", help="可选：完整原子 JSONL 输出目录（保留 quote 与溯源字段）")
+    ap.add_argument("--no-dedup", action="store_true", help="关闭文档内轻去重（调试用）")
     ap.add_argument("--report", help="报告路径")
     ap.add_argument("--limit", type=int, default=0, help="本次只处理前 N 个未完成块")
     ap.add_argument("--only", action="append", metavar="CHUNK_ID",
@@ -1265,7 +1492,7 @@ def main() -> int:
     ap.add_argument("--retry", metavar="RETRY_JSONL", help="只修复 retry.jsonl 里列出的块")
     ap.add_argument("--validate-result", metavar="PATH", help="validate-result.json 路径")
     ap.add_argument("--validate-cmd", metavar="CMD", help="原子化后执行的校验命令")
-    ap.add_argument("--max-retry-rounds", type=int, default=2, help="闭环修复的最大轮次")
+    ap.add_argument("--max-retry-rounds", type=int, default=2, help="自动修复的最大轮次")
     ap.add_argument("--dry-run", action="store_true", help="只打印计划，不调接口、不写账本")
     args = ap.parse_args()
 
@@ -1280,11 +1507,11 @@ def main() -> int:
     cfg = load_config(args.config)
     if args.concurrency:
         cfg["run"]["max_concurrency"] = max(1, int(args.concurrency))
-    if args.full_dir:
-        cfg["output"]["full_dir"] = args.full_dir
+    if args.jsonl_dir:
+        cfg["output"]["jsonl_dir"] = args.jsonl_dir
 
     chunks = load_chunks(Path(args.chunks))
-    out_dir, atoms_dir, report_path = _resolve(args, cfg)
+    out_dir, compiled_dir, report_path = _resolve(args, cfg)
     prefix_docs = check_doc_prefixes(chunks)
 
     cache, bad = load_cache(out_dir / cfg["output"]["cache"])
@@ -1303,12 +1530,14 @@ def main() -> int:
               f"　结构化 {cfg['api']['structured_mode']}")
         if bad:
             print(f"账本有 {bad} 行无法解析")
-        files = "、".join(f"{p}.jsonl" for p in sorted(prefix_docs))
-        print(f"原子 → {atoms_dir}（{len(prefix_docs)} 个序号文件：{files}）")
+        files = "、".join(f"{p}.md" for p in sorted(prefix_docs))
+        print(f"编译产物 → {compiled_dir}（{len(prefix_docs)} 个序号文件：{files}）")
+        print(f"导航索引 → {compiled_dir / '_index.md'}")
         print(f"账本 → {out_dir / cfg['output']['cache']}")
-        print("原子格式 → 紧凑（一块一行）")
-        if args.full_dir or cfg["output"].get("full_dir"):
-            print(f"完整版 → {args.full_dir or cfg['output']['full_dir']}")
+        print("产物格式 → 锚点 Markdown（不写 quote）")
+        jsonl_dir = str(cfg["output"].get("jsonl_dir") or "").strip()
+        if jsonl_dir:
+            print(f"完整 JSONL → {jsonl_dir}")
         return 0
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1318,17 +1547,18 @@ def main() -> int:
         print(str(exc), file=sys.stderr)
         return 2
 
-    stats = asyncio.run(_pipeline(args, cfg, chunks, client, out_dir, atoms_dir))
+    stats = asyncio.run(_pipeline(args, cfg, chunks, client, out_dir, compiled_dir))
 
     compact_cache(out_dir / cfg["output"]["cache"])
     report_path.parent.mkdir(parents=True, exist_ok=True)
     paths = {
-        "atoms": atoms_dir,
+        "compiled": compiled_dir,
+        "index": compiled_dir / "_index.md",
         "cache": out_dir / cfg["output"]["cache"],
     }
-    full_dir = str(cfg["output"].get("full_dir") or "").strip()
-    if full_dir:
-        paths["full"] = Path(full_dir)
+    jsonl_dir = str(cfg["output"].get("jsonl_dir") or "").strip()
+    if jsonl_dir:
+        paths["jsonl"] = Path(jsonl_dir)
     text = render_report(stats, cfg, paths)
     report_path.write_text(text, encoding="utf-8")
     print("\n" + text)

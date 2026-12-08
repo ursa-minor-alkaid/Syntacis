@@ -5,13 +5,13 @@ validate_cards.py —— 原子化产物校验：atoms/<序号>.jsonl → 报告
 
 为什么这一层必须有，而且必须是脚本
 ----------------------------------
-模型自检等于没检。原子化阶段最常见的隐性 bug 是：它把关键词和短句写得很像原文，
-实际改了字、换了词，或者根本不是这一块里的句子。唯一可靠的防线是【把短句拉回原文比对】。
+模型自检等于没检。原子化阶段最常见的隐性 bug 是：它把 quote 写得很像原文，
+实际改了字、换了词，或者根本不是这一块里的句子。唯一可靠的防线是【把 quote 拉回原文比对】。
 
 本脚本只做四件事
 ----------------
-1. 形状校验：id、term、text、chunk_id 齐不齐，id 重不重（紧凑行会自动展开成原子）。
-2. 溯源校验：chunk_id 存在吗？text 真是本块原文的连续片段吗？（防幻觉的核心）
+1. 形状校验：id、kind、entity、claim、quote、chunk_id 齐不齐，id 重不重（账本与旧紧凑行会自动展开成原子）。
+2. 溯源校验：chunk_id 存在吗？quote 真是本块正文的连续片段吗？是否误取自 prev_context？（防幻觉的核心）
 3. 覆盖检查：长块一条原子都没有时报警，抓整块漏抽。
 4. 分流：ERROR 进 retry.jsonl（只重跑出问题的块），WARN 进 review.md。
 
@@ -44,7 +44,7 @@ except ModuleNotFoundError:
 
 DEFAULT_CONFIG = {
     "input": {
-        "atoms": "ai/machina/atoms",
+        "atoms": "ai/machina/atomize/atomize_cache.jsonl",
         "chunks": "ai/machina/chunks/chunks.jsonl",
         "cache": "",
         "glob": ["*.jsonl", "*.json"],
@@ -52,23 +52,31 @@ DEFAULT_CONFIG = {
     },
     "fields": {
         "id": ["id"],
-        "term": ["term"],
-        "text": ["text"],
+        "kind": ["kind"],
+        "entity": ["entity"],
+        "claim": ["claim"],
+        "quote": ["quote"],
         "chunk_id": ["chunk_id"],
-        "required": ["id", "term", "text", "chunk_id"],
+        "required": ["id", "kind", "entity", "claim", "quote", "chunk_id"],
     },
     "checks": {
         "required": True,
         "id_unique": True,
         "chunk_exists": True,
-        "require_text": True,
-        "text_grounded": True,
-        "text_in_chunk": True,
+        "require_quote": True,
+        "quote_grounded": True,
+        "quote_in_chunk": True,
+        "overlap_leak": True,
+        "dead_atom": True,
+        "entity_grounded": True,
+        "table_shred_warn": True,
         "chunk_coverage": True,
     },
     "limits": {
-        "min_text_chars": 8,
-        "min_coverage": 0.88,
+        "min_quote_chars": 8,
+        "min_coverage": 0.85,
+        "min_claim_chars": 10,
+        "min_claim_info_chars": 6,
         "min_chars_warn": 120,
     },
     "output": {
@@ -80,13 +88,13 @@ DEFAULT_CONFIG = {
 }
 
 CONFIG_TEMPLATE = """# validate_cards 配置模板
-# 校验按讲义序号分组的原子 JSONL。通常只需要改 [input] 的路径。
+# 校验原子账本或完整 JSONL。通常只需要改 [input] 的路径。
 
 # ───────────── 输入 ─────────────
 [input]
-atoms  = "ai/machina/atoms"                  # 原子目录，或单个 .jsonl
+atoms  = "ai/machina/atomize/atomize_cache.jsonl"  # 账本、完整原子 JSONL，或其目录
 chunks = "ai/machina/chunks/chunks.jsonl"     # chunk_notes.py 的产出，用来回查原文
-cache  = ""                       # 可选：atomize_cache.jsonl，用来读取零产出原因
+cache  = ""                       # 可选：另指一份账本，用来读取零产出原因
 glob   = ["*.jsonl", "*.json"]
 encoding = "utf-8"
 
@@ -94,28 +102,36 @@ encoding = "utf-8"
 # 左边是【规范名】（脚本内部用），右边是原子行里实际写的名字（可写多个别名）
 [fields]
 id       = ["id"]
-term     = ["term"]
-text     = ["text"]               # 防幻觉的核心字段：必须是原文连续片段
+kind     = ["kind"]
+entity   = ["entity"]
+claim    = ["claim"]
+quote    = ["quote"]              # 防幻觉的核心字段：必须是 extract_target 原文连续片段
 chunk_id = ["chunk_id"]
 
 # 必填项（规范名）
-required = ["id", "term", "text", "chunk_id"]
+required = ["id", "kind", "entity", "claim", "quote", "chunk_id"]
 
 # ───────────── 检查开关 ─────────────
 [checks]
 required        = true   # 缺必填字段
 id_unique       = true   # id 重复
 chunk_exists    = true   # chunk_id 能在 chunks.jsonl 里找到
-require_text    = true   # 必须有 text
-text_grounded   = true   # text 必须是原文连续片段 ← 最重要的一条
-text_in_chunk   = true   # text 必须落在它声明的那个 chunk 里
+require_quote   = true   # 必须有 quote
+quote_grounded  = true   # quote 必须是本块正文的连续片段 ← 最重要的一条
+quote_in_chunk  = true   # quote 必须落在它声明的那个 chunk 里
+overlap_leak    = true   # quote 来自 prev_context → E09 跨区误抽
+dead_atom       = true   # entity == claim 或信息量不足 → E10 空壳死词
+entity_grounded = true   # claim 里的分子名、缩写、数字必须在原文有出处 → E11
+table_shred_warn = true  # 对比表未产出 compare 原子 → W10
 chunk_coverage  = true   # 块零产出检测（抓整块漏抽）
 
 # ───────────── 阈值 ─────────────
 [limits]
-min_text_chars = 8     # 太短的短句没有鉴别力
-min_coverage   = 0.88  # 子串匹配失败时，接近度高于此值只记 WARN（改写），低于则 ERROR（幻觉）
-min_chars_warn = 120   # 块可见字数达到此值却零产出 → W08，防止整块漏抽
+min_quote_chars = 8      # 太短的证据片段没有鉴别力
+min_coverage    = 0.85   # 子串匹配失败时，接近度高于此值只记 WARN（改写），低于则 ERROR（幻觉）
+min_claim_chars = 10     # 非 compare 原子的 claim 归一化后最少字符数
+min_claim_info_chars = 6 # 去掉 entity 后 claim 仍应保留的信息字符数
+min_chars_warn  = 120    # 块可见字数达到此值却零产出 → W08，防止整块漏抽
 
 # ───────────── 输出 ─────────────
 [output]
@@ -132,12 +148,16 @@ FIX_HINT = {
     "E01": "补字段。让模型只补这一个字段，不要整块重写，否则会把已通过的内容改坏",
     "E04": "id 撞了：检查是否重复编译了同一个块",
     "E05": "核对 chunk_id；如果原文确实没有这块，说明原子不是从这批材料抽的",
-    "E06": "补 text：从本块原文原样复制一句，不能概括",
-    "E07": "把该块原文发给模型，要求它只输出原文真实存在的句子；编的就删",
+    "E06": "补 quote：从 extract_target 原样复制一句，不能概括",
+    "E07": "把该块正文发给模型，要求它只输出原文真实存在的句子；编的就删",
     "E08": "chunk_id 写错了，改成引用实际所在的那一块",
-    "W07": "短句太短没有鉴别力：换一句更完整的原文",
+    "E09": "quote 来自 prev_context：删除该原子，或从 extract_target 重新取证",
+    "E10": "空壳死词：删除，或把 entity 与 claim 合并成有谓语的完整断言",
+    "E11": "claim 里的分子名或数值在原文找不到：改回原文写法，原文没有就删",
+    "W07": "证据片段太短没有鉴别力：换一句更完整的原文",
     "W08": "这一块没抽到原子：确认原文确实无内容，或只有图片/流程提示词",
-    "W09": "短句被改写过：让模型只复制原文，不要润色",
+    "W09": "quote 被改写过：让模型只复制原文，不要润色",
+    "W10": "对比表疑似碎裂：改成 1 条 kind=compare 原子，claim 保留精简 Markdown 表格",
 }
 
 
@@ -276,13 +296,259 @@ def best_match(piece: str, text: str) -> str:
     return text[max(0, lo - 15):min(len(text), hi + 15)].replace("\n", " ").strip()
 
 
+# ══════════════════════════ 敏感实体与数值 ══════════════════════════
+
+_DASHES = "‐‑‒–—―"
+_TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:[-–—/*][A-Za-z0-9α-ωΑ-Ωγβ]+)*")
+_GENERIC_ABBR = {"vs", "eg", "ie", "and", "or", "not", "url", "pdf", "md",
+                 "html", "json", "csv", "api"}
+_NUM_PATTERNS = [
+    re.compile(r"\d+(?:\.\d+)?\s*%", re.I),
+    re.compile(r"-?\d+(?:\.\d+)?\s*(?:℃|°C)", re.I),
+    re.compile(r"\b(?:19|20)\d{2}\b", re.I),
+    re.compile(r"\d+\s*\^\s*\{?\d+\}?", re.I),
+    re.compile(r"\d+(?:\.\d+)?\s*(?:μl|µl|ul|ml|mL|mg|kg|μg|µg|ng|mmol|mol|"
+               r"mM|μM|µM|nM|min|级|万|亿)", re.I),
+]
+
+
+def _norm_symbol(s: str) -> str:
+    """NFKC + 小写 + 统一连字符，供宽松比对。"""
+    t = unicodedata.normalize("NFKC", s or "").lower()
+    for dash in _DASHES:
+        t = t.replace(dash, "-")
+    return t
+
+
+def _compact_symbol(s: str) -> str:
+    """去掉空白、连字符、花括号与 ^，让 MHC I / MHC-I、10^11 / 10^{11} 等价。"""
+    return re.sub(r"[\s\-{}\\^]", "", _norm_symbol(s))
+
+
+def _sensitive(tok: str) -> bool:
+    lower = tok.lower()
+    if lower in _GENERIC_ABBR:
+        return False
+    if sum(1 for c in tok if c.isalpha()) < 2:
+        return False
+    return (any(c.isupper() for c in tok) or any(c.isdigit() for c in tok)
+            or any(c in tok for c in "-–—"))
+
+
+def extract_sensitive_tokens(claim: str) -> list[str]:
+    """抽取 claim 里需要回原文核对的生物医学标识与关键数值。"""
+    text = unicodedata.normalize("NFKC", claim or "")
+    found: list[str] = []
+    for m in _TOKEN_RE.finditer(text):
+        tok = m.group(0)
+        if _sensitive(tok):
+            found.append(tok)
+    for pattern in _NUM_PATTERNS:
+        for m in pattern.finditer(text):
+            found.append(m.group(0))
+    out: list[str] = []
+    seen: set[str] = set()
+    for tok in found:
+        key = _compact_symbol(tok)
+        if key and key not in seen:
+            seen.add(key)
+            out.append(tok)
+    return out
+
+
+def token_in_pool(token: str, pool_norm: str, pool_compact: str) -> bool:
+    if _norm_symbol(token) in pool_norm:
+        return True
+    return _compact_symbol(token) in pool_compact
+
+
+# ══════════════════════════ 校验 ══════════════════════════
+
+def check_atom(atom: dict, cfg: dict, chunks: dict[str, dict],
+               id_counter: Counter) -> list[dict]:
+    F, C, L = cfg["fields"], cfg["checks"], cfg["limits"]
+    issues: list[dict] = []
+
+    atom_id = get_field(atom, "id", cfg) or "?"
+    atom["_aid"] = atom_id
+    id_counter[atom_id] += 1
+    chunk_id = get_field(atom, "chunk_id", cfg)
+    kind = get_field(atom, "kind", cfg)
+    entity = get_field(atom, "entity", cfg)
+    claim = get_field(atom, "claim", cfg)
+    quote = get_field(atom, "quote", cfg)
+
+    def add(level, code, field, msg, detail=""):
+        issues.append({"level": level, "code": code, "field": field,
+                       "msg": msg, "detail": detail, "chunk_id": chunk_id})
+
+    # ---- 1. 必填 ----
+    if C["required"]:
+        for name in F.get("required", []):
+            if not get_field(atom, name, cfg):
+                add("ERROR", "E01 缺字段", name,
+                    f"必填字段「{human_field(name, cfg)}」为空或缺失")
+
+    # ---- 2. chunk 定位 ----
+    chunk = chunks.get(chunk_id) if chunk_id else None
+    if C["chunk_exists"] and chunk_id and chunks and chunk is None:
+        add("ERROR", "E05 块不存在", "chunk_id",
+            f"chunk_id「{chunk_id}」不在 chunks.jsonl 里，无法回查原文")
+
+    # ---- 3. quote 必须有 ----
+    if C["require_quote"] and not quote:
+        add("ERROR", "E06 无证据短句", "quote",
+            "缺 quote：原子无法回查原文，视为不可信")
+
+    # ---- 4. quote 溯源（核心）----
+    if quote and chunk:
+        source_text = chunk.get("text", "") or ""
+        prev_text = chunk.get("prev_context", "") or ""
+        q_norm = norm(quote)
+        s_norm = norm(source_text)
+        too_short = len(q_norm) < int(L["min_quote_chars"])
+        grounded = bool(q_norm) and q_norm in s_norm
+        min_cov = float(L["min_coverage"])
+        cov = 1.0 if grounded else coverage(quote, source_text)
+
+        # 先判跨区误抽：quote 出自 prev_context，而不是本块正文
+        leaked = False
+        if C.get("overlap_leak") and not grounded and not too_short and prev_text:
+            if q_norm and (q_norm in norm(prev_text) or coverage(quote, prev_text) >= min_cov):
+                leaked = True
+                add("ERROR", "E09 跨区误抽", "quote",
+                    "quote 来自上一块的重叠上下文 prev_context，不在本块正文里")
+
+        if C["quote_grounded"]:
+            if too_short:
+                add("WARN", "W07 证据片段过短", "quote",
+                    f"证据片段太短（{len(q_norm)} 字），没有鉴别力", quote)
+            elif grounded:
+                pass
+            elif leaked:
+                pass                              # E09 已经报过，不重复报 E07
+            elif cov >= min_cov:
+                add("WARN", "W09 证据有改动", "quote",
+                    f"不是原文连续片段，但覆盖率 {cov:.0%}，像是被轻微改写", quote)
+            else:
+                near = best_match(quote, source_text)
+                detail = quote
+                if near and cov >= 0.35:
+                    detail += f"\n最接近的原文：{near}"
+                add("ERROR", "E07 证据无出处", "quote",
+                    f"原文中找不到（覆盖率 {cov:.0%}）→ 幻觉嫌疑", detail)
+
+        if (C["quote_in_chunk"] and not too_short and not grounded
+                and not leaked and cov < min_cov):
+            for other_id, other in chunks.items():
+                if other_id != chunk_id and q_norm in norm(other.get("text", "")):
+                    add("ERROR", "E08 引错块", "chunk_id",
+                        f"这段证据实际在第 {other_id} 块，不在 {chunk_id}")
+                    break
+
+    # ---- 5. 空壳 / 死词 ----
+    if C.get("dead_atom"):
+        e_norm, c_norm = norm(entity), norm(claim)
+        if e_norm and c_norm and e_norm == c_norm:
+            add("ERROR", "E10 空壳死词", "claim",
+                "entity 与 claim 归一化后相同，属于没有信息量的空壳原子")
+        elif kind != "compare" and c_norm and len(c_norm) < int(L["min_claim_chars"]):
+            add("ERROR", "E10 空壳死词", "claim",
+                f"claim 过短（{len(c_norm)} 字），缺少实质命题")
+        elif kind != "compare" and e_norm and c_norm:
+            rest = c_norm.replace(e_norm, "", 1)
+            if len(rest) < int(L["min_claim_info_chars"]):
+                add("ERROR", "E10 空壳死词", "claim",
+                    f"claim 去掉 entity 后仅剩 {len(rest)} 字，疑似同义复读")
+
+    # ---- 6. 关键实体与数值防幻觉 ----
+    if C.get("entity_grounded") and claim and chunk is not None:
+        pool = "\n".join([chunk.get("text", "") or "",
+                          chunk.get("prev_context", "") or "",
+                          chunk.get("section_path", "") or "",
+                          chunk.get("doc", "") or ""])
+        pool_norm, pool_compact = _norm_symbol(pool), _compact_symbol(pool)
+        missing = [t for t in extract_sensitive_tokens(claim)
+                   if not token_in_pool(t, pool_norm, pool_compact)]
+        if missing:
+            add("ERROR", "E11 实体或数值无出处", "claim",
+                f"claim 含原文找不到的术语或数值：{'、'.join(missing[:8])}",
+                "未命中：" + "、".join(missing))
+
+    return issues
+
+
+def run_checks(atoms: list[dict], cfg: dict, chunks: dict[str, dict],
+               empty_reasons: dict[str, str] | None = None) -> tuple[list[dict], dict]:
+    id_counter: Counter = Counter()
+    all_issues: list[dict] = []
+    for a in atoms:
+        for iss in check_atom(a, cfg, chunks, id_counter):
+            iss["atom"] = a["_aid"]
+            iss["path"] = a.get("_path", "")
+            iss["title"] = (get_field(a, "entity", cfg) or a["_aid"])[:40]
+            all_issues.append(iss)
+
+    if cfg["checks"]["id_unique"]:
+        for atom_id, n in id_counter.items():
+            if n > 1:
+                all_issues.append({"level": "ERROR", "code": "E04 id 重复",
+                                   "field": "id", "atom": atom_id, "title": atom_id,
+                                   "msg": f"id「{atom_id}」出现 {n} 次", "detail": ""})
+
+    # ---- 对比表碎裂：compare 块产出多条原子却没有 compare 原子 ----
+    if cfg["checks"].get("table_shred_warn", True) and chunks:
+        by_chunk: dict[str, list[dict]] = defaultdict(list)
+        for a in atoms:
+            by_chunk[get_field(a, "chunk_id", cfg)].append(a)
+        for cid, ch in chunks.items():
+            if ch.get("table_role") != "compare":
+                continue
+            group = by_chunk.get(cid) or []
+            if len(group) >= 4 and not any(get_field(a, "kind", cfg) == "compare"
+                                           for a in group):
+                all_issues.append({
+                    "level": "WARN", "code": "W10 对比表疑似碎裂", "field": "kind",
+                    "atom": "—", "title": cid, "chunk_id": cid, "path": "",
+                    "msg": f"块 {cid} 是对比表，产出 {len(group)} 条原子却没有 kind=compare",
+                    "detail": "改为 1 条 compare 原子，claim 保留精简 Markdown 表格",
+                })
+
+    # ---- 块 → 原子反向覆盖：抓整块漏抽 ----
+    if cfg["checks"].get("chunk_coverage", True) and chunks:
+        per_chunk = Counter(get_field(a, "chunk_id", cfg) for a in atoms)
+        thr = int(cfg["limits"].get("min_chars_warn", 120))
+        for cid, ch in chunks.items():
+            if per_chunk.get(cid):
+                continue
+            source_text = ch.get("text", "") or ""
+            vis = int(ch.get("n_visible_chars") or len(norm(source_text)))
+            if vis < thr:
+                continue      # 纯图 / 少字块不报，避免噪音
+            reason = (empty_reasons or {}).get(cid) or "账本未记录原因"
+            all_issues.append({
+                "level": "WARN", "code": "W08 块零产出", "field": "chunk_id",
+                "atom": "—", "title": cid, "chunk_id": cid, "path": "",
+                "msg": f"块 {cid}（{vis} 字）没有产出任何原子，可能整块漏抽",
+                "detail": f"{source_text.strip()[:120]}\n零产出原因：{reason}",
+            })
+
+    stats = {
+        "atoms": len(atoms),
+        "chunks": len(chunks),
+        "by_level": dict(Counter(i["level"] for i in all_issues)),
+        "by_code": dict(Counter(i["code"] for i in all_issues)),
+        "clean": sum(1 for a in atoms
+                     if not any(i["atom"] == a["_aid"] and i["level"] == "ERROR"
+                                for i in all_issues)),
+    }
+    return all_issues, stats
+
+
 # ══════════════════════════ 读取 ══════════════════════════
 
 def expand_compact(row: dict) -> list[dict]:
-    """把 {"c": chunk_id, "a": [[term, text], ...]} 展开成逐条原子。
-
-    id 按顺序重建为 <chunk_id>-aNN，与完整版一致；坏二元组留空交给 E06 报出来。
-    """
+    """兼容旧的紧凑行 {"c": chunk_id, "a": [[term, text], ...]}。"""
     cid = str(row.get("c") or "")
     pairs = row.get("a")
     if not cid or not isinstance(pairs, list):
@@ -292,13 +558,19 @@ def expand_compact(row: dict) -> list[dict]:
         term = text = ""
         if isinstance(pair, (list, tuple)) and len(pair) >= 2:
             term, text = str(pair[0] or ""), str(pair[1] or "")
-        out.append({"id": f"{cid}-a{i:02d}", "term": term, "text": text, "chunk_id": cid})
+        out.append({"id": f"{cid}-a{i:02d}", "entity": term, "claim": text,
+                    "quote": text, "chunk_id": cid})
     return out
 
 
-def load_atoms(target: Path, cfg: dict) -> list[dict]:
+def load_atoms(target: Path, cfg: dict) -> tuple[list[dict], dict[str, str]]:
+    """读取原子：账本（最后一行生效）、完整原子 JSONL/目录、旧紧凑行。
+
+    返回 (原子列表, 账本里的零产出原因)。
+    """
     enc = cfg["input"]["encoding"]
     atoms: list[dict] = []
+    empty_reasons: dict[str, str] = {}
     if target.is_file():
         files = [target]
     elif target.is_dir():
@@ -309,6 +581,7 @@ def load_atoms(target: Path, cfg: dict) -> list[dict]:
         sys.exit(f"原子路径不存在：{target}")
 
     for f in files:
+        rows: list[dict] = []
         if f.suffix.lower() == ".jsonl":
             for line in f.read_text(encoding=enc, errors="replace").splitlines():
                 line = line.strip()
@@ -319,20 +592,40 @@ def load_atoms(target: Path, cfg: dict) -> list[dict]:
                 except json.JSONDecodeError as e:
                     sys.exit(f"{f.name} 有非法 JSON 行：{e}")
                 if isinstance(d, dict):
-                    expanded = expand_compact(d) if ("c" in d and "a" in d) else [d]
-                    for atom in expanded:
-                        atom.setdefault("_path", str(f))
-                        atoms.append(atom)
+                    rows.append(d)
         elif f.suffix.lower() == ".json":
             data = json.loads(f.read_text(encoding=enc, errors="replace"))
             rows = data if isinstance(data, list) else data.get("atoms", [])
-            for d in rows:
-                if isinstance(d, dict):
-                    expanded = expand_compact(d) if ("c" in d and "a" in d) else [d]
-                    for atom in expanded:
-                        atom.setdefault("_path", str(f))
-                        atoms.append(atom)
-    return atoms
+        else:
+            continue
+
+        ledger: dict[str, dict] = {}
+        for d in rows:
+            if not isinstance(d, dict):
+                continue
+            if ("status" in d and isinstance(d.get("atoms"), list)
+                    and d.get("chunk_id")):
+                ledger[str(d["chunk_id"])] = d      # 账本行：同一个 chunk 取最后一行
+                continue
+            expanded = expand_compact(d) if ("c" in d and "a" in d) else [d]
+            for atom in expanded:
+                atom.setdefault("_path", str(f))
+                atoms.append(atom)
+
+        for cid, row in ledger.items():
+            status = str(row.get("status") or "")
+            if status == "ok":
+                for i, atom in enumerate(row.get("atoms") or [], 1):
+                    if not isinstance(atom, dict):
+                        continue
+                    item = dict(atom)
+                    item.setdefault("id", f"{cid}-a{i:02d}")
+                    item.setdefault("chunk_id", cid)
+                    item["_path"] = str(f)
+                    atoms.append(item)
+            elif status == "empty":
+                empty_reasons[cid] = str(row.get("no_atom_reason") or "").strip()
+    return atoms, empty_reasons
 
 
 def load_chunks(path: Path | None) -> dict[str, dict]:
@@ -389,126 +682,6 @@ def get_field(atom: dict, name: str, cfg: dict) -> str:
     return ""
 
 
-# ══════════════════════════ 校验 ══════════════════════════
-
-def check_atom(atom: dict, cfg: dict, chunks: dict[str, dict],
-               id_counter: Counter) -> list[dict]:
-    F, C, L = cfg["fields"], cfg["checks"], cfg["limits"]
-    issues: list[dict] = []
-
-    atom_id = get_field(atom, "id", cfg) or "?"
-    atom["_aid"] = atom_id
-    id_counter[atom_id] += 1
-    chunk_id = get_field(atom, "chunk_id", cfg)
-    term = get_field(atom, "term", cfg)
-    text = get_field(atom, "text", cfg)
-
-    def add(level, code, field, msg, detail=""):
-        issues.append({"level": level, "code": code, "field": field,
-                       "msg": msg, "detail": detail, "chunk_id": chunk_id})
-
-    # ---- 1. 必填 ----
-    if C["required"]:
-        for name in F.get("required", []):
-            if not get_field(atom, name, cfg):
-                add("ERROR", "E01 缺字段", name,
-                    f"必填字段「{human_field(name, cfg)}」为空或缺失")
-
-    # ---- 2. chunk 定位 ----
-    chunk = chunks.get(chunk_id) if chunk_id else None
-    if C["chunk_exists"] and chunk_id and chunks and chunk is None:
-        add("ERROR", "E05 块不存在", "chunk_id",
-            f"chunk_id「{chunk_id}」不在 chunks.jsonl 里，无法回查原文")
-
-    # ---- 3. text 溯源（核心）----
-    if C["require_text"] and not text:
-        add("ERROR", "E06 无短句", "text",
-            "缺 text：原子无法回查原文，视为不可信")
-    if text and chunk:
-        source_text = chunk.get("text", "") or ""
-        text_n = norm(text)
-        source_n = norm(source_text)
-        too_short = len(text_n) < int(L["min_text_chars"])
-
-        if C["text_grounded"]:
-            if too_short:
-                add("WARN", "W07 短句过短", "text",
-                    f"短句太短（{len(text_n)} 字），没有鉴别力", text)
-            elif text_n and text_n in source_n:
-                pass
-            else:
-                cov = coverage(text, source_text)
-                near = best_match(text, source_text)
-                if cov >= float(L["min_coverage"]):
-                    add("WARN", "W09 短句有改动", "text",
-                        f"不是原文连续片段，但覆盖率 {cov:.0%}，像是被轻微改写", text)
-                else:
-                    add("ERROR", "E07 短句无出处", "text",
-                        f"原文中找不到（覆盖率 {cov:.0%}）→ 幻觉嫌疑", text)
-                    if near and cov >= 0.35:
-                        issues[-1]["detail"] += f"\n最接近的原文：{near}"
-
-        if C["text_in_chunk"] and not too_short:
-            if not (text_n and text_n in source_n) \
-                    and coverage(text, source_text) < float(L["min_coverage"]):
-                for other_id, other in chunks.items():
-                    if other_id != chunk_id and text_n in norm(other.get("text", "")):
-                        add("ERROR", "E08 引错块", "chunk_id",
-                            f"这段短句实际在第 {other_id} 块，不在 {chunk_id}")
-                        break
-
-    return issues
-
-
-def run_checks(atoms: list[dict], cfg: dict, chunks: dict[str, dict],
-               empty_reasons: dict[str, str] | None = None) -> tuple[list[dict], dict]:
-    id_counter: Counter = Counter()
-    all_issues: list[dict] = []
-    for a in atoms:
-        for iss in check_atom(a, cfg, chunks, id_counter):
-            iss["atom"] = a["_aid"]
-            iss["path"] = a.get("_path", "")
-            iss["title"] = (get_field(a, "term", cfg) or a["_aid"])[:40]
-            all_issues.append(iss)
-
-    if cfg["checks"]["id_unique"]:
-        for atom_id, n in id_counter.items():
-            if n > 1:
-                all_issues.append({"level": "ERROR", "code": "E04 id 重复",
-                                   "field": "id", "atom": atom_id, "title": atom_id,
-                                   "msg": f"id「{atom_id}」出现 {n} 次", "detail": ""})
-
-    # ---- 块 → 原子反向覆盖：抓整块漏抽 ----
-    if cfg["checks"].get("chunk_coverage", True) and chunks:
-        per_chunk = Counter(get_field(a, "chunk_id", cfg) for a in atoms)
-        thr = int(cfg["limits"].get("min_chars_warn", 120))
-        for cid, ch in chunks.items():
-            if per_chunk.get(cid):
-                continue
-            source_text = ch.get("text", "") or ""
-            vis = int(ch.get("n_visible_chars") or len(norm(source_text)))
-            if vis < thr:
-                continue      # 纯图 / 少字块不报，避免噪音
-            reason = (empty_reasons or {}).get(cid) or "账本未记录原因"
-            all_issues.append({
-                "level": "WARN", "code": "W08 块零产出", "field": "chunk_id",
-                "atom": "—", "title": cid, "chunk_id": cid, "path": "",
-                "msg": f"块 {cid}（{vis} 字）没有产出任何原子，可能整块漏抽",
-                "detail": f"{source_text.strip()[:120]}\n零产出原因：{reason}",
-            })
-
-    stats = {
-        "atoms": len(atoms),
-        "chunks": len(chunks),
-        "by_level": dict(Counter(i["level"] for i in all_issues)),
-        "by_code": dict(Counter(i["code"] for i in all_issues)),
-        "clean": sum(1 for a in atoms
-                     if not any(i["atom"] == a["_aid"] and i["level"] == "ERROR"
-                                for i in all_issues)),
-    }
-    return all_issues, stats
-
-
 # ══════════════════════════ 输出 ══════════════════════════
 
 def render_report(stats: dict, issues: list[dict], cfg: dict) -> str:
@@ -519,7 +692,7 @@ def render_report(stats: dict, issues: list[dict], cfg: dict) -> str:
     L.append(f"ERROR {lv.get('ERROR', 0)}　WARN {lv.get('WARN', 0)}　INFO {lv.get('INFO', 0)}")
     if not stats["chunks"]:
         L += ["",
-              "⚠ 没有块索引：只做了形状检查，text 没有回查原文。",
+              "⚠ 没有块索引：只做了形状检查，quote 没有回查原文。",
               "   这种情况下「干净」不代表可信——先跑 chunk_notes.py 拿到 chunks.jsonl。"]
     if stats["by_code"]:
         L.append("")
@@ -557,7 +730,7 @@ def render_review(issues: list[dict], cfg: dict) -> str:
     warn = [i for i in issues if i["level"] == "WARN"]
     L = ["# 送审清单", "",
          f"ERROR {len(err)} 条 · WARN {len(warn)} 条。", "",
-         "> 用法：把「短句无出处」这几条连同原文一起发给模型，让它重抽该块；",
+         "> 用法：把「证据无出处」这几条连同原文一起发给模型，让它重抽该块；",
          "> 其余 WARN 自己扫一眼即可。", ""]
 
     if err:
@@ -571,7 +744,7 @@ def render_review(issues: list[dict], cfg: dict) -> str:
             if hint:
                 L.append(f"- 建议：{hint}")
             if i["code"].startswith("E07"):
-                L.append(f"- 原子短句：`{i.get('detail', '').splitlines()[0][:200]}`")
+                L.append(f"- 证据片段：`{i.get('detail', '').splitlines()[0][:200]}`")
                 extra = [ln for ln in i.get("detail", "").splitlines() if ln.startswith("最接近")]
                 if extra:
                     L.append(f"- {extra[0]}")
@@ -622,14 +795,15 @@ def render_retry(issues: list[dict], chunks: dict[str, dict]) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="原子校验：id / term / text / chunk 溯源，分流成 送审 + 重跑",
+        description="原子校验：kind / entity / claim / quote / chunk 溯源，分流成 送审 + 重跑",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="例：python validate_cards.py atoms/ --chunks chunks/chunks.jsonl")
-    ap.add_argument("atoms", nargs="?", help="原子目录或 .jsonl")
+        epilog="例：python validate_cards.py atomize/atomize_cache.jsonl "
+               "--chunks chunks/chunks.jsonl")
+    ap.add_argument("atoms", nargs="?", help="账本、完整原子目录或 .jsonl")
     ap.add_argument("--config", help="TOML/JSON 配置")
     ap.add_argument("--init-config", metavar="PATH", help="生成配置模板后退出")
     ap.add_argument("--chunks", help="chunks.jsonl 路径（回查原文用）")
-    ap.add_argument("--cache", help="atomize_cache.jsonl 路径（读取零产出原因）")
+    ap.add_argument("--cache", help="另一份 atomize_cache.jsonl（读取零产出原因）")
     ap.add_argument("--out-dir", default="ai/machina/validation",
                     help="产出目录（默认 ai/machina/validation，不存在会自动新建）")
     ap.add_argument("--strict", action="store_true", help="有 WARN 也返回非零（更严）")
@@ -652,9 +826,9 @@ def main() -> int:
     cache_arg = args.cache or cfg["input"].get("cache") or ""
     cache_path = Path(cache_arg) if cache_arg else None
 
-    atoms = load_atoms(atoms_path, cfg)
+    atoms, ledger_reasons = load_atoms(atoms_path, cfg)
     chunks = load_chunks(chunks_path)
-    empty_reasons = load_empty_reasons(cache_path)
+    empty_reasons = {**ledger_reasons, **load_empty_reasons(cache_path)}
 
     issues, stats = run_checks(atoms, cfg, chunks, empty_reasons)
 

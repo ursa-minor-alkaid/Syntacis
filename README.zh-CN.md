@@ -18,7 +18,7 @@
 |---|---|---|
 | OrdiNotarum | 通用笔记整理：提取、去噪、规范化、合并、导出 | `skills/ordinotarum/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、AI 长文本压缩、图片引用格式化、文件追踪 | `skills/texturanexus/SKILL.md` |
-| MachinaNotarum | 课程笔记原子化：结构感知切块、并发抽取只含关键词与原文短句的 `{term,text}` 原子、机械原文校验与定向重抽 | `skills/machinanotarum/SKILL.md` |
+| MachinaNotarum | 课程笔记原子化：结构感知切块、并发抽取高密度命题与逐字证据、锚点 Markdown 编译、机械原文校验与定向重抽 | `skills/machinanotarum/SKILL.md` |
 
 ## 目录
 

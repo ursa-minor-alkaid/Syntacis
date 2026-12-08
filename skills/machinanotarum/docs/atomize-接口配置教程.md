@@ -82,20 +82,20 @@ python -c "import os;print(bool(os.environ.get('DEEPSEEK_API_KEY')))"
 ## 第 5 步：先跑 5 块试试
 
 ```powershell
-python "d:/Programming/PluginDeveloping/Syntacis/skills/machinanotarum/scripts/atomize.py" "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/chunks/chunks.jsonl" --config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/atomize.toml" --out-dir "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/atomize" --atoms-dir "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/atoms" --limit 5
+python "d:/Programming/PluginDeveloping/Syntacis/skills/machinanotarum/scripts/atomize.py" "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/chunks/chunks.jsonl" --config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/atomize.toml" --out-dir "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/atomize" --compiled-dir "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/compiled" --limit 5
 ```
 
-跑完看 `local/syntacis/atomize/atomize-report.txt`：失败块是 0，抽查 `atoms/` 里的 term 与 text 没问题，就去掉 `--limit 5` 全量跑一遍。
+跑完看 `local/syntacis/atomize/atomize-report.txt`：失败块是 0，抽查 `compiled/` 里的 `entity` 与 `claim` 没问题，就去掉 `--limit 5` 全量跑一遍。`quote` 只留在账本里供校验，不进交付文件。
 
 前提：`local/syntacis/chunks/chunks.jsonl` 需先用 `chunk_notes.py` 把笔记切成块生成，才有东西可抽。
 
 ## 第 6 步：校验
 
 ```powershell
-python "d:/Programming/PluginDeveloping/Syntacis/skills/machinanotarum/scripts/validate_cards.py" "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/atoms" --config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/validate.toml" --chunks "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/chunks/chunks.jsonl" --cache "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/atomize/atomize_cache.jsonl" --out-dir "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/validation"
+python "d:/Programming/PluginDeveloping/Syntacis/skills/machinanotarum/scripts/validate_cards.py" "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/atomize/atomize_cache.jsonl" --config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/validate.toml" --chunks "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/chunks/chunks.jsonl" --out-dir "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/validation"
 ```
 
-ERROR 必须为 0；有 ERROR 按 `validation/retry.jsonl` 定向重抽。
+ERROR 必须为 0；有 ERROR 按 `validation/retry.jsonl` 定向重抽。`E09` 表示 `quote` 取自上一块的重叠上下文，`E10` 表示空壳原子，`E11` 表示 `claim` 里的术语或数值在原文找不到，三类都要清零。
 
 ## 报错对照
 
@@ -107,6 +107,6 @@ ERROR 必须为 0；有 ERROR 按 `validation/retry.jsonl` 定向重抽。
 | `400` 提到 `json_schema` / `response_format` | 该服务商不支持严格 Schema | `structured_mode = "json_object"` |
 | `429` / `5xx` | 并发太高或被限流 | 把 `[run] max_concurrency` 从 8 调到 3 |
 | `序号前缀冲突` | 多个 Markdown 用了同一个 `-` 前前缀 | 重命名输入文件，保证一个序号一个文件 |
-| 输出目录报错 | 路径无权限或被占用 | 默认目录会自动新建，此处仍报错多半是权限问题，换一个有写权限的 `--out-dir` / `--atoms-dir` |
+| 输出目录报错 | 路径无权限或被占用 | 默认目录会自动新建，此处仍报错多半是权限问题，换一个有写权限的 `--out-dir` / `--compiled-dir` |
 
 想让报告里显示费用估算，顺手填 `[cost]` 的 `input_per_mtok` 和 `output_per_mtok`，单价按你的服务商抄。不填不影响跑，只是报告里显示 0。

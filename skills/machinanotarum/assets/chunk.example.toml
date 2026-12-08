@@ -11,7 +11,7 @@ recursive = true              # 目录是否递归
 # ───────────── 切分 ─────────────
 [split]
 target_chars = 600      # 目标块大小（字符）。中文 600 字 ≈ 400~600 token
-max_chars = 1200        # 硬上限：单段超过它就按句子切
+max_chars = 1200        # 硬上限：单段超过它就按句子切（含表格的块不受此限制）
 overlap_ratio = 0.12    # 重叠比例（推荐 0.10~0.15）
 overlap_max_chars = 200 # 重叠绝对上限，防止大块把重叠撑爆
 min_chars_warn = 120    # 小于这个值的块在报告里警告
@@ -24,7 +24,7 @@ empty_min_chars = 20    # 去掉标题/图片后正文少于此值 → 视为「
 [structure]
 heading_levels = 6      # 识别 # ~ ###### 几级标题（笔记用 ## 就够）
 keep_heading_level = 1  # 块内保留从几级标题开始的行（1 = 全保留，块能独立读懂）
-keep_together = ["table", "code", "list"]  # 这三类块整块保留，不切开
+keep_together = ["table", "code", "list"]  # 这三类块整块保留，不切开；表格还会与同节的引导句、解释段同块
 drop_front_matter = true   # 输入若带 --- front matter，先剥掉
 split_sections = true      # 跨标题不合并：section_path 变化即封块
 merge_short_sections = true  # 碎块合并，避免「一句话一块」
@@ -32,6 +32,7 @@ merge_scope = "parent"     # exact = 只合并同一节；parent = 同父的同�
 drop_empty_chunks = true   # 无正文块（纯标题 / 纯图）并入下一块，无合适去处则丢弃
 drop_oversized_table = true  # 旧配置，保留兼容；未写 oversized_table_mode 时按它映射 drop/keep
 oversized_table_mode = "split"  # split = 带表头按行切片，drop = 整块丢弃，keep = 原样保留
+catalog_table_max_chars = 3600  # 清单型长表（临床试验注册表等）在阈值内整块保留，超出才带表头切片
 drop_title_date = true     # 只有「一级标题 + 日期」的块直接丢弃（那是课程元信息，不是知识）
 
 # ───────────── 输出 ─────────────

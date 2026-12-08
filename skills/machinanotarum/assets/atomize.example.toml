@@ -44,5 +44,5 @@ output_per_mtok = 0.0   # 每百万输出 Token 的单价
 dir = "ai/machina/atomize"          # 账本、报告所在目录，相对当前工作目录（一般即项目根），不存在会自动新建
 cache = "atomize_cache.jsonl"       # 账本，断点续跑靠它
 report = "atomize-report.txt"
-atoms_dir = "ai/machina/atoms"      # 紧凑原子目录（默认产物，一块一行），不存在会自动新建
-full_dir = ""                       # 可选：完整版原子目录，带 id/doc/section_path/source 等溯源字段；留空不写
+compiled_dir = "ai/machina/compiled"  # 主产物：<序号>.md 锚点 Markdown 与 _index.md 导航索引
+jsonl_dir = ""                      # 可选：完整原子 JSONL 目录（保留 quote 与全部溯源字段）；留空不写

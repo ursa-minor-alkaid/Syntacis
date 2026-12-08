@@ -11,7 +11,8 @@ chunk_notes.py —— 长笔记 → 抽取用文本块（结构感知切分）
 为什么要有重叠
 --------------
 边界是信息死掉的地方。相邻块留 10~15% 重叠，让跨块的句子在至少一块里是完整的。
-重复好过缺失：重复交给下游聚类与逻辑串联统一处理，缺失没救。
+重叠句只存进下一块的 prev_context，用于补全指代，不并入净正文，避免相邻块重复抽取。
+重复好过缺失：跨块重复交给下游聚类统一处理，缺失没救。
 
 三件本脚本不做的事（别在这里做）
 --------------------------------
@@ -87,6 +88,7 @@ DEFAULT_CONFIG = {
         "merge_scope": "parent",  # exact = 只合同一节；parent = 同父的同级小节也打包
         "drop_empty_chunks": True,     # 无正文块（纯标题/纯图）并入下一块，无合适去处则丢
         "oversized_table_mode": "split",  # split 带表头切片 / drop 整块丢 / keep 原样留
+        "catalog_table_max_chars": 3600,  # 清单型长表（试验注册表等）放宽到该阈值才切片
         "drop_oversized_table": True,  # 旧配置：未写 oversized_table_mode 时按它映射 drop/keep
         "drop_title_date": True,       # 只有「一级标题 + 日期」的块（课程元信息）直接丢弃
     },
@@ -131,6 +133,7 @@ merge_scope = "parent"     # exact = 只合并同一节；parent = 同父的同�
 drop_empty_chunks = true   # 无正文块（纯标题 / 纯图）并入下一块，无合适去处则丢弃
 drop_oversized_table = true  # 旧配置，保留兼容；未写 oversized_table_mode 时按它映射 drop/keep
 oversized_table_mode = "split"  # split = 带表头按行切片，drop = 整块丢弃，keep = 原样保留
+catalog_table_max_chars = 3600  # 清单型长表（临床试验注册表等）在阈值内整块保留，超出才带表头切片
 drop_title_date = true     # 只有「一级标题 + 日期」的块直接丢弃（那是课程元信息，不是知识）
 
 # ───────────── 输出 ─────────────
@@ -437,6 +440,48 @@ def _substantive(s: str) -> bool:
     return len(re.sub(r"[^\w\u4e00-\u9fa5]", "", s)) >= 4
 
 
+NCT_RE = re.compile(r"\bNCT\d{6,}\b", re.I)
+CATALOG_HEADER_WORDS = (
+    "编号", "试验", "申办方", "机构", "分期", "入组", "预计", "完成时间",
+    "临床试验", "文献", "作者", "年份", "nct",
+)
+
+
+def classify_table_role(text: str) -> str:
+    """区分「对比表」与「目录/清单型长表」。
+
+    catalog：临床试验注册表、文献清单这类逐行罗列事实的长表，逐行抽取价值极低；
+    compare：字段少、行数少的多维对照表，需要整体保留供模型输出对照命题。
+    """
+    lines = [ln for ln in (text or "").splitlines() if ln.strip().startswith("|")]
+    rows = [ln for ln in lines
+            if not re.match(r"^\s*\|?[\s:|-]+\|?\s*$", ln)]
+    header = rows[0] if rows else ""
+    n_rows = max(0, len(rows) - 1)
+    if len(NCT_RE.findall(text or "")) >= 3:
+        return "catalog"
+    lowered = header.lower()
+    if n_rows >= 8 and any(w in lowered for w in CATALOG_HEADER_WORDS):
+        return "catalog"
+    return "compare"
+
+
+def merge_table_role(a: str | None, b: str | None) -> str:
+    """合并两块时的表格角色：catalog 优先，其次 compare。"""
+    if "catalog" in (a, b):
+        return "catalog"
+    if "compare" in (a, b):
+        return "compare"
+    return "none"
+
+
+def chunk_table_role(members: list[dict]) -> str:
+    role = "none"
+    for m in members:
+        role = merge_table_role(role, m.get("table_role"))
+    return role
+
+
 def tail_overlap(text: str, limit: int) -> str:
     """从尾部取整句，累计不超过 limit。图片、SVG、标签不进重叠区。"""
     if limit <= 0:
@@ -469,6 +514,7 @@ def split_table_block(b: dict, target: int) -> list[dict]:
             "start": b["start"] + pos,
             "end": b["start"] + pos + sum(len(x) for x in rows),
             "kinds": ["table"], "first_kind": "table", "last_kind": "table",
+            "table_role": b.get("table_role", "compare"),
             "n_chars_raw": len(piece), "n_visible_chars": visible_len(piece),
             "merged_paths": [], "oversized": True,
         }
@@ -549,6 +595,7 @@ def chunk_blocks(blocks: list[dict], cfg: dict) -> tuple[list[dict], list[dict]]
         table_mode = str(cfg["structure"].get("oversized_table_mode", "split")).lower()
     if table_mode not in ("split", "drop", "keep"):
         table_mode = "split"
+    catalog_max = int(cfg["structure"].get("catalog_table_max_chars", 3600) or 0)
     dropped_big: list[dict] = []
     gaps: list[tuple[int, int]] = []   # 被丢弃的原文区间（start, end）
 
@@ -574,6 +621,8 @@ def chunk_blocks(blocks: list[dict], cfg: dict) -> tuple[list[dict], list[dict]]
             "merged_paths": [],
             # 成员里有超长表格（keep 或切片后）就把标记带到块上，报告据此提示
             "oversized": any(x.get("oversized") for x in cur),
+            "table_role": chunk_table_role(cur),
+            "prev_context": "",
         })
         cur, cur_len = [], 0
 
@@ -603,8 +652,13 @@ def chunk_blocks(blocks: list[dict], cfg: dict) -> tuple[list[dict], list[dict]]
         # 表格必须和同节的引导段、表注、解释段同块，否则前后必留读不懂的碎片。
         # 含表格的块不按 target_chars / max_chars 切分，字符数只用于报告和下游统计。
         if b["kind"] == "table":
-            if blen > hard:
-                pieces = split_table_block(b, target) if table_mode == "split" else []
+            role = classify_table_role(b["text"])
+            b = {**b, "table_role": role}
+            # 清单型长表只按 catalog_table_max_chars 放宽，避免几十行的注册表被切成大量碎片
+            split_limit = catalog_max if (role == "catalog" and catalog_max > 0) else hard
+            split_target = catalog_max if (role == "catalog" and catalog_max > 0) else target
+            if blen > split_limit:
+                pieces = split_table_block(b, split_target) if table_mode == "split" else []
                 if pieces:
                     if cur:                        # 引导段一律并入第一片
                         head = pieces[0]
@@ -655,6 +709,7 @@ def chunk_blocks(blocks: list[dict], cfg: dict) -> tuple[list[dict], list[dict]]
                     "last_kind": b["kind"], "n_chars_raw": blen,
                     "n_visible_chars": blen,
                     "merged_paths": [], "oversized": blen > hard,
+                    "table_role": "none", "prev_context": "",
                 })
             cur_path = b["path"]
             continue
@@ -705,6 +760,7 @@ def chunk_blocks(blocks: list[dict], cfg: dict) -> tuple[list[dict], list[dict]]
     for idx, ch in enumerate(chunks):
         ch["order"] = idx
         ch["overlap_chars"] = 0
+        ch.setdefault("prev_context", "")
     for idx in range(1, len(chunks)):
         prev, cur_ch = chunks[idx - 1], chunks[idx]
         # 重叠只在「同一节被切成多块」或「同一父节内部」发生。
@@ -720,8 +776,9 @@ def chunk_blocks(blocks: list[dict], cfg: dict) -> tuple[list[dict], list[dict]]
             continue
         limit = min(int(visible_len(prev["text"]) * ov_ratio + 0.5), ov_max)
         ov = tail_overlap(prev["text"], limit)
+        # 重叠句只作为「理解指代」的上下文，绝不并入净正文，否则相邻块会被重复抽取。
         if ov and not cur_ch["text"].startswith(ov[:20]):
-            cur_ch["text"] = ov + "\n" + cur_ch["text"]
+            cur_ch["prev_context"] = ov
             cur_ch["overlap_chars"] = len(ov)
     return chunks, dropped
 
@@ -888,6 +945,7 @@ def merge_small(chunks: list[dict], cfg: dict,
                 prev["last_kind"] = ch["last_kind"]
                 prev["n_chars_raw"] += ch["n_chars_raw"]
                 prev["n_visible_chars"] = prev.get("n_visible_chars", 0) + ch.get("n_visible_chars", 0)
+                prev["table_role"] = merge_table_role(prev.get("table_role"), ch.get("table_role"))
                 prev["merged_paths"] = prev.get("merged_paths") or ([gpath] if sibling else [])
                 if sibling:
                     prev["merged_paths"] = prev["merged_paths"] + [ch["path"]]
@@ -958,6 +1016,8 @@ def write_outputs(doc_slug: str, chunks: list[dict], cfg: dict, out_dir: Path,
             "overlap_chars": ch.get("overlap_chars", 0),
             "kinds": ch.get("kinds", []),
             "oversized": bool(ch.get("oversized")),
+            "table_role": ch.get("table_role", "none"),
+            "prev_context": ch.get("prev_context", ""),
             "text": ch["text"],
         }
         rows.append(row)
@@ -974,9 +1034,15 @@ def write_outputs(doc_slug: str, chunks: list[dict], cfg: dict, out_dir: Path,
                 f"n_chars: {len(ch['text'])}",
                 f"n_visible_chars: {ch.get('n_visible_chars', visible_len(ch['text']))}",
                 f"overlap_chars: {ch.get('overlap_chars', 0)}",
+                f"table_role: {ch.get('table_role', 'none')}",
                 "---",
                 "",
             ])
+            prev = str(ch.get("prev_context") or "").strip()
+            if prev:
+                # 重叠上下文只用于补全指代，不参与抽取；用注释隔离，避免混进正文
+                fm += ("<!-- prev_context（仅用于补全指代，不抽取）\n"
+                       + prev.replace("-->", "—>") + "\n-->\n\n")
             (out_dir / f"{cid}.md").write_text(fm + ch["text"] + "\n", encoding="utf-8")
     return rows
 
@@ -1041,11 +1107,12 @@ def main() -> int:
         ov_ratio = (sum(r.get("overlap_chars", 0) for r in rows)
                     / max(sum(sizes), 1))
         merged = sum(1 for c in chunks if c.get("merged_paths"))
+        catalog = sum(1 for c in chunks if c.get("table_role") == "catalog")
         report.append(
             f"{f.name:<32} 块 {len(rows):>3}　"
             f"字符 {sum(sizes):>6}　均 {sum(sizes) / max(len(sizes), 1):>6.0f}　"
             f"最大 {max(sizes):>4}　最小 {min(sizes):>4}　"
-            f"合并 {merged:>2}　丢弃 {len(empty_dropped):>2}　重叠 {ov_ratio:.1%}")
+            f"合并 {merged:>2}　丢弃 {len(empty_dropped):>2}　目录表 {catalog:>2}　重叠 {ov_ratio:.1%}")
         for r in rows:
             if r.get("oversized"):
                 warns.append(f"{r['chunk_id']} 超硬上限（整块保留：代码块，或 keep 模式的表格）")
