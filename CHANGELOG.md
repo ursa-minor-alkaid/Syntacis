@@ -10,6 +10,7 @@
 
 - 插件描述、双语 README 与技能数量同步为两个技能（OrdiNotarum、TexturaNexus）。
 - OrdiNotarum 与 TexturaNexus 移除指向 `novacodium` 的分工说明，补充完善与逻辑调整暂未提供。
+- OrdiNotarum 子模块：噪音清理（wash）新增 300 行分段与子智能体串行处理、跨窗实体与术语追踪、按窗拼装写回的防行号漂移机制，并接管文内指代消歧（仅用本篇前文实体，禁止联网与外部补全）；`novacodium-cohere` 相应剥离逐句代词消歧，聚焦章节与段落间的逻辑承接与铺垫补充。
 
 ## [0.0.5] - 2026-12-07
 
