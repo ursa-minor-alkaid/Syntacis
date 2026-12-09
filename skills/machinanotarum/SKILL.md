@@ -16,10 +16,13 @@ PPT、PDF、录音转写、噪声清理、翻译、聚类、逻辑串联与成�
 | 占位 | 含义 |
 |---|---|
 | `<skill>` | 本 SKILL.md 所在目录的绝对路径。脚本一律用 `<skill>/scripts/...` 调用，不依赖当前工作目录 |
-| `<notes>` | 输入笔记目录，全程只读 |
-| `<run>` | 运行目录，存放本次全部中间产物与结果 |
+| `<project_root>` | 当前 IDE 打开的文件夹（项目根目录）；优先读取常见 Agent/AI IDE 注入的工作区变量（CodeBuddy、Claude Code、Cursor、Gemini CLI、VS Code/Copilot、JetBrains、OpenCode、Qwen Code、Trae、Pi 等），取不到时用当前工作目录；不要按技能安装位置推导 |
+| `<notes>` | 输入笔记目录，全程只读；用户未声明时默认为 `<project_root>` |
+| `<run>` | 运行目录，存放本次全部中间产物与结果；用户未声明时默认为 `<project_root>/ai/machina` |
 
-缺 `<notes>` 或 `<run>` 时先问用户，不要自行假定路径。`<run>` 必须不存在、为空，或只含本技能此前生成的产物；出现其它文件时停下来，请用户确认。
+除非用户明确声明了别的路径，否则直接采用上述默认值，不要因缺省而询问。`<run>` 不存在时自动创建；已存在时沿用，但只允许包含本技能此前生成的产物，出现其它文件时停下来请用户确认。`<notes>` 默认为项目根目录，分块会按 `input.glob` 递归收集；用户只想处理其中一部分时，以其指定的文件或子目录为准。
+
+`<project_root>` 的识别顺序为：`AI_PROJECT_ROOT`、`CODEBUDDY_PROJECT_DIR`、`CLAUDE_PROJECT_DIR`、`CURSOR_CWD`、`GEMINI_PROJECT_DIR`、`VSCODE_CWD`、`IDEA_INITIAL_DIRECTORY`、`OPENCODE_PROJECT_DIR`、`QWEN_PROJECT_DIR`、`TRAE_PROJECT_DIR`、`TRAESOLO_WORKSPACE`、`PI_WORKSPACE_DIR`、`PI_PROJECT_DIR`、`WORKSPACE_FOLDER_PATHS`，最后回退当前工作目录。`WORKSPACE_FOLDER_PATHS` 有多个路径时取第一个。
 
 ## 目录与产物
 
@@ -36,7 +39,7 @@ PPT、PDF、录音转写、噪声清理、翻译、聚类、逻辑串联与成�
 └── validation/            validate-result.json、review.md、retry.jsonl、validate-report.txt
 ```
 
-脚本的默认输出在当前工作目录下的 `ai/machina/chunks`、`ai/machina/atomize`、`ai/machina/compiled`、`ai/machina/validation`，目录不存在会自动新建。流水线仍按上面的结构显式传路径，避免不同批次混在一起。
+默认 `<run>` 是 `<project_root>/ai/machina`，该目录不存在时自动创建。脚本自身仍保留相对当前工作目录的 `ai/machina/chunks`、`ai/machina/atomize`、`ai/machina/compiled`、`ai/machina/validation` 默认值；本技能默认工作目录就是 `<project_root>`，流水线一律显式使用 `<run>` 下的路径。
 
 `compiled/` 是脚本专用目录，不放手工文件。每个输入笔记对应一个 `<序号>.md`；该笔记没有原子时，文件仍会创建，只是只有标题。编译结果长这样：
 
@@ -54,18 +57,22 @@ PPT、PDF、录音转写、噪声清理、翻译、聚类、逻辑串联与成�
 
 `short_id` 由 `<序号>-<块号两位>.<原子序号>` 组成，用来回查块与原子顺序。`section_path` 变化时才写 `## 小节`，同节原子连续排列。多行 `claim`（对比表）缩进两格，保留 Markdown 表格。`_index.md` 按讲次与小节汇总原子数、编译字符数与核心实体，供下游跨讲去重和列大纲。
 
+---
+
 ## 执行顺序
 
 四个阶段按顺序跑，不跳步、不换序、不并行。前一阶段的门禁不过，不进入下一阶段。
 
 ### 阶段 0 预检
 
+先确定路径：用户明确声明 `<notes>` 或 `<run>` 时以用户为准；否则取 `<notes> = <project_root>`、`<run> = <project_root>/ai/machina`。使用默认值时不再向用户确认。
+
 1. 确认 `python --version` 为 3.11 或更高。低于 3.11 读不了 TOML，改用 `.json` 配置或请用户升级。
 2. 确认 `pydantic` 与 `openai` 已安装：`python -c "import pydantic, openai"`。缺包时提示 `pip install pydantic openai` 并停止。`atomize.py --init-config` 与 `--dry-run` 不需要 `openai`，其余模式需要。
 3. 确认抽取要用的密钥环境变量已设置，默认 `OPENAI_API_KEY`，以 `atomize.toml` 的 `api_key_env` 为准。只检查是否存在，不打印内容。
 4. 确认 `<notes>` 存在，且至少有一个 `.md` 或 `.txt` 文件。
 5. 检查文件名冲突。讲义序号取文件名第一个 `-` 之前的前缀，一个序号只能对应一个 Markdown 文件。不同子目录的同名文件、大小写差异、空格与连字符互换都可能清洗成同一个 `doc`；发现同序号多来源时先让用户改名，不要合并。
-6. 创建运行目录与 `config/`、`chunks/`、`atomize/`、`compiled/`、`validation/` 子目录。
+6. 创建 `<run>`（不存在时自动新建）及其下的 `config/`、`chunks/`、`atomize/`、`compiled/`、`validation/` 子目录。
 7. 首次运行把 `assets/` 下三份模板复制为 `<run>/config/chunk.toml`、`atomize.toml`、`validate.toml`。恢复运行时沿用已有配置，不覆盖用户改过的提示词与阈值。
 
 ### 阶段 1 分块
@@ -172,6 +179,8 @@ python "<skill>/scripts/atomize.py" "<run>/chunks/chunks.jsonl" `
 
 还要说清遗留风险：`entity` 粒度可能偏粗或偏碎，图片内容按规则忽略，文档内去重可能误合并措辞相近的命题，跨讲聚类与逻辑串联尚未实现。
 
+---
+
 ## 断点续跑
 
 每个阶段都看磁盘产物判断是否完成，不靠对话记忆。
@@ -193,7 +202,7 @@ python "<skill>/scripts/atomize.py" "<run>/chunks/chunks.jsonl" `
 | E10 空壳死词 | 删除，或把 `entity` 与 `claim` 合并成有谓语的完整断言 |
 | E11 实体或数值无出处 | 把分子名、标志物、药物名、百分比、剂量、年份改回原文写法；原文没有就删 |
 | 修复轮次用尽仍有 ERROR | 停止，交付 `validation/review.md` 与 `retry.jsonl` |
-| 输出目录非空且含非本技能文件 | 与用户确认覆盖还是换目录，不擅自删除已有产物 |
+| `<run>`（默认 `<project_root>/ai/machina`）非空且含非本技能文件 | 与用户确认覆盖还是换目录，不擅自删除已有产物 |
 
 ## 边界
 
