@@ -1,12 +1,12 @@
+<h1 align="center">Syntacis</h1>
+
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.0.8" src="https://img.shields.io/badge/version-0.0.8-3fb950">
+  <img alt="version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-3fb950">
   <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
 </p>
 
-<h1 align="center">Syntacis</h1>
-
-<p align="center"><a href="README.md">English</a> | 简体中文</p>
+<p align="center"><a href="README.md">English</a> | 简体中文 | <a href="README.fr.md">Français</a></p>
 
 按 Agent Plugins 1.0 布局组织的笔记与项目结构整理插件。当前包含 OrdiNotarum、TexturaNexus 与 MachinaNotarum 三个技能：前两者以 Git 子模块方式纳入，保留独立仓库与完整历史；MachinaNotarum 直接置于本仓库。
 
@@ -53,6 +53,7 @@ Syntacis/
 ├── docs/                    # 项目文档
 ├── README.md
 ├── README.zh-CN.md
+├── README.fr.md
 ├── CHANGELOG.md
 └── .gitignore
 ```
