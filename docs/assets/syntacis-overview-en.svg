@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 740" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <title>Syntacis at a Glance: Skills, Modules, Commands and Data Flow</title>
+  <desc>Left column lists three skills with their modules and three slash commands; ordinotarum and textura-nexus are Git submodules, machinanotarum is tracked directly in this repository. Right column shows the three-stage note pipeline: extract and clean, normalize and extend, chunk, atomize and validate, each with its artifacts</desc>
+  <style>
+    svg {
+      /* Palette: tokens/visual-tokens.md scheme 4, warm sand and scarlet */
+      --surface: #F9F7F2;
+      --surface-muted: #EEEAE2;
+      --text: #2C2823;
+      --text-muted: #71675C;
+      --border: #DBD4C9;
+      --brand: #88523C;
+      --brand-soft: #F8EDE8;
+      --brand-text: #522D25;
+      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      background: var(--surface);
+    }
+    .card {
+      fill: var(--surface-muted);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+    .badge {
+      fill: var(--surface);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+    .link {
+      stroke: var(--brand);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      marker-end: url(#arrow);
+    }
+    .arrowhead { fill: var(--brand); }
+    .title { fill: var(--text); font-size: 16px; font-weight: 500; }
+    .section { fill: var(--text-muted); font-size: 12px; }
+    .name { fill: var(--text); font-size: 14px; font-weight: 500; }
+    .path {
+      fill: var(--text-muted);
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+    .mods {
+      fill: var(--text-muted);
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+    .role { fill: var(--text-muted); font-size: 12px; }
+    .tag { fill: var(--text-muted); font-size: 12px; text-anchor: end; }
+    .cmd {
+      fill: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font-mono);
+    }
+    .num { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4"
+            markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto">
+      <path class="arrowhead" d="M1 1 L7 4 L1 7 Z"/>
+    </marker>
+  </defs>
+
+  <text class="title" x="480" y="54" text-anchor="middle">Syntacis at a Glance: Skills, Modules, Commands and Data Flow</text>
+
+  <text class="section" x="40" y="88">Skills &amp; Submodules</text>
+  <text class="section" x="520" y="88">Data flow &amp; artifacts</text>
+
+  <g id="skill-ordinotarum">
+    <rect class="card" x="40" y="100" width="420" height="128" rx="8"/>
+    <text class="name" x="60" y="126">OrdiNotarum</text>
+    <text class="tag" x="440" y="126">Git submodule</text>
+    <text class="path" x="60" y="146">skills/ordinotarum</text>
+    <text class="mods" x="60" y="170">Modules wash · add · standardize</text>
+    <text class="mods" x="60" y="192">extract · export · caption</text>
+    <text class="role" x="60" y="214">Extract · denoise · normalize · merge · export</text>
+  </g>
+
+  <g id="skill-machinanotarum">
+    <rect class="card" x="40" y="240" width="420" height="104" rx="8"/>
+    <text class="name" x="60" y="266">MachinaNotarum</text>
+    <text class="tag" x="440" y="266">Tracked in this repo</text>
+    <text class="path" x="60" y="288">skills/machinanotarum</text>
+    <text class="mods" x="60" y="312">Modules chunk · atomize · validate</text>
+    <text class="role" x="60" y="332">Chunking · claim extraction · validation · compile</text>
+  </g>
+
+  <g id="skill-texturanexus">
+    <rect class="card" x="40" y="356" width="420" height="104" rx="8"/>
+    <text class="name" x="60" y="382">TexturaNexus</text>
+    <text class="tag" x="440" y="382">Git submodule</text>
+    <text class="path" x="60" y="404">skills/texturanexus</text>
+    <text class="mods" x="60" y="428">Modules structure · organize · filefollow · imgformat</text>
+    <text class="role" x="60" y="448">PARA structure · clustering · images · tracking</text>
+  </g>
+
+  <text class="section" x="40" y="496">Commands</text>
+
+  <g id="cmd-notetrans">
+    <rect class="card" x="40" y="508" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="531">/NoteTrans</text>
+    <text class="role" x="60" y="550">Translate in place, annotate proper nouns</text>
+  </g>
+
+  <g id="cmd-notewritten">
+    <rect class="card" x="40" y="576" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="599">/NoteWritten</text>
+    <text class="role" x="60" y="618">Rewrite in written style, content unchanged</text>
+  </g>
+
+  <g id="cmd-notepress">
+    <rect class="card" x="40" y="644" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="667">/NotePress</text>
+    <text class="role" x="60" y="686">Semantic compression of long AI text, plan first</text>
+  </g>
+
+  <g id="stage-1">
+    <rect class="card" x="520" y="100" width="400" height="152" rx="8"/>
+    <circle class="badge" cx="546" cy="130" r="10"/>
+    <text class="num" x="546" y="134">1</text>
+    <text class="name" x="568" y="134">Extract &amp; Clean</text>
+    <text class="role" x="568" y="158">Local scripts first, MinerU fallback</text>
+    <text class="role" x="568" y="182">PDF / PPT / Word / HTML / images</text>
+    <text class="path" x="568" y="206">Artifact {name}-提取.md · {name}-整理.md</text>
+    <text class="path" x="568" y="230">Artifact 笔记去噪-YYYYMMDD.md</text>
+  </g>
+
+  <g id="stage-2">
+    <rect class="card" x="520" y="324" width="400" height="152" rx="8"/>
+    <circle class="badge" cx="546" cy="354" r="10"/>
+    <text class="num" x="546" y="358">2</text>
+    <text class="name" x="568" y="358">Normalize &amp; Extend</text>
+    <text class="role" x="568" y="382">Restructure; merge child notes into a parent</text>
+    <text class="role" x="568" y="406">Lossless add or dedup add</text>
+    <text class="path" x="568" y="430">Artifact {name}-标准化.md</text>
+    <text class="path" x="568" y="454">Artifact {parent}.md (merged)</text>
+  </g>
+
+  <g id="stage-3">
+    <rect class="card" x="520" y="548" width="400" height="152" rx="8"/>
+    <circle class="badge" cx="546" cy="578" r="10"/>
+    <text class="num" x="546" y="582">3</text>
+    <text class="name" x="568" y="582">Chunk, Atomize &amp; Validate</text>
+    <text class="role" x="568" y="606">chunk_notes.py chunks, atomize.py extracts</text>
+    <text class="role" x="568" y="630">validate_cards.py: ERROR must be 0</text>
+    <text class="path" x="568" y="654">Artifact chunks.jsonl · compiled/*.md</text>
+    <text class="path" x="568" y="678">Artifact validate-result.json · review.md</text>
+  </g>
+
+  <g id="flow">
+    <path class="link" d="M 720 252 L 720 322"/>
+    <path class="link" d="M 720 476 L 720 546"/>
+  </g>
+</svg>

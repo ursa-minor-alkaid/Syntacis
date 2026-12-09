@@ -2,13 +2,15 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-3fb950">
+  <img alt="version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-3fb950">
   <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
 </p>
 
-<p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | Français</p>
+<p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | Français</p>
 
 Extension de notes et d'organisation de structure de projet, construite autour de la disposition Agent Plugins 1.0. Elle réunit trois compétences : OrdiNotarum et TexturaNexus en tant que sous-modules Git, chacune conservant son propre dépôt et son historique complet, et MachinaNotarum suivie directement dans ce dépôt.
+
+<p align="center"><img src="assets/syntacis-overview-en.svg" alt="Syntacis at a Glance: Skills, Modules, Commands and Data Flow" width="960"></p>
 
 ## Composants
 
@@ -50,11 +52,13 @@ Syntacis/
 │       ├── scripts/
 │       ├── references/
 │       └── assets/
-├── docs/                    # documentation du projet
+├── docs/                    # documentation : traductions, journal, feuille de route, figures
+│   ├── README.zh-CN.md
+│   ├── README.fr.md
+│   ├── CHANGELOG.md
+│   ├── ROADMAP.md
+│   └── assets/              # figures du README
 ├── README.md
-├── README.zh-CN.md
-├── README.fr.md
-├── CHANGELOG.md
 └── .gitignore
 ```
 
