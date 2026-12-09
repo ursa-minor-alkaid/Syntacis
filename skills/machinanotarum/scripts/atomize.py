@@ -614,6 +614,7 @@ class Stats:
     repair_failed: int = 0
     repaired_ids: list[str] = field(default_factory=list)
     atoms: int = 0
+    run_atoms: int = 0
     deduped: int = 0
     source_visible_chars: int = 0
     compiled_chars: int = 0
@@ -932,6 +933,7 @@ class Runner:
         self.stats.add_tokens(result.prompt_tokens, result.completion_tokens)
         if result.status == "ok":
             self.stats.ok += 1
+            self.stats.run_atoms += len(result.atoms)
         elif result.status == "empty":
             self.stats.empty += 1
             self.stats.empty_items.append((result.chunk_id, result.no_atom_reason or "未写原因"))
@@ -1318,7 +1320,7 @@ def render_report(stats: Stats, cfg: dict, paths: dict) -> str:
     L.append(f"ok {stats.ok}　零产出 {stats.empty}　失败 {stats.failed}　过短跳过 {stats.skipped}"
              f"　修复成功 {stats.repaired}　修复失败 {stats.repair_failed}")
     if stats.ok:
-        L.append(f"块均 {stats.atoms / max(1, stats.ok):.1f} 条（按成功块计）")
+        L.append(f"块均 {stats.run_atoms / max(1, stats.ok):.1f} 条（按本轮成功块计）")
     if stats.source_visible_chars:
         ratio = stats.compiled_chars / stats.source_visible_chars
         L.append(f"压缩：原文可见 {stats.source_visible_chars} 字符 → 编译后 "

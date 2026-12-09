@@ -4,16 +4,19 @@
 
 ### Added
 
-- 新增斜杠命令 `commands/Compress.md`，由 TexturaNexus 的 compress 功能迁出，完整规范内联，行为与原技能功能一致。
+- 新增斜杠命令 `commands/NotePress.md`，由 TexturaNexus 的 compress 功能迁出，完整规范内联，行为与原技能功能一致。
+- 新增根目录 `docs/`，收纳 `atomize-接口配置教程.md` 与 `mineru-接口配置教程.md`，原 `skills/machinanotarum/docs/` 不再保留。
 
 ### Changed
 
-- 更新 TexturaNexus 子模块至 0.7.3：移除 compress 功能及 `references/texturanexus-compress.md`，功能重排为 structure、organize、filefollow、imgformat；filefollow 中压缩版联动规则改为通用的新建 Markdown 记录规则。
-- 插件描述与双语 README 不再包含压缩功能表述，目录树补入 `commands/` 并新增命令说明，版本升至 0.0.8。
+- 更新 TexturaNexus 子模块至 0.8.0：移除 compress 功能及 `references/texturanexus-compress.md`，功能重排为 structure、organize、filefollow、imgformat；imgformat 的显示宽度改由 `scripts/img_size.py` 读取图片像素尺寸计算（小图不放大、上限 800px、长图受高度约束、解析失败回退 400px），不再固定 400px；filefollow 中压缩版联动规则改为通用的新建 Markdown 记录规则。
+- 更新 OrdiNotarum 子模块：MinerU 提取默认把结果包中正文引用的图片落盘到 `assets` 并改写引用，`--no-images` 关闭；图片配文写回默认用浅绿 `<mark>` 高亮，公式定界统一为 `$...$`。
+- MachinaNotarum 报告按本轮成功块统计块均原子数；校验比对符号时忽略 `$`，兼容 `T$^{14}$` 一类写法。
+- 插件描述与双语 README 不再包含压缩功能表述，目录树补入 `commands/` 与根目录 `docs/` 并新增命令说明，版本升至 0.0.8。
 
 ### Removed
 
-- TexturaNexus 的 `references/texturanexus-compress.md` 已迁移为 `/Compress` 命令，不再作为技能功能保留。
+- TexturaNexus 的 `references/texturanexus-compress.md` 已迁移为 `/NotePress` 命令，不再作为技能功能保留。
 
 ## [0.0.7] - 2026-12-08
 

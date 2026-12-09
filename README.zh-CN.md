@@ -26,7 +26,7 @@
 |---|---|---|
 | `/NoteTrans` | 就地翻译笔记并标注专有名词 | `commands/NoteTrans.md` |
 | `/NoteWritten` | 把笔记书面化，表述清晰简洁，不改内容 | `commands/NoteWritten.md` |
-| `/Compress` | 对 AI 生成的大量 Markdown 做语义压缩，生成可核对的压缩版 | `commands/Compress.md` |
+| `/NotePress` | 对 AI 生成的大量 Markdown 做语义压缩，生成可核对的压缩版 | `commands/NotePress.md` |
 
 ## 目录
 
@@ -49,9 +49,8 @@ Syntacis/
 │       ├── SKILL.md
 │       ├── scripts/
 │       ├── references/
-│       ├── docs/
-│       ├── tests/
 │       └── assets/
+├── docs/                    # 项目文档
 ├── README.md
 ├── README.zh-CN.md
 ├── CHANGELOG.md

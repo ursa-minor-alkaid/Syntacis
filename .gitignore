@@ -8,9 +8,6 @@
 # skills/machinanotarum 由父仓库直接跟踪。
 # 不要新增 skills/、skills/* 或 skills/texturanexus/ 形式的忽略规则。
 
-# machinanotarum 的测试目录不入库
-/skills/machinanotarum/tests/
-
 # Python 缓存与虚拟环境
 __pycache__/
 *.py[cod]

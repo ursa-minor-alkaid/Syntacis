@@ -321,8 +321,8 @@ def _norm_symbol(s: str) -> str:
 
 
 def _compact_symbol(s: str) -> str:
-    """去掉空白、连字符、花括号与 ^，让 MHC I / MHC-I、10^11 / 10^{11} 等价。"""
-    return re.sub(r"[\s\-{}\\^]", "", _norm_symbol(s))
+    """去掉空白、连字符、花括号、美元符与 ^，让 MHC I / MHC-I、T$^{14}$ / T14 等价。"""
+    return re.sub(r"[\s\-{}\\^$]", "", _norm_symbol(s))
 
 
 def _sensitive(tok: str) -> bool:

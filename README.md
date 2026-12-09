@@ -26,7 +26,7 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 |---|---|---|
 | `/NoteTrans` | Translate a note in place and annotate proper nouns | `commands/NoteTrans.md` |
 | `/NoteWritten` | Rewrite a note in written, concise language without changing content | `commands/NoteWritten.md` |
-| `/Compress` | Semantically compress large AI-generated Markdown into a shorter, verifiable version | `commands/Compress.md` |
+| `/NotePress` | Semantically compress large AI-generated Markdown into a shorter, verifiable version | `commands/NotePress.md` |
 
 ## Layout
 
@@ -49,9 +49,8 @@ Syntacis/
 │       ├── SKILL.md
 │       ├── scripts/
 │       ├── references/
-│       ├── docs/
-│       ├── tests/
 │       └── assets/
+├── docs/                    # project docs
 ├── README.md
 ├── README.zh-CN.md
 ├── CHANGELOG.md

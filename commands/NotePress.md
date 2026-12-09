@@ -1,9 +1,9 @@
 ---
-name: Compress
+name: NotePress
 description: 对 AI 生成的大量 Markdown 做语义压缩，生成可核对的压缩版
 ---
 
-# 内容压缩（/Compress）
+# 内容压缩（/NotePress）
 
 ## 功能定义
 
@@ -56,9 +56,9 @@ description: 对 AI 生成的大量 Markdown 做语义压缩，生成可核对�
 | 功能 | 行为 | 是否改写 | 输出 |
 | --- | --- | --- | --- |
 | ordinotarum-standardize | 调整顺序与结构 | 不改写 | `-标准化.md` |
-| /Compress（本命令） | 删冗余、合并薄节、改写为要点；仅限 AI 生成的大量文件 | 有损改写 | `-压缩版.md` |
+| /NotePress（本命令） | 删冗余、合并薄节、改写为要点；仅限 AI 生成的大量文件 | 有损改写 | `-压缩版.md` |
 
-`compress` 不负责跨文件的知识合并、补充新知识、翻译、格式转换、代码压缩。需要合并笔记时使用 `ordinotarum-add`；需要文献补充时使用 `resenote-referize`。
+`/NotePress` 不负责跨文件的知识合并、补充新知识、翻译、格式转换、代码压缩。需要合并笔记时使用 `ordinotarum-add`；需要文献补充时使用 `resenote-referize`。
 
 ---
 
