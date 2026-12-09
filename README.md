@@ -1,6 +1,6 @@
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.0.7" src="https://img.shields.io/badge/version-0.0.7-3fb950">
+  <img alt="version 0.0.8" src="https://img.shields.io/badge/version-0.0.8-3fb950">
   <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
 </p>
 
@@ -17,8 +17,16 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 | Skill | Purpose | Entry point |
 |---|---|---|
 | OrdiNotarum | General note organization: extraction, denoising, standardization, merging, export | `skills/ordinotarum/SKILL.md` |
-| TexturaNexus | Project structure: PARA-based structure checks, clustering, AI long-text compression, image reference formatting, file tracking | `skills/texturanexus/SKILL.md` |
+| TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | Course-note atomization: structure-aware chunking, concurrent high-density claim extraction with verbatim evidence, anchored Markdown compilation, mechanical grounding validation and targeted re-extraction | `skills/machinanotarum/SKILL.md` |
+
+### Commands
+
+| Command | Purpose | Definition |
+|---|---|---|
+| `/NoteTrans` | Translate a note in place and annotate proper nouns | `commands/NoteTrans.md` |
+| `/NoteWritten` | Rewrite a note in written, concise language without changing content | `commands/NoteWritten.md` |
+| `/Compress` | Semantically compress large AI-generated Markdown into a shorter, verifiable version | `commands/Compress.md` |
 
 ## Layout
 
@@ -26,6 +34,7 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 Syntacis/
 ├── plugin.json
 ├── .gitmodules
+├── commands/                # slash commands
 ├── skills/
 │   ├── ordinotarum/          # Git submodule
 │   │   ├── SKILL.md

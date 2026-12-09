@@ -1,6 +1,6 @@
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.0.7" src="https://img.shields.io/badge/version-0.0.7-3fb950">
+  <img alt="version 0.0.8" src="https://img.shields.io/badge/version-0.0.8-3fb950">
   <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
 </p>
 
@@ -17,8 +17,16 @@
 | 技能 | 用途 | 入口 |
 |---|---|---|
 | OrdiNotarum | 通用笔记整理：提取、去噪、规范化、合并、导出 | `skills/ordinotarum/SKILL.md` |
-| TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、AI 长文本压缩、图片引用格式化、文件追踪 | `skills/texturanexus/SKILL.md` |
+| TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、图片引用格式化、文件追踪 | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | 课程笔记原子化：结构感知切块、并发抽取高密度命题与逐字证据、锚点 Markdown 编译、机械原文校验与定向重抽 | `skills/machinanotarum/SKILL.md` |
+
+### 命令
+
+| 命令 | 用途 | 定义 |
+|---|---|---|
+| `/NoteTrans` | 就地翻译笔记并标注专有名词 | `commands/NoteTrans.md` |
+| `/NoteWritten` | 把笔记书面化，表述清晰简洁，不改内容 | `commands/NoteWritten.md` |
+| `/Compress` | 对 AI 生成的大量 Markdown 做语义压缩，生成可核对的压缩版 | `commands/Compress.md` |
 
 ## 目录
 
@@ -26,6 +34,7 @@
 Syntacis/
 ├── plugin.json
 ├── .gitmodules
+├── commands/                # 斜杠命令
 ├── skills/
 │   ├── ordinotarum/          # Git 子模块
 │   │   ├── SKILL.md

@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.0.8] - 2026-12-09
+
+### Added
+
+- 新增斜杠命令 `commands/Compress.md`，由 TexturaNexus 的 compress 功能迁出，完整规范内联，行为与原技能功能一致。
+
+### Changed
+
+- 更新 TexturaNexus 子模块至 0.7.3：移除 compress 功能及 `references/texturanexus-compress.md`，功能重排为 structure、organize、filefollow、imgformat；filefollow 中压缩版联动规则改为通用的新建 Markdown 记录规则。
+- 插件描述与双语 README 不再包含压缩功能表述，目录树补入 `commands/` 并新增命令说明，版本升至 0.0.8。
+
+### Removed
+
+- TexturaNexus 的 `references/texturanexus-compress.md` 已迁移为 `/Compress` 命令，不再作为技能功能保留。
+
 ## [0.0.7] - 2026-12-08
 
 ### Added
