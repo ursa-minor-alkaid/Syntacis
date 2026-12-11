@@ -14,7 +14,6 @@ structured_mode = "json_schema"  # json_schema（OpenAI 系）／json_object（D
 # ───────────── 模型 ─────────────
 [model]
 main = "gpt-4o-mini"   # 批量原子化用
-retry = ""             # 修复用；留空则复用 main
 temperature = 0.2
 max_output_tokens = 2000   # 设为 0 则不传 max_tokens（部分新模型不接受该参数）
 
@@ -24,6 +23,8 @@ max_concurrency = 8          # 并发请求数，遇到 429 就往下调
 min_visible_chars = 25       # 块可见字数低于此值直接记过短跳过，不调接口
 json_repair_attempts = 2     # 解析或 Schema 校验失败后，带错误信息重问的次数
 max_atoms_warn = 12          # 单块原子数超过此值时在报告里提示，不截断
+atom_min_chars = 2           # 单条 atom 的最短字符数，低于此值在自检里提示
+atom_max_chars = 24          # 单条 atom 的最长字符数，超过此值在自检里提示
 
 # ───────────── 课程元信息（写进 system，影响 Prompt 缓存命中的稳定性）─────────────
 [course]
@@ -32,7 +33,6 @@ course_name = ""   # 课程名，例如 免疫学；只作术语语境提示
 # ───────────── 提示词外置覆盖 ─────────────
 [prompt]
 system = ""   # 可选：系统提示词文件路径，填了就整份覆盖内建版本
-repair = ""   # 可选：修复提示词文件路径，填了就整份覆盖内建版本
 
 # ───────────── 费用估算（只用于报告，不参与流程）─────────────
 [cost]
@@ -44,5 +44,5 @@ output_per_mtok = 0.0   # 每百万输出 Token 的单价
 dir = "ai/machina/atomize"          # 账本、报告所在目录，相对当前工作目录（一般即项目根），不存在会自动新建
 cache = "atomize_cache.jsonl"       # 账本，断点续跑靠它
 report = "atomize-report.txt"
-compiled_dir = "ai/machina/compiled"  # 主产物：<序号>.md 锚点 Markdown 与 _index.md 导航索引
-jsonl_dir = ""                      # 可选：完整原子 JSONL 目录（保留 quote 与全部溯源字段）；留空不写
+compiled_dir = "ai/machina/compiled"  # 主产物：每讲一个 <序号>.md 核心实体清单
+jsonl_dir = ""                      # 可选：完整原子 JSONL 目录（含 id 与溯源字段）；留空不写

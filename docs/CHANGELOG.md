@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.2] - 2026-12-11
+
+### Changed
+
+- 插件版本升至 0.2.2，三份 README 的版本徽章同步更新。
+- MachinaNotarum 的 atomize 阶段改为抽取核心实体：模型输出端只剩 `atom` 一个字段，删除 `kind`、`quote`、`claim`；`id`、`chunk_id`、`doc`、`order`、`section_path` 仍由代码注入。
+- 终产物改为每讲一份 `compiled/<序号>.md` 实体清单（`# doc` + `## 小节` + `- atom`），不再生成 `_index.md`。
+- 校验由独立阶段改为编译期本地自检，结果写入 `atomize-report.txt`（形状、chunk 归属、专有名词与数值出处、零产出块、单块原子数）；报告指标由压缩比改为密度。
+- 账本指纹并入 `ATOM_SCHEMA_VERSION` 并新增 `schema` 字段，旧四字段账本自动失效并整批重跑。
+- `atomize.toml` 移除 `model.retry` 与 `prompt.repair`，新增 `run.atom_min_chars` 与 `run.atom_max_chars`；`assets/` 只保留 `chunk.example.toml` 与 `atomize.example.toml`。
+- 三份 README、`docs/atomize-接口配置教程.md` 与中英文总览图的技能描述同步为实体抽取与自检。
+
+### Removed
+
+- 删除 `scripts/validate_cards.py` 与 `assets/validate.example.toml`，以及 atomize 的 `--retry`、`--validate-result`、`--validate-cmd`、`--max-retry-rounds` 参数与修复链路。
+- 删除 `compiled/_index.md` 全局索引与「文档内轻去重」的包含关系判定，去重改为同一小节内完全相同才丢弃。
+
 ## [0.2.0] - 2026-12-11
 
 ### Added

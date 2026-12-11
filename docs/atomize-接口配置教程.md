@@ -48,7 +48,6 @@ structured_mode = "json_object"
 
 [model]
 main = "deepseek-chat"
-retry = ""
 temperature = 0.2
 max_output_tokens = 2000
 ```
@@ -85,17 +84,9 @@ python -c "import os;print(bool(os.environ.get('DEEPSEEK_API_KEY')))"
 python "d:/Programming/PluginDeveloping/Syntacis/skills/machinanotarum/scripts/atomize.py" "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/chunks/chunks.jsonl" --config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/atomize.toml" --out-dir "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/atomize" --compiled-dir "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/compiled" --limit 5
 ```
 
-跑完看 `local/syntacis/atomize/atomize-report.txt`：失败块是 0，抽查 `compiled/` 里的 `entity` 与 `claim` 没问题，就去掉 `--limit 5` 全量跑一遍。`quote` 只留在账本里供校验，不进交付文件。
+跑完看 `local/syntacis/atomize/atomize-report.txt`：失败块是 0，抽查 `compiled/` 里的 `atom` 是名词短语、一条只含一个实体、专有名词与数值和原文一致，自检段没有明显异常，就去掉 `--limit 5` 全量跑一遍。
 
 前提：`local/syntacis/chunks/chunks.jsonl` 需先用 `chunk_notes.py` 把笔记切成块生成，才有东西可抽。
-
-## 第 6 步：校验
-
-```powershell
-python "d:/Programming/PluginDeveloping/Syntacis/skills/machinanotarum/scripts/validate_cards.py" "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/atomize/atomize_cache.jsonl" --config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/validate.toml" --chunks "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/chunks/chunks.jsonl" --out-dir "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/validation"
-```
-
-ERROR 必须为 0；有 ERROR 按 `validation/retry.jsonl` 定向重抽。`E09` 表示 `quote` 取自上一块的重叠上下文，`E10` 表示空壳原子，`E11` 表示 `claim` 里的术语或数值在原文找不到，三类都要清零。
 
 ## 报错对照
 

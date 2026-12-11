@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-3fb950">
+  <img alt="version 0.2.2" src="https://img.shields.io/badge/version-0.2.2-3fb950">
   <img alt="4 skills" src="https://img.shields.io/badge/skills-4-8957e5">
 </p>
 
@@ -21,7 +21,7 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 | OrdiNotarum | General note organization: extraction, denoising, standardization, export | `skills/ordinotarum/SKILL.md` |
 | NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, and fill in abbreviated or under-explained content by web search | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/texturanexus/SKILL.md` |
-| MachinaNotarum | Course-note atomization: structure-aware chunking, concurrent high-density claim extraction with verbatim evidence, anchored Markdown compilation, mechanical grounding validation and targeted re-extraction | `skills/machinanotarum/SKILL.md` |
+| MachinaNotarum | Course-note atomization: structure-aware chunking, concurrent core-entity extraction, per-lecture Markdown entity lists, and local self-checks | `skills/machinanotarum/SKILL.md` |
 
 ### Commands
 

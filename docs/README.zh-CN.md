@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-3fb950">
+  <img alt="version 0.2.2" src="https://img.shields.io/badge/version-0.2.2-3fb950">
   <img alt="4 skills" src="https://img.shields.io/badge/skills-4-8957e5">
 </p>
 
@@ -21,7 +21,7 @@
 | OrdiNotarum | 通用笔记整理：提取、去噪、规范化、导出 | `skills/ordinotarum/SKILL.md` |
 | NovumVolume | 已有笔记增补：把子笔记合并进母笔记，为图片批量生成描述，联网补充完善略写内容 | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、图片引用格式化、文件追踪 | `skills/texturanexus/SKILL.md` |
-| MachinaNotarum | 课程笔记原子化：结构感知切块、并发抽取高密度命题与逐字证据、锚点 Markdown 编译、机械原文校验与定向重抽 | `skills/machinanotarum/SKILL.md` |
+| MachinaNotarum | 课程笔记原子化：结构感知切块、并发抽取核心实体、每讲一份 Markdown 实体清单、本地自检 | `skills/machinanotarum/SKILL.md` |
 
 ### 命令
 
