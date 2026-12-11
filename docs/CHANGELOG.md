@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.3.0] - 2026-12-11
+
+### Added
+
+- 新增 RationisVolume 技能（`skills/rationisvolume`），定位为以人类可读性为中心的笔记压缩，入口登记两个模块：精巧压缩（`compress`，`references/rationisvolume-compress.md`）与机械压缩（`squeeze`，`references/rationisvolume-squeeze.md`）。
+- `compress` 承接原 `local/compress.md` 规范并补齐缺失细节：`##` 不超过 4 个、每个 `##` 下 `###` 不超过 6 个、四条剪枝判据、保护清单、强制两步法；默认覆盖原文件，覆盖前备份到 `ai/rationisvolume/backup/`，校验失败时用备份还原。
+- `squeeze` 承接原 `/NotePress` 规范：保留适用范围硬约束、三档压缩强度与两阶段流程，输出方式改为默认覆盖原文件，副本模式输出 `-压缩版.md`。
+
+### Changed
+
+- 插件版本升至 0.3.0，三份 README 的版本徽章与技能数同步为五个技能。
+- 插件描述、三份 README、总览图与打包清单同步登记 RationisVolume，并补充“无额外运行时依赖”。
+- 覆盖写不再向原文件插入 frontmatter 或“压缩说明”章节；拆分与多文件合并只产出新文件，原文件保留。
+- 两个模块统一增加覆盖前备份与原文件变化核对；filefollow 联动调整为覆盖记 `修改`、新建记 `新建`。
+
+### Removed
+
+- 删除 `commands/NotePress.md`，其规范迁入 `references/rationisvolume-squeeze.md`，不保留命令转发入口。
+- 删除 `local/compress.md`，其规范迁入 `references/rationisvolume-compress.md`。
+
 ## [0.2.2] - 2026-12-11
 
 ### Changed

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 812" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
   <title>Syntacis at a Glance: Skills, Modules, Commands and Data Flow</title>
-  <desc>Left column lists four skills with their modules and three slash commands; OrdiNotarum is a Git submodule, while NovumVolume, TexturaNexus and MachinaNotarum are tracked directly. Right column shows the three-stage note pipeline: extract and clean, organize and augment, chunk and atomize, each with its artifacts</desc>
+  <desc>Left column lists five skills with their modules and two slash commands; OrdiNotarum is a Git submodule, while NovumVolume, TexturaNexus, MachinaNotarum and RationisVolume are tracked directly. Right column shows the three-stage note pipeline: extract and clean, organize and augment, chunk and atomize, each with its artifacts</desc>
   <style>
     svg {
       /* Palette: tokens/visual-tokens.md scheme 4, warm sand and scarlet */
@@ -107,24 +107,27 @@
     <text class="role" x="60" y="502">PARA structure · clustering · images · tracking</text>
   </g>
 
-  <text class="section" x="40" y="536">Commands</text>
+  <g id="skill-rationisvolume">
+    <rect class="card" x="40" y="516" width="420" height="96" rx="8"/>
+    <text class="name" x="60" y="544">RationisVolume</text>
+    <text class="tag" x="440" y="544">Tracked in this repo</text>
+    <text class="path" x="60" y="566">skills/rationisvolume</text>
+    <text class="mods" x="60" y="590">Modules compress · squeeze</text>
+    <text class="role" x="60" y="610">Structure pruning · detail pruning · compaction</text>
+  </g>
+
+  <text class="section" x="40" y="644">Commands</text>
 
   <g id="cmd-notetrans">
-    <rect class="card" x="40" y="548" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="571">/NoteTrans</text>
-    <text class="role" x="60" y="590">Translate in place, annotate proper nouns</text>
+    <rect class="card" x="40" y="656" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="679">/NoteTrans</text>
+    <text class="role" x="60" y="698">Translate in place, annotate proper nouns</text>
   </g>
 
   <g id="cmd-notewritten">
-    <rect class="card" x="40" y="616" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="639">/NoteWritten</text>
-    <text class="role" x="60" y="658">Rewrite in written style, content unchanged</text>
-  </g>
-
-  <g id="cmd-notepress">
-    <rect class="card" x="40" y="684" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="707">/NotePress</text>
-    <text class="role" x="60" y="726">Semantic compression of long AI text, plan first</text>
+    <rect class="card" x="40" y="724" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="747">/NoteWritten</text>
+    <text class="role" x="60" y="766">Rewrite in written style, content unchanged</text>
   </g>
 
   <g id="stage-1">

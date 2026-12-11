@@ -5,7 +5,7 @@
 
 # 技能目录策略
 # skills/ordinotarum 是独立 Git 仓库（子模块），父仓库只跟踪 .gitmodules 与 gitlink。
-# skills/novumvolume、skills/texturanexus 与 skills/machinanotarum 由父仓库直接跟踪。
+# skills/novumvolume、skills/texturanexus、skills/machinanotarum 与 skills/rationisvolume 由父仓库直接跟踪。
 # 不要新增 skills/、skills/* 形式的忽略规则（下方按技能锚定的例外条目除外）。
 
 # TexturaNexus 技能目录的本地工作副本与缓存（原 skills/texturanexus/.gitignore）
@@ -13,6 +13,11 @@
 /skills/texturanexus/.screenshots/
 # 历史安装包暂存目录，当前不存在，保留规则以防误提交
 /skills/texturanexus/textura-nexus-installfile/
+
+# RationisVolume 技能目录的本地工作副本与缓存
+/skills/rationisvolume/local/
+/skills/rationisvolume/.screenshots/
+/skills/rationisvolume/tmp/
 
 # Python 缓存与虚拟环境
 __pycache__/

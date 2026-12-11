@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 812" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
   <title>Syntacis 插件总览：技能、模块、命令与数据流</title>
-  <desc>左侧列出四个技能及其内部模块与三个斜杠命令；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus 与 MachinaNotarum 由父仓库直接跟踪。右侧为笔记处理数据流的三个阶段：提取与清洗、整理与增补、分块与原子化，各阶段附主要产物</desc>
+  <desc>左侧列出五个技能及其内部模块与两个斜杠命令；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 由父仓库直接跟踪。右侧为笔记处理数据流的三个阶段：提取与清洗、整理与增补、分块与原子化，各阶段附主要产物</desc>
   <style>
     svg {
       /* 配色：tokens/visual-tokens.md 方案四「暖砂绯橘」 */
@@ -107,24 +107,27 @@
     <text class="role" x="60" y="496">PARA 结构 · 聚类归类 · 图片引用 · 文件追踪</text>
   </g>
 
-  <text class="section" x="40" y="536">命令</text>
+  <g id="skill-rationisvolume">
+    <rect class="card" x="40" y="516" width="420" height="96" rx="8"/>
+    <text class="name" x="60" y="544">RationisVolume</text>
+    <text class="tag" x="440" y="544">父仓库直接跟踪</text>
+    <text class="path" x="60" y="564">skills/rationisvolume</text>
+    <text class="mods" x="60" y="586">模块 compress · squeeze</text>
+    <text class="role" x="60" y="604">结构精简 · 细节剪枝 · 机械压缩</text>
+  </g>
+
+  <text class="section" x="40" y="644">命令</text>
 
   <g id="cmd-notetrans">
-    <rect class="card" x="40" y="548" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="571">/NoteTrans</text>
-    <text class="role" x="60" y="590">就地翻译，并标注专有名词</text>
+    <rect class="card" x="40" y="656" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="679">/NoteTrans</text>
+    <text class="role" x="60" y="698">就地翻译，并标注专有名词</text>
   </g>
 
   <g id="cmd-notewritten">
-    <rect class="card" x="40" y="616" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="639">/NoteWritten</text>
-    <text class="role" x="60" y="658">书面化表述，不改动内容</text>
-  </g>
-
-  <g id="cmd-notepress">
-    <rect class="card" x="40" y="684" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="707">/NotePress</text>
-    <text class="role" x="60" y="726">AI 长文语义压缩，先出方案再写入</text>
+    <rect class="card" x="40" y="724" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="747">/NoteWritten</text>
+    <text class="role" x="60" y="766">书面化表述，不改动内容</text>
   </g>
 
   <g id="stage-1">
