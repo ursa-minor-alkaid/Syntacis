@@ -2,13 +2,13 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-3fb950">
+  <img alt="version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-3fb950">
   <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
 </p>
 
 <p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | Français</p>
 
-Extension de notes et d'organisation de structure de projet, construite autour de la disposition Agent Plugins 1.0. Elle réunit trois compétences : OrdiNotarum et TexturaNexus en tant que sous-modules Git, chacune conservant son propre dépôt et son historique complet, et MachinaNotarum suivie directement dans ce dépôt.
+Extension de notes et d'organisation de structure de projet, construite autour de la disposition Agent Plugins 1.0. Elle réunit trois compétences : OrdiNotarum en tant que sous-module Git, conservant son propre dépôt et son historique complet, tandis que TexturaNexus et MachinaNotarum sont suivies directement dans ce dépôt.
 
 <p align="center"><img src="assets/syntacis-overview-en.svg" alt="Syntacis at a Glance: Skills, Modules, Commands and Data Flow" width="960"></p>
 
@@ -43,9 +43,10 @@ Syntacis/
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── local/            # ignoré
-│   ├── texturanexus/         # sous-module Git
+│   ├── texturanexus/         # suivi directement
 │   │   ├── SKILL.md
 │   │   ├── references/
+│   │   ├── scripts/
 │   │   └── local/            # ignoré
 │   └── machinanotarum/       # suivi directement
 │       ├── SKILL.md
@@ -67,7 +68,7 @@ Syntacis/
 - Clonage avec les sous-modules : `git clone --recurse-submodules https://github.com/ursa-minor-alkaid/Syntacis.git`
 - Dépôt déjà cloné : `git submodule update --init --recursive`
 - Chargement par le client : lire `plugin.json` à la racine, parcourir les sous-répertoires directs de `skills/` et traiter tout répertoire contenant `SKILL.md` comme une compétence.
-- Mise à jour d'un sous-module : valider et pousser dans `skills/<skill>`, puis exécuter `git add skills/<skill>` dans ce dépôt et valider le gitlink mis à jour.
+- Mise à jour du sous-module : valider et pousser dans `skills/ordinotarum`, puis exécuter `git add skills/ordinotarum` dans ce dépôt et valider le gitlink mis à jour ; `skills/texturanexus` et `skills/machinanotarum` sont modifiées et validées directement dans ce dépôt.
 - Distribution : les archives source générées par GitHub n'incluent pas le contenu des sous-modules. Les paquets de version doivent être construits depuis une copie de travail dont les sous-modules sont initialisés.
 
 ## Dépendances

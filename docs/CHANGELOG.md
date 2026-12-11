@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3] - 2026-12-11
+
+### Changed
+
+- TexturaNexus 结束 Git 子模块身份，改为由父仓库直接跟踪；`.gitmodules` 仅保留 OrdiNotarum 一段，克隆与发布不再需要初始化第二个子模块。
+- 删除 `skills/texturanexus/README.md` 与 `skills/texturanexus/.gitignore`：功能说明由该技能的 `SKILL.md` 与 `references/` 承载，忽略规则并入根 `.gitignore`（按技能锚定 `local/`、`.screenshots/` 与历史安装包暂存目录），打包产物段落新增 `*.zip`。
+- 插件版本升至 0.1.3，三份 README 的简介、目录树注释与子模块更新说明同步修订，版本徽章同步更新。
+
 ## [0.1.2] - 2026-12-09
 
 ### Changed

@@ -2,13 +2,13 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-3fb950">
+  <img alt="version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-3fb950">
   <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
 </p>
 
 <p align="center">English | <a href="docs/README.zh-CN.md">简体中文</a> | <a href="docs/README.fr.md">Français</a></p>
 
-A note and project-structure plugin organized around the Agent Plugins 1.0 layout. Three skills are included: OrdiNotarum and TexturaNexus as Git submodules (each keeps its own repository and full history), and MachinaNotarum tracked directly in this repository.
+A note and project-structure plugin organized around the Agent Plugins 1.0 layout. Three skills are included: OrdiNotarum as a Git submodule (keeping its own repository and full history), and TexturaNexus and MachinaNotarum tracked directly in this repository.
 
 <p align="center"><img src="docs/assets/syntacis-overview-en.svg" alt="Syntacis at a Glance: Skills, Modules, Commands and Data Flow" width="960"></p>
 
@@ -43,9 +43,10 @@ Syntacis/
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── local/            # ignored
-│   ├── texturanexus/         # Git submodule
+│   ├── texturanexus/         # tracked directly
 │   │   ├── SKILL.md
 │   │   ├── references/
+│   │   ├── scripts/
 │   │   └── local/            # ignored
 │   └── machinanotarum/       # tracked directly
 │       ├── SKILL.md
@@ -67,7 +68,7 @@ Syntacis/
 - Clone with submodules: `git clone --recurse-submodules https://github.com/ursa-minor-alkaid/Syntacis.git`
 - Existing clone: `git submodule update --init --recursive`
 - Client loading: read `plugin.json` at the root, scan direct subdirectories of `skills/`, and treat every directory containing `SKILL.md` as a skill.
-- Updating a submodule: commit and push inside `skills/<skill>`, then run `git add skills/<skill>` in this repository and commit the updated gitlink.
+- Updating the submodule: commit and push inside `skills/ordinotarum`, then run `git add skills/ordinotarum` in this repository and commit the updated gitlink. `skills/texturanexus` and `skills/machinanotarum` are edited and committed directly in this repository.
 - Distribution: GitHub source archives do not include submodule contents. Build release packages from a worktree with initialized submodules.
 
 ## Dependencies

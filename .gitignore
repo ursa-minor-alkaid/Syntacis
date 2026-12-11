@@ -4,9 +4,15 @@
 /tmp/
 
 # 技能目录策略
-# skills/ordinotarum 与 skills/texturanexus 是独立 Git 仓库（子模块），父仓库只跟踪 .gitmodules 与 gitlink。
-# skills/machinanotarum 由父仓库直接跟踪。
-# 不要新增 skills/、skills/* 或 skills/texturanexus/ 形式的忽略规则。
+# skills/ordinotarum 是独立 Git 仓库（子模块），父仓库只跟踪 .gitmodules 与 gitlink。
+# skills/texturanexus 与 skills/machinanotarum 由父仓库直接跟踪。
+# 不要新增 skills/、skills/* 形式的忽略规则（下方按技能锚定的例外条目除外）。
+
+# TexturaNexus 技能目录的本地工作副本与缓存（原 skills/texturanexus/.gitignore）
+/skills/texturanexus/local/
+/skills/texturanexus/.screenshots/
+# 历史安装包暂存目录，当前不存在，保留规则以防误提交
+/skills/texturanexus/textura-nexus-installfile/
 
 # Python 缓存与虚拟环境
 __pycache__/
@@ -15,7 +21,8 @@ __pycache__/
 venv/
 
 # 打包与本地备份产物
-# zip 产物统一输出到 local/exports/，由上面的 /local/ 规则忽略
+# zip 产物统一输出到 local/exports/，bundle 备份输出到 local/backups/，均由上面的 /local/ 规则忽略
+*.zip
 *.bundle
 
 # 凭据

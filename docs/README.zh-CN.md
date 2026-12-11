@@ -2,13 +2,13 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-3fb950">
+  <img alt="version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-3fb950">
   <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
 </p>
 
 <p align="center"><a href="../README.md">English</a> | 简体中文 | <a href="README.fr.md">Français</a></p>
 
-按 Agent Plugins 1.0 布局组织的笔记与项目结构整理插件。当前包含 OrdiNotarum、TexturaNexus 与 MachinaNotarum 三个技能：前两者以 Git 子模块方式纳入，保留独立仓库与完整历史；MachinaNotarum 直接置于本仓库。
+按 Agent Plugins 1.0 布局组织的笔记与项目结构整理插件。当前包含 OrdiNotarum、TexturaNexus 与 MachinaNotarum 三个技能：OrdiNotarum 以 Git 子模块方式纳入，保留独立仓库与完整历史；TexturaNexus 与 MachinaNotarum 直接置于本仓库。
 
 <p align="center"><img src="assets/syntacis-overview.svg" alt="Syntacis 插件总览：技能、模块、命令与数据流" width="960"></p>
 
@@ -43,9 +43,10 @@ Syntacis/
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── local/            # 已忽略
-│   ├── texturanexus/         # Git 子模块
+│   ├── texturanexus/         # 直接跟踪
 │   │   ├── SKILL.md
 │   │   ├── references/
+│   │   ├── scripts/
 │   │   └── local/            # 已忽略
 │   └── machinanotarum/       # 直接跟踪
 │       ├── SKILL.md
@@ -67,7 +68,7 @@ Syntacis/
 - 克隆父仓库：`git clone --recurse-submodules https://github.com/ursa-minor-alkaid/Syntacis.git`
 - 已克隆的父仓库：`git submodule update --init --recursive`
 - 客户端加载：读取根目录的 `plugin.json`，扫描 `skills/` 的直接子目录，把含 `SKILL.md` 的目录视为技能。
-- 更新子模块：在 `skills/<skill>` 内提交并推送后，回到本仓库执行 `git add skills/<skill>` 并提交，更新 gitlink。
+- 更新子模块：在 `skills/ordinotarum` 内提交并推送后，回到本仓库执行 `git add skills/ordinotarum` 并提交，更新 gitlink；`skills/texturanexus` 与 `skills/machinanotarum` 直接在本仓库内修改并提交。
 - 分发：GitHub 自动生成的源码归档不含子模块内容，发布包需在已初始化子模块的工作区中打包。
 
 ## 依赖
