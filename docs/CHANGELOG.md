@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.2.0] - 2026-12-11
+
+### Added
+
+- 新增 NovumVolume 技能（`skills/novumvolume`），承接向已有笔记框架、雏形中增补内容的职责：`add` 负责把子笔记归入母笔记，`depict` 负责批量生成图片描述并写回。
+- 新增笔记补充完善（enrich）至 NovumVolume，规范文件为 `references/novumvolume-enrich.md`：识别略写、缩写、一笔带过的内容与残缺公式，联网检索后补充并用淡粉色 `<mark>` 高亮，原有内容零改动；SKILL.md 入口、插件描述、三份 README 与总览图同步登记。
+
+### Changed
+
+- 插件版本升至 0.2.0，三份 README 的版本徽章同步更新。
+- OrdiNotarum 的 `add` 与 `caption` 迁出，模块由六个调整为四个；`caption` 更名为 `depict`，默认配置改为 `ai/novumvolume/depict.toml`，账本与报告改为 `depict_cache.jsonl` 与 `depict-report.txt`。
+- 插件描述、三份 README、总览图与接口教程同步为四个技能，并更新 NovumVolume 的依赖说明。
+- 原 `caption` 本地测试迁至根目录 `local/tests/novumvolume/depict`，仓库内 `caption.toml` 统一更名为 `depict.toml`。
+
+### Removed
+
+- 删除 OrdiNotarum 中 `caption_images.py`、`caption.example.toml`、`ordinotarum-add.md` 与 `ordinotarum-caption.md`，不保留旧命令转发入口。
+- 新 `depict` 不读取旧 `caption` 配置或旧账本；已有笔记重新运行前需确认是否接受重新生成图片描述。
+
 ## [0.1.5] - 2026-12-11
 
 ### Changed

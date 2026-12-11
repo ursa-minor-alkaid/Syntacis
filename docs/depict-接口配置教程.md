@@ -1,9 +1,9 @@
-# caption_images.py 接口配置：5 分钟版
+# depict_images.py 接口配置：5 分钟版
 
 配置文件由脚本生成，建议放在：
 
 ```
-d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/caption.toml
+d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/depict.toml
 ```
 
 一共改两段、设一个环境变量，就能跑。密钥永远不进这个文件。
@@ -12,16 +12,18 @@ d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/caption.toml
 
 | 用途 | 路径 |
 |---|---|
-| 主脚本 | `skills/ordinotarum/scripts/caption_images.py` |
-| 配置模板 | `skills/ordinotarum/assets/caption.example.toml` |
-| 模块文档 | `skills/ordinotarum/references/ordinotarum-caption.md` |
+| 主脚本 | `skills/novumvolume/scripts/depict_images.py` |
+| 配置模板 | `skills/novumvolume/assets/depict.example.toml` |
+| 模块文档 | `skills/novumvolume/references/novumvolume-depict.md` |
+
+本教程使用 NovumVolume 的独立配置与账本。`depict` 不读取旧配置或旧账本，已有笔记需要先确认是否重新生成图片描述。
 
 ---
 
 ## 第 1 步：生成配置文件
 
 ```powershell
-python "d:/Programming/PluginDeveloping/Syntacis/skills/ordinotarum/scripts/caption_images.py" --init-config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/caption.toml"
+python "d:/Programming/PluginDeveloping/Syntacis/skills/novumvolume/scripts/depict_images.py" --init-config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/depict.toml"
 ```
 
 目录不存在会自动新建。目标文件已存在时脚本拒绝覆盖并退出（退出码 1），需要换路径或先手动删除。
@@ -40,7 +42,7 @@ backoff_cap = 30.0               # 单次退避上限（秒）
 
 ## 第 2 步：按服务商填
 
-caption 与 atomize 的差别在模型：必须支持图片输入，请求才会成功。模型名不验证，填错由接口返回 400 / 404。
+depict 与 atomize 的差别在模型：必须支持图片输入，请求才会成功。模型名不验证，填错由接口返回 400 / 404。
 
 | 服务商 | base_url | [model] name |
 |---|---|---|
@@ -117,7 +119,7 @@ python -c "import os;print(bool(os.environ.get('DEEPSEEK_API_KEY')))"
 `--dry-run` 不调接口、不写笔记、不需要密钥，只统计能识别到多少图片引用、有多少路径找不到：
 
 ```powershell
-python "d:/Programming/PluginDeveloping/Syntacis/skills/ordinotarum/scripts/caption_images.py" "D:/Ln200-数理科学/Ln240-生科/Ln244-硕博本学期课程/4-Cell Biology/L1-膜运输 test.md" --config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/caption.toml" --dry-run
+python "d:/Programming/PluginDeveloping/Syntacis/skills/novumvolume/scripts/depict_images.py" "D:/Ln200-数理科学/Ln240-生科/Ln244-硕博本学期课程/4-Cell Biology/L1-膜运输 test.md" --config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/depict.toml" --dry-run
 ```
 
 输出末尾的 `引用总数 / 缺失 / 超大` 三项要看清。`缺失` 不为 0 说明笔记里的图片路径按笔记所在目录解析不到，先修路径再跑。
@@ -127,7 +129,7 @@ python "d:/Programming/PluginDeveloping/Syntacis/skills/ordinotarum/scripts/capt
 ## 第 7 步：试跑两张
 
 ```powershell
-python "d:/Programming/PluginDeveloping/Syntacis/skills/ordinotarum/scripts/caption_images.py" "D:/Ln200-数理科学/Ln240-生科/Ln244-硕博本学期课程/4-Cell Biology/L1-膜运输 test.md" --config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/caption.toml" --limit 2
+python "d:/Programming/PluginDeveloping/Syntacis/skills/novumvolume/scripts/depict_images.py" "D:/Ln200-数理科学/Ln240-生科/Ln244-硕博本学期课程/4-Cell Biology/L1-膜运输 test.md" --config "d:/Programming/PluginDeveloping/Syntacis/local/syntacis/config/depict.toml" --limit 2
 ```
 
 打开笔记，看图片下方那段描述是否符合预期：句数、术语、语言风格。满意后去掉 `--limit 2` 全量跑。
@@ -136,12 +138,12 @@ python "d:/Programming/PluginDeveloping/Syntacis/skills/ordinotarum/scripts/capt
 
 ## 第 8 步：看产物
 
-`[output] dir` 默认是 `ai/ordinotarum/caption/`（相对当前目录）。跑完有三类文件：
+`[output] dir` 默认是 `ai/novumvolume/depict/`（相对当前目录）。跑完有三类文件：
 
 | 文件 | 内容 |
 |---|---|
-| `caption-report.txt` | 本次报告：逐篇的写回 / 跳过 / 缺失 / 失败计数与 token 用量 |
-| `caption_cache.jsonl` | 账本：图片哈希、提示词指纹、已写描述，断点续跑与防重复写回靠它 |
+| `depict-report.txt` | 本次报告：逐篇的写回 / 跳过 / 缺失 / 失败计数与 token 用量 |
+| `depict_cache.jsonl` | 账本：图片哈希、提示词指纹、已写描述，断点续跑与防重复写回靠它 |
 | `backup/{名}-{时间戳}.md` | 修改前的原笔记备份 |
 
 重跑同一批笔记会全部识别为已写并跳过，不产生费用。要重新生成用 `--force`，旧描述原地替换；手工改过的描述不会被覆盖，`--force` 时新描述另起一段插在其上方。改了 `[prompt] system` 或换模型会自动重新生成，因为提示词指纹变了。

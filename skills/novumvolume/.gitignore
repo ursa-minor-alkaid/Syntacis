@@ -1,0 +1,10 @@
+# 本地工作区与缓存
+# 父仓库根目录的 /local/、/tmp/、/.screenshots/ 规则带前导斜杠，只在本插件根生效，
+# 因此本目录单独声明，避免本地素材与测试产物被提交。
+/local/
+/tmp/
+/.screenshots/
+
+# 编辑器工具目录
+.trae/
+.codebuddy/

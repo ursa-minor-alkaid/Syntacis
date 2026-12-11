@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 740" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
   <title>Syntacis at a Glance: Skills, Modules, Commands and Data Flow</title>
-  <desc>Left column lists three skills with their modules and three slash commands; ordinotarum and textura-nexus are Git submodules, machinanotarum is tracked directly in this repository. Right column shows the three-stage note pipeline: extract and clean, normalize and extend, chunk, atomize and validate, each with its artifacts</desc>
+  <desc>Left column lists four skills with their modules and three slash commands; OrdiNotarum is a Git submodule, while NovumVolume, TexturaNexus and MachinaNotarum are tracked directly. Right column shows the three-stage note pipeline: extract and clean, organize and augment, chunk, atomize and validate, each with its artifacts</desc>
   <style>
     svg {
       /* Palette: tokens/visual-tokens.md scheme 4, warm sand and scarlet */
@@ -72,51 +72,59 @@
   <text class="section" x="520" y="88">Data flow &amp; artifacts</text>
 
   <g id="skill-ordinotarum">
-    <rect class="card" x="40" y="100" width="420" height="128" rx="8"/>
+    <rect class="card" x="40" y="100" width="420" height="96" rx="8"/>
     <text class="name" x="60" y="126">OrdiNotarum</text>
     <text class="tag" x="440" y="126">Git submodule</text>
     <text class="path" x="60" y="146">skills/ordinotarum</text>
-    <text class="mods" x="60" y="170">Modules wash · add · standardize</text>
-    <text class="mods" x="60" y="192">extract · export · caption</text>
-    <text class="role" x="60" y="214">Extract · denoise · normalize · merge · export</text>
+    <text class="mods" x="60" y="170">Modules wash · standardize · extract · export</text>
+    <text class="role" x="60" y="192">Extract · denoise · normalize · export</text>
+  </g>
+
+  <g id="skill-novumvolume">
+    <rect class="card" x="40" y="204" width="420" height="96" rx="8"/>
+    <text class="name" x="60" y="228">NovumVolume</text>
+    <text class="tag" x="440" y="228">Tracked in this repo</text>
+    <text class="path" x="60" y="248">skills/novumvolume</text>
+    <text class="mods" x="60" y="272">Modules add · depict · enrich</text>
+    <text class="role" x="60" y="292">Augment existing notes · image descriptions · enrichment</text>
   </g>
 
   <g id="skill-machinanotarum">
-    <rect class="card" x="40" y="240" width="420" height="104" rx="8"/>
-    <text class="name" x="60" y="266">MachinaNotarum</text>
-    <text class="tag" x="440" y="266">Tracked in this repo</text>
-    <text class="path" x="60" y="288">skills/machinanotarum</text>
-    <text class="mods" x="60" y="312">Modules chunk · atomize · validate</text>
-    <text class="role" x="60" y="332">Chunking · claim extraction · validation · compile</text>
+    <rect class="card" x="40" y="308" width="420" height="96" rx="8"/>
+    <text class="name" x="60" y="332">MachinaNotarum</text>
+    <text class="tag" x="440" y="332">Tracked in this repo</text>
+    <text class="path" x="60" y="354">skills/machinanotarum</text>
+    <text class="mods" x="60" y="378">Modules chunk · atomize · validate</text>
+    <text class="role" x="60" y="398">Chunking · claim extraction · validation · compile</text>
   </g>
 
   <g id="skill-texturanexus">
-    <rect class="card" x="40" y="356" width="420" height="104" rx="8"/>
-    <text class="name" x="60" y="382">TexturaNexus</text>
-    <text class="tag" x="440" y="382">Git submodule</text>
-    <text class="path" x="60" y="404">skills/texturanexus</text>
-    <text class="mods" x="60" y="428">Modules structure · organize · filefollow · imgformat</text>
-    <text class="role" x="60" y="448">PARA structure · clustering · images · tracking</text>
+    <rect class="card" x="40" y="412" width="420" height="96" rx="8"/>
+    <text class="name" x="60" y="436">TexturaNexus</text>
+    <text class="tag" x="440" y="436">Tracked in this repo</text>
+    <text class="path" x="60" y="458">skills/texturanexus</text>
+    <text class="mods" x="60" y="482">Modules structure · organize · filefollow · imgformat</text>
+    <text class="role" x="60" y="502">PARA structure · clustering · images · tracking</text>
   </g>
 
-  <text class="section" x="40" y="496">Commands</text>
+  <text class="section" x="40" y="536">Commands</text>
 
   <g id="cmd-notetrans">
-    <rect class="card" x="40" y="508" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="531">/NoteTrans</text>
-    <text class="role" x="60" y="550">Translate in place, annotate proper nouns</text>
+    <rect class="card" x="40" y="548" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="571">/NoteTrans</text>
+    <text class="role" x="60" y="590">Translate in place, annotate proper nouns</text>
   </g>
 
   <g id="cmd-notewritten">
-    <rect class="card" x="40" y="576" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="599">/NoteWritten</text>
-    <text class="role" x="60" y="618">Rewrite in written style, content unchanged</text>
+    <rect class="card" x="40" y="616" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="639">/NoteWritten</text>
+    <text class="role" x="60" y="658">Rewrite in written style, content unchanged</text>
   </g>
 
   <g id="cmd-notepress">
-    <rect class="card" x="40" y="644" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="667">/NotePress</text>
-    <text class="role" x="60" y="686">Semantic compression of long AI text, plan first</text>
+    <rect class="card" x="40" y="684" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="707">/NotePress</text>
+    <text class="role" x="60" y="726">Semantic compression of long AI text, plan first</text>
   </g>
 
   <g id="stage-1">
@@ -134,9 +142,9 @@
     <rect class="card" x="520" y="324" width="400" height="152" rx="8"/>
     <circle class="badge" cx="546" cy="354" r="10"/>
     <text class="num" x="546" y="358">2</text>
-    <text class="name" x="568" y="358">Normalize &amp; Extend</text>
-    <text class="role" x="568" y="382">Restructure; merge child notes into a parent</text>
-    <text class="role" x="568" y="406">Lossless add or dedup add</text>
+    <text class="name" x="568" y="358">Organize &amp; Augment</text>
+    <text class="role" x="568" y="382">Restructure; depict adds image descriptions</text>
+    <text class="role" x="568" y="406">novumvolume-add merges child notes; enrich fills gaps</text>
     <text class="path" x="568" y="430">Artifact {name}-标准化.md</text>
     <text class="path" x="568" y="454">Artifact {parent}.md (merged)</text>
   </g>

@@ -118,7 +118,7 @@ description: "项目结构整理与内容处理技能，基于 PARA 思想（Are
 
 ## 与其他技能的分工
 
-本技能处理目录结构、文件位置、单个笔记内的图片与 svg 引用整理，以及文件追踪记录的维护。笔记的初始化整理、合并、内容提取、导出等操作由 `ordinotarum` 负责；文献速读、精读、protocol、预习资料由 `resenote-organizer` 负责。`ordinotarum-standardize` 只调整顺序和结构，不删内容；imgformat 只整理图片引用与对应文件，不改写正文，也不做图片内容的编辑、压缩与格式转换。filefollow 只维护追踪记录与文件树，不移动、不删除、不改写业务文件；实际文件操作完成后按 filefollow 规则记录。
+本技能处理目录结构、文件位置、单个笔记内的图片与 svg 引用整理，以及文件追踪记录的维护。笔记的初始化整理、规范化与内容提取、导出等操作由 `ordinotarum` 负责；向已有笔记中合并内容与为图片生成内容描述由 `novumvolume` 负责；文献速读、精读、protocol、预习资料由 `resenote-organizer` 负责。`ordinotarum-standardize` 只调整顺序和结构，不删内容；imgformat 只整理图片引用与对应文件，不改写正文，也不做图片内容的编辑、压缩与格式转换。filefollow 只维护追踪记录与文件树，不移动、不删除、不改写业务文件；实际文件操作完成后按 filefollow 规则记录。
 
 ---
 

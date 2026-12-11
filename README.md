@@ -2,13 +2,13 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.1.5" src="https://img.shields.io/badge/version-0.1.5-3fb950">
-  <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
+  <img alt="version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-3fb950">
+  <img alt="4 skills" src="https://img.shields.io/badge/skills-4-8957e5">
 </p>
 
 <p align="center">English | <a href="docs/README.zh-CN.md">简体中文</a> | <a href="docs/README.fr.md">Français</a></p>
 
-A note and project-structure plugin organized around the Agent Plugins 1.0 layout. Three skills are included: OrdiNotarum as a Git submodule (keeping its own repository and full history), and TexturaNexus and MachinaNotarum tracked directly in this repository.
+A note and project-structure plugin organized around the Agent Plugins 1.0 layout. Four skills are included: OrdiNotarum as a Git submodule (keeping its own repository and full history), and TexturaNexus, MachinaNotarum and NovumVolume tracked directly in this repository.
 
 <p align="center"><img src="docs/assets/syntacis-overview-en.svg" alt="Syntacis at a Glance: Skills, Modules, Commands and Data Flow" width="960"></p>
 
@@ -18,7 +18,8 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 
 | Skill | Purpose | Entry point |
 |---|---|---|
-| OrdiNotarum | General note organization: extraction, denoising, standardization, merging, export | `skills/ordinotarum/SKILL.md` |
+| OrdiNotarum | General note organization: extraction, denoising, standardization, export | `skills/ordinotarum/SKILL.md` |
+| NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, and fill in abbreviated or under-explained content by web search | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | Course-note atomization: structure-aware chunking, concurrent high-density claim extraction with verbatim evidence, anchored Markdown compilation, mechanical grounding validation and targeted re-extraction | `skills/machinanotarum/SKILL.md` |
 
@@ -43,6 +44,11 @@ Syntacis/
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── local/            # ignored
+│   ├── novumvolume/          # tracked directly
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   ├── scripts/
+│   │   └── assets/
 │   ├── texturanexus/         # tracked directly
 │   │   ├── SKILL.md
 │   │   ├── references/
@@ -68,7 +74,7 @@ Syntacis/
 - Clone with submodules: `git clone --recurse-submodules https://github.com/ursa-minor-alkaid/Syntacis.git`
 - Existing clone: `git submodule update --init --recursive`
 - Client loading: read `plugin.json` at the root, scan direct subdirectories of `skills/`, and treat every directory containing `SKILL.md` as a skill.
-- Updating the submodule: commit and push inside `skills/ordinotarum`, then run `git add skills/ordinotarum` in this repository and commit the updated gitlink. `skills/texturanexus` and `skills/machinanotarum` are edited and committed directly in this repository.
+- Updating the submodule: commit and push inside `skills/ordinotarum`, then run `git add skills/ordinotarum` in this repository and commit the updated gitlink. `skills/texturanexus`, `skills/novumvolume` and `skills/machinanotarum` are edited and committed directly in this repository.
 - Distribution: GitHub source archives do not include submodule contents. Build release packages from a worktree with initialized submodules.
 
 ## Dependencies
@@ -79,4 +85,5 @@ Syntacis/
 - `md2docx.py`: python-docx, markdown-it-py
 - `mineru_api.py`: standard library only; requires the `MINERU_API_TOKEN` environment variable
 - TexturaNexus: no additional runtime dependencies.
+- NovumVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `depict.toml`).
 - MachinaNotarum: Python 3.11+, `pydantic`, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `atomize.toml`).

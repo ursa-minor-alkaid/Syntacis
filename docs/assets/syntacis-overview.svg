@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 716" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
   <title>Syntacis 插件总览：技能、模块、命令与数据流</title>
-  <desc>左侧列出三个技能及其内部模块与三个斜杠命令；ordinotarum、textura-nexus 为 Git 子模块，machinanotarum 由父仓库直接跟踪。右侧为笔记处理数据流的三个阶段：提取与清洗、规范化与增补、分块原子化与校验，各阶段附主要产物</desc>
+  <desc>左侧列出四个技能及其内部模块与三个斜杠命令；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus 与 MachinaNotarum 由父仓库直接跟踪。右侧为笔记处理数据流的三个阶段：提取与清洗、整理与增补、分块原子化与校验，各阶段附主要产物</desc>
   <style>
     svg {
       /* 配色：tokens/visual-tokens.md 方案四「暖砂绯橘」 */
@@ -72,50 +72,59 @@
   <text class="section" x="520" y="88">数据流与产物</text>
 
   <g id="skill-ordinotarum">
-    <rect class="card" x="40" y="100" width="420" height="104" rx="8"/>
+    <rect class="card" x="40" y="100" width="420" height="96" rx="8"/>
     <text class="name" x="60" y="128">OrdiNotarum</text>
     <text class="tag" x="440" y="128">Git 子模块</text>
     <text class="path" x="60" y="148">skills/ordinotarum</text>
-    <text class="mods" x="60" y="168">模块 wash · add · standardize · extract · export · caption</text>
-    <text class="role" x="60" y="188">提取 · 去噪 · 规范化 · 合并 · 配文 · 导出</text>
+    <text class="mods" x="60" y="168">模块 wash · standardize · extract · export</text>
+    <text class="role" x="60" y="188">提取 · 去噪 · 规范化 · 导出</text>
+  </g>
+
+  <g id="skill-novumvolume">
+    <rect class="card" x="40" y="204" width="420" height="96" rx="8"/>
+    <text class="name" x="60" y="228">NovumVolume</text>
+    <text class="tag" x="440" y="228">父仓库直接跟踪</text>
+    <text class="path" x="60" y="248">skills/novumvolume</text>
+    <text class="mods" x="60" y="270">模块 add · depict · enrich</text>
+    <text class="role" x="60" y="288">向已有笔记增补 · 图片描述 · 内容补充完善</text>
   </g>
 
   <g id="skill-machinanotarum">
-    <rect class="card" x="40" y="216" width="420" height="104" rx="8"/>
-    <text class="name" x="60" y="244">MachinaNotarum</text>
-    <text class="tag" x="440" y="244">父仓库直接跟踪</text>
-    <text class="path" x="60" y="264">skills/machinanotarum</text>
-    <text class="mods" x="60" y="284">模块 chunk · atomize · validate</text>
-    <text class="role" x="60" y="304">分块 · 命题抽取 · 校验 · 编译锚点 Markdown</text>
+    <rect class="card" x="40" y="308" width="420" height="96" rx="8"/>
+    <text class="name" x="60" y="332">MachinaNotarum</text>
+    <text class="tag" x="440" y="332">父仓库直接跟踪</text>
+    <text class="path" x="60" y="352">skills/machinanotarum</text>
+    <text class="mods" x="60" y="374">模块 chunk · atomize · validate</text>
+    <text class="role" x="60" y="392">分块 · 命题抽取 · 校验 · 编译锚点 Markdown</text>
   </g>
 
   <g id="skill-texturanexus">
-    <rect class="card" x="40" y="332" width="420" height="104" rx="8"/>
-    <text class="name" x="60" y="360">TexturaNexus</text>
-    <text class="tag" x="440" y="360">Git 子模块</text>
-    <text class="path" x="60" y="380">skills/texturanexus</text>
-    <text class="mods" x="60" y="400">模块 structure · organize · filefollow · imgformat</text>
-    <text class="role" x="60" y="420">PARA 结构 · 聚类归类 · 图片引用 · 文件追踪</text>
+    <rect class="card" x="40" y="412" width="420" height="96" rx="8"/>
+    <text class="name" x="60" y="436">TexturaNexus</text>
+    <text class="tag" x="440" y="436">父仓库直接跟踪</text>
+    <text class="path" x="60" y="456">skills/texturanexus</text>
+    <text class="mods" x="60" y="478">模块 structure · organize · filefollow · imgformat</text>
+    <text class="role" x="60" y="496">PARA 结构 · 聚类归类 · 图片引用 · 文件追踪</text>
   </g>
 
-  <text class="section" x="40" y="472">命令</text>
+  <text class="section" x="40" y="536">命令</text>
 
   <g id="cmd-notetrans">
-    <rect class="card" x="40" y="484" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="507">/NoteTrans</text>
-    <text class="role" x="60" y="526">就地翻译，并标注专有名词</text>
+    <rect class="card" x="40" y="548" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="571">/NoteTrans</text>
+    <text class="role" x="60" y="590">就地翻译，并标注专有名词</text>
   </g>
 
   <g id="cmd-notewritten">
-    <rect class="card" x="40" y="552" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="575">/NoteWritten</text>
-    <text class="role" x="60" y="594">书面化表述，不改动内容</text>
+    <rect class="card" x="40" y="616" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="639">/NoteWritten</text>
+    <text class="role" x="60" y="658">书面化表述，不改动内容</text>
   </g>
 
   <g id="cmd-notepress">
-    <rect class="card" x="40" y="620" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="643">/NotePress</text>
-    <text class="role" x="60" y="662">AI 长文语义压缩，先出方案再写入</text>
+    <rect class="card" x="40" y="684" width="420" height="56" rx="8"/>
+    <text class="cmd" x="60" y="707">/NotePress</text>
+    <text class="role" x="60" y="726">AI 长文语义压缩，先出方案再写入</text>
   </g>
 
   <g id="stage-1">
@@ -133,9 +142,9 @@
     <rect class="card" x="520" y="312" width="400" height="152" rx="8"/>
     <circle class="badge" cx="546" cy="342" r="10"/>
     <text class="num" x="546" y="346">2</text>
-    <text class="name" x="568" y="346">规范化与增补</text>
-    <text class="role" x="568" y="370">结构重排，母笔记与子笔记合并</text>
-    <text class="role" x="568" y="394">无损add 与去重add 两种模式</text>
+    <text class="name" x="568" y="346">整理与增补</text>
+    <text class="role" x="568" y="370">结构重排；depict 补写图片描述，enrich 联网补全略写</text>
+    <text class="role" x="568" y="394">novumvolume-add 合并母笔记与子笔记</text>
     <text class="path" x="568" y="418">产物 {名}-标准化.md</text>
     <text class="path" x="568" y="442">产物 {母笔记}.md（合并结果）</text>
   </g>

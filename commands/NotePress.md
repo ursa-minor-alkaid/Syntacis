@@ -38,7 +38,7 @@ description: 对 AI 生成的大量 Markdown 做语义压缩，生成可核对�
 - 组织良好、术语统一、有目录或索引的文件
 - 位于 `resources/`、`archives/`、主要项目正文区的整理笔记
 - 含 `<mark>` 待核对标记、TODO、个人简写、手写补充、版本记录的文件
-- 已由 `ordinotarum-standardize`、`ordinotarum-add`、`resenote-*` 整理并审核的笔记
+- 已由 `ordinotarum-standardize`、`novumvolume-add`、`resenote-*` 整理并审核的笔记
 - 篇幅很短、明显不属于“大量”的文件
 - 无法确认是否由 AI 生成的文件
 
@@ -58,7 +58,7 @@ description: 对 AI 生成的大量 Markdown 做语义压缩，生成可核对�
 | ordinotarum-standardize | 调整顺序与结构 | 不改写 | `-标准化.md` |
 | /NotePress（本命令） | 删冗余、合并薄节、改写为要点；仅限 AI 生成的大量文件 | 有损改写 | `-压缩版.md` |
 
-`/NotePress` 不负责跨文件的知识合并、补充新知识、翻译、格式转换、代码压缩。需要合并笔记时使用 `ordinotarum-add`；需要文献补充时使用 `resenote-referize`。
+`/NotePress` 不负责跨文件的知识合并、补充新知识、翻译、格式转换、代码压缩。需要合并笔记时使用 `novumvolume-add`；需要文献补充时使用 `resenote-referize`。
 
 ---
 
