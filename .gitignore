@@ -15,7 +15,7 @@ __pycache__/
 venv/
 
 # 打包与本地备份产物
-*.zip
+# zip 产物统一输出到 local/exports/，由上面的 /local/ 规则忽略
 *.bundle
 
 # 凭据

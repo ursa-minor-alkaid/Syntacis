@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-3fb950">
+  <img alt="version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-3fb950">
   <img alt="3 skills" src="https://img.shields.io/badge/skills-3-8957e5">
 </p>
 

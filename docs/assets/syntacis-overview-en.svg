@@ -127,7 +127,7 @@
     <text class="role" x="568" y="158">Local scripts first, MinerU fallback</text>
     <text class="role" x="568" y="182">PDF / PPT / Word / HTML / images</text>
     <text class="path" x="568" y="206">Artifact {name}-提取.md · {name}-整理.md</text>
-    <text class="path" x="568" y="230">Artifact 笔记去噪-YYYYMMDD.md</text>
+    <text class="path" x="568" y="230">Artifact {name}-去噪.md</text>
   </g>
 
   <g id="stage-2">
