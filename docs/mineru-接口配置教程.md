@@ -2,7 +2,7 @@
 
 云端提取走 `skills/ordinotarum/scripts/mineru_api.py`，调用 MinerU 精准解析 API。只需要设一个环境变量就能跑，Token 不写进任何磁盘文件。
 
-本地提取与清洗（`extract_pdf_pptx.py`、`extract_docx.py`、`extract_html.py`、`wash_html.py`）不读 Token，无需配置。
+本地提取（`extract_pdf_pptx.py`、`extract_docx.py`、`extract_html.py`）不读 Token，无需配置。
 
 ---
 

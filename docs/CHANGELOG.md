@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.5] - 2026-12-11
+
+### Changed
+
+- 插件版本升至 0.1.5，三份 README 的版本徽章同步更新。
+- OrdiNotarum 子模块统一本地提取与 MinerU 的图片落盘规则：新增 `scripts/img_assets.py` 按笔记序号编号、去重并写入 `assets/`；移除专用 HTML 清洗脚本 `wash_html.py`，HTML 仅做逐页提取，整理与核对交由 `ordinotarum-wash`。
+- 中英文总览图与 MinerU 接口教程同步改为提取稿加 `assets/` 的产物表述。
+
 ## [0.1.3] - 2026-12-11
 
 ### Changed

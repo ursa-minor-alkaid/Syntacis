@@ -125,7 +125,7 @@
     <text class="name" x="568" y="134">提取与清洗</text>
     <text class="role" x="568" y="158">本地脚本优先，MinerU 兜底</text>
     <text class="role" x="568" y="182">支持 PDF / PPT / Word / HTML / 图片</text>
-    <text class="path" x="568" y="206">产物 {名}-提取.md · {名}-整理.md</text>
+    <text class="path" x="568" y="206">产物 {名}-提取.md · assets/</text>
     <text class="path" x="568" y="230">产物 {名}-去噪.md</text>
   </g>
 
