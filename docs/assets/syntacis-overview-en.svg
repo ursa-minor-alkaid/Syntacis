@@ -112,8 +112,8 @@
     <text class="name" x="60" y="544">RationisVolume</text>
     <text class="tag" x="440" y="544">Tracked in this repo</text>
     <text class="path" x="60" y="566">skills/rationisvolume</text>
-    <text class="mods" x="60" y="590">Modules compress · squeeze · thread</text>
-    <text class="role" x="60" y="610">Structure pruning · compaction · logic thread</text>
+    <text class="mods" x="60" y="590">Modules compress · squeeze · thread · readable · cohere</text>
+    <text class="role" x="60" y="610">Pruning · compaction · logic thread · layout · logic repair</text>
   </g>
 
   <text class="section" x="40" y="644">Commands</text>

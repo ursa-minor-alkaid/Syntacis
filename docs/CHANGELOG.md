@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.0.0] - 2026-12-12
+
+### Added
+
+- RationisVolume 新增排版重构模块（`readable`，`references/rationisvolume-readable.md`）：承接原 `local/readable.md` 的版面可读性规范，拆文字墙、列表化、嵌套缩进、克制使用表格与条首加粗；无损，不删信息，不动标题层级与章节顺序；补规模判定与切窗、强制两阶段、覆盖前备份与 filefollow 联动。
+- RationisVolume 新增逻辑调整模块（`cohere`，`references/rationisvolume-cohere.md`）：移植原 `local/novacodium/references/novacodium-cohere.md` 的笔记逻辑调整规范，保留七类逻辑断裂、四类段落级问题、三级定位、200 行切窗与子智能体降级流程，新增强制两阶段、覆盖前备份与 filefollow 联动；新增内容沿用淡粉色 `<mark>`，删除逐条汇报。
+- `docs/开发指南.md` 作为本地维护文档保留：仓库结构与跟踪方式、SKILL.md 与 reference 骨架、命名约定、改动后的同步清单、发版步骤、校验脚本、脚本与测试位置、子模块更新流程与禁忌；该文件由 `.gitignore` 排除，不随插件分发。
+- 新增 `scripts/check_release.py`：只读、仅标准库的发版前一致性校验，覆盖 `plugin.json` 版本、三份 README 版本徽章、CHANGELOG 版本段、reference 双向引用与命名、总览 SVG 的模块登记、SKILL.md 的 `name` 与目录名、文档中的本机绝对路径；存在 ERROR 时退出码为 1。
+- 新增 `docs/接口配置.md`：合并原 atomize、depict、MinerU 三份接口教程，路径统一改占位符，删除个人课程路径，并补 cluster 配置的指引。
+- `docs/决策记录.md` 作为本地维护文档保留：一行一条记录长期影响仓库结构与维护方式的取舍；该文件由 `.gitignore` 排除，不随插件分发。
+
+### Changed
+
+- 插件版本升至 1.0.0，三份 README 的版本徽章、技能描述与目录树同步更新，`plugin.json` 的描述与关键词同步。
+- RationisVolume 定位改写为五个模块：`compress` 与 `squeeze` 有损删减，`readable` 无损排版，`cohere` 允许改写调序与新增承接且删除须逐条汇报，`thread` 无损只产出新文档；模块选择判据、关键约束与技能分工同步补充。
+- NovumVolume 的高亮约定改为淡粉色 `lightpink` 由 `enrich` 与 `rationisvolume-cohere` 共用，浅绿 `#e6f4ea` 仍只属于 `depict`；分工段补充 `cohere` 与 `enrich` 的边界。
+- 中英文总览图登记 `readable` 与 `cohere` 模块。
+- 删除 `docs/atomize-接口配置教程.md`、`docs/depict-接口配置教程.md`、`docs/mineru-接口配置教程.md`，内容并入 `docs/接口配置.md`。
+- `docs/项目思想.md` 去掉「临时」标题并保留入库，三份 README 增加主旨与维护文档的指向。
+- `docs/ROADMAP.md` 补当前状态与待办，含 texturanexus 名称不一致与子模块教程指针两处遗留。
+- 根 `AGENTS.md` 扩展 Git 约束、改动后的同步清单、禁止事项与写作约束，并从 `.gitignore` 移出纳入版本控制。
+
 ## [0.4.0] - 2026-12-12
 
 ### Added

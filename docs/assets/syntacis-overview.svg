@@ -112,8 +112,8 @@
     <text class="name" x="60" y="544">RationisVolume</text>
     <text class="tag" x="440" y="544">父仓库直接跟踪</text>
     <text class="path" x="60" y="564">skills/rationisvolume</text>
-    <text class="mods" x="60" y="586">模块 compress · squeeze · thread</text>
-    <text class="role" x="60" y="604">结构精简 · 细节剪枝 · 机械压缩 · 逻辑线</text>
+    <text class="mods" x="60" y="586">模块 compress · squeeze · thread · readable · cohere</text>
+    <text class="role" x="60" y="604">结构精简 · 细节剪枝 · 机械压缩 · 逻辑线 · 版面排版 · 逻辑承接</text>
   </g>
 
   <text class="section" x="40" y="644">命令</text>

@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-3fb950">
+  <img alt="version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -11,6 +11,8 @@
 按 Agent Plugins 1.0 布局组织的笔记与项目结构整理插件。当前包含 OrdiNotarum、NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 五个技能：OrdiNotarum 以 Git 子模块方式纳入，保留独立仓库与完整历史；NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 直接置于本仓库。
 
 <p align="center"><img src="assets/syntacis-overview.svg" alt="Syntacis 插件总览：技能、模块、命令与数据流" width="960"></p>
+
+项目主旨与维护说明：[项目思想](项目思想.md) · [开发指南](开发指南.md) · [接口配置](接口配置.md) · [决策记录](决策记录.md)
 
 ## 组件
 
@@ -22,7 +24,7 @@
 | NovumVolume | 已有笔记增补：把子笔记合并进母笔记，为图片批量生成描述，联网补充完善略写内容 | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、图片引用格式化、文件追踪 | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | 课程笔记原子化与聚类：结构感知切块、并发抽取核心实体、每讲一份 Markdown 实体清单、跨讲同义归并、主题分簇、本地自检 | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | 笔记可读性整理：重构人工笔记的标题骨架，按判据剪枝并清理无信息量空话，对 AI 生成的大量 Markdown 按档位做机械语义压缩，梳理课程逻辑主线并只产出新文档 | `skills/rationisvolume/SKILL.md` |
+| RationisVolume | 笔记可读性整理：重构人工笔记的标题骨架，按判据剪枝并清理无信息量空话，对 AI 生成的大量 Markdown 按档位做机械语义压缩，梳理课程逻辑主线并只产出新文档，无损重构版面形态，补齐单篇笔记的逻辑承接与铺垫 | `skills/rationisvolume/SKILL.md` |
 
 ### 命令
 
@@ -37,6 +39,7 @@
 Syntacis/
 ├── plugin.json
 ├── .gitmodules
+├── AGENTS.md                # 协作约束
 ├── commands/                # 斜杠命令
 ├── skills/
 │   ├── ordinotarum/          # Git 子模块
@@ -61,12 +64,18 @@ Syntacis/
 │   │   └── assets/           # chunk.example.toml · atomize.example.toml · cluster.example.toml
 │   └── rationisvolume/       # 直接跟踪
 │       ├── SKILL.md
-│       └── references/       # rationisvolume-compress.md · rationisvolume-squeeze.md · rationisvolume-thread.md
-├── docs/                    # 文档：翻译版说明、更新日志、路线图、配图
+│       └── references/       # rationisvolume-compress.md · rationisvolume-squeeze.md · rationisvolume-thread.md · rationisvolume-readable.md · rationisvolume-cohere.md
+├── scripts/                 # 仓库级只读校验脚本
+│   └── check_release.py
+├── docs/                    # 文档：翻译版说明、更新日志、路线图、指南、配图
 │   ├── README.zh-CN.md
 │   ├── README.fr.md
 │   ├── CHANGELOG.md
 │   ├── ROADMAP.md
+│   ├── 项目思想.md
+│   ├── 接口配置.md
+│   ├── 开发指南.md
+│   ├── 决策记录.md
 │   └── assets/              # README 配图
 ├── README.md
 └── .gitignore

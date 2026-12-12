@@ -102,7 +102,7 @@ python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> --dry-run
 - 密钥只从环境变量读取，不写入 TOML 或笔记。
 - enrich 只做补充：原有内容零改动（含错别字），只允许插入 `<mark style="background-color: lightpink;">` 包裹的新增内容；在原文件上直接补充，不另存新文件。
 - enrich 的新增内容必须携带 `style="background-color: lightpink;"`，渲染为淡粉色；已有 `<mark>` 标记的内容不重复包裹。
-- enrich 的淡粉色与 depict 的浅绿 `#e6f4ea` 分属两个模块，不得混用，各自以对应 reference 为准。
+- 淡粉色 `lightpink` 是插件新增内容的统一标记，`enrich` 与 `rationisvolume-cohere` 共用；浅绿 `#e6f4ea` 只属于 `depict`。两者不得混用，各自以对应 reference 为准。
 - enrich 不强行补充：常见常识与显而易见的内容不补；搜索不可靠的内容宁可不补，或使用“据网络资料”等限定语；全篇无明显略写时如实反馈。
 - enrich 只处理用户指定的文件；完成后须汇报补充了哪些部分、信息来源、未能补充的部分及原因。
 
@@ -114,7 +114,7 @@ python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> --dry-run
 
 - 原始笔记的 OCR 去噪、规范化整理、内容提取和 PDF/Word 导出由 `ordinotarum` 负责。
 - 文件夹结构、文件聚类、图片引用归档与宽高格式化由 `texturanexus` 负责；`imgformat` 只处理引用和文件，不生成图片内容描述。
-- 本技能只做“在已有笔记上增补”：`add` 负责内容归入，`depict` 负责图片描述，`enrich` 负责补充完善略写内容，不重建或重排整篇笔记，也不调整笔记的逻辑与结构。
+- 本技能只做“在已有笔记上增补”：`add` 负责内容归入，`depict` 负责图片描述，`enrich` 负责补充完善略写内容，不重建或重排整篇笔记，也不调整笔记的逻辑与结构；单篇笔记的逻辑承接、铺垫与主线重排由 `rationisvolume-cohere` 负责，`enrich` 只补略写与缩写、不改结构。
 
 ---
 

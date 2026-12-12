@@ -48,5 +48,6 @@ desktop.ini
 *.log
 *.tmp
 
-# 本地协作约束文件
-/AGENTS.md
+# 本地维护文档（不入库）
+/docs/决策记录.md
+/docs/开发指南.md

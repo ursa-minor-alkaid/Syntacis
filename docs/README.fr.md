@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-3fb950">
+  <img alt="version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -11,6 +11,8 @@
 Extension de notes et d'organisation de structure de projet, construite autour de la disposition Agent Plugins 1.0. Elle réunit cinq compétences : OrdiNotarum en tant que sous-module Git, conservant son propre dépôt et son historique complet, tandis que NovumVolume, TexturaNexus, MachinaNotarum et RationisVolume sont suivies directement dans ce dépôt.
 
 <p align="center"><img src="assets/syntacis-overview-en.svg" alt="Syntacis at a Glance: Skills, Modules, Commands and Data Flow" width="960"></p>
+
+Intention du projet et notes de maintenance (en chinois) : [项目思想](项目思想.md) · [开发指南](开发指南.md) · [接口配置](接口配置.md) · [决策记录](决策记录.md)
 
 ## Composants
 
@@ -22,7 +24,7 @@ Extension de notes et d'organisation de structure de projet, construite autour d
 | NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, complétion des contenus abrégés par recherche web | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | Structure de projet : vérification de la structure PARA, regroupement par similarité, mise en forme des références d'images, suivi de fichiers | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | Atomisation et regroupement de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, fusion des synonymes entre séances, regroupement thématique, autocontrôles locaux | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | Travail axé sur la lisibilité : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, compression sémantique par paliers pour les longs Markdown générés par IA, plus fils logiques de cours qui ne produisent qu'un nouveau document | `skills/rationisvolume/SKILL.md` |
+| RationisVolume | Travail axé sur la lisibilité : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, compression sémantique par paliers pour les longs Markdown générés par IA, fils logiques de cours qui ne produisent qu'un nouveau document, restructuration de mise en page sans perte, et réparation de la logique interne d'une note avec ajouts surlignés | `skills/rationisvolume/SKILL.md` |
 
 ### Commandes
 
@@ -37,6 +39,7 @@ Extension de notes et d'organisation de structure de projet, construite autour d
 Syntacis/
 ├── plugin.json
 ├── .gitmodules
+├── AGENTS.md                # contraintes de collaboration
 ├── commands/                # commandes slash
 ├── skills/
 │   ├── ordinotarum/          # sous-module Git
@@ -61,12 +64,18 @@ Syntacis/
 │   │   └── assets/           # chunk.example.toml · atomize.example.toml · cluster.example.toml
 │   └── rationisvolume/       # suivi directement
 │       ├── SKILL.md
-│       └── references/       # rationisvolume-compress.md · rationisvolume-squeeze.md · rationisvolume-thread.md
-├── docs/                    # documentation : traductions, journal, feuille de route, figures
+│       └── references/       # rationisvolume-compress.md · rationisvolume-squeeze.md · rationisvolume-thread.md · rationisvolume-readable.md · rationisvolume-cohere.md
+├── scripts/                 # vérifications en lecture seule au niveau du dépôt
+│   └── check_release.py
+├── docs/                    # documentation : traductions, journal, feuille de route, guides, figures
 │   ├── README.zh-CN.md
 │   ├── README.fr.md
 │   ├── CHANGELOG.md
 │   ├── ROADMAP.md
+│   ├── 项目思想.md
+│   ├── 接口配置.md
+│   ├── 开发指南.md
+│   ├── 决策记录.md
 │   └── assets/              # figures du README
 ├── README.md
 └── .gitignore

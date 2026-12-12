@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-3fb950">
+  <img alt="version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -11,6 +11,8 @@
 A note and project-structure plugin organized around the Agent Plugins 1.0 layout. Five skills are included: OrdiNotarum as a Git submodule (keeping its own repository and full history), and TexturaNexus, MachinaNotarum, NovumVolume and RationisVolume tracked directly in this repository.
 
 <p align="center"><img src="docs/assets/syntacis-overview-en.svg" alt="Syntacis at a Glance: Skills, Modules, Commands and Data Flow" width="960"></p>
+
+Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思想.md) · [开发指南](docs/开发指南.md) · [接口配置](docs/接口配置.md) · [决策记录](docs/决策记录.md)
 
 ## Components
 
@@ -22,7 +24,7 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 | NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, and fill in abbreviated or under-explained content by web search | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | Course-note atomization and clustering: structure-aware chunking, concurrent core-entity extraction, per-lecture Markdown entity lists, cross-lecture synonym merging, topic clustering, and local self-checks | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | Readability-focused note work: structural rewrite, detail pruning and filler removal for human notes, tiered semantic compression for large AI-generated Markdown, plus course logic threads that only produce a new document | `skills/rationisvolume/SKILL.md` |
+| RationisVolume | Readability-focused note work: structural rewrite, detail pruning and filler removal for human notes, tiered semantic compression for large AI-generated Markdown, course logic threads that only produce a new document, lossless layout restructuring, and in-note logic repair with highlighted additions | `skills/rationisvolume/SKILL.md` |
 
 ### Commands
 
@@ -37,6 +39,7 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 Syntacis/
 ├── plugin.json
 ├── .gitmodules
+├── AGENTS.md                # collaboration constraints
 ├── commands/                # slash commands
 ├── skills/
 │   ├── ordinotarum/          # Git submodule
@@ -61,12 +64,18 @@ Syntacis/
 │   │   └── assets/           # chunk.example.toml · atomize.example.toml · cluster.example.toml
 │   └── rationisvolume/       # tracked directly
 │       ├── SKILL.md
-│       └── references/       # rationisvolume-compress.md · rationisvolume-squeeze.md · rationisvolume-thread.md
-├── docs/                     # docs: translations, changelog, roadmap, figures
+│       └── references/       # rationisvolume-compress.md · rationisvolume-squeeze.md · rationisvolume-thread.md · rationisvolume-readable.md · rationisvolume-cohere.md
+├── scripts/                  # repo-level read-only checks
+│   └── check_release.py
+├── docs/                     # docs: translations, changelog, roadmap, guides, figures
 │   ├── README.zh-CN.md
 │   ├── README.fr.md
 │   ├── CHANGELOG.md
 │   ├── ROADMAP.md
+│   ├── 项目思想.md
+│   ├── 接口配置.md
+│   ├── 开发指南.md
+│   ├── 决策记录.md
 │   └── assets/               # README figures
 ├── README.md
 └── .gitignore
