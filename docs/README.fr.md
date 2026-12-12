@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.3.2" src="https://img.shields.io/badge/version-0.3.2-3fb950">
+  <img alt="version 0.3.3" src="https://img.shields.io/badge/version-0.3.3-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -22,7 +22,7 @@ Extension de notes et d'organisation de structure de projet, construite autour d
 | NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, complétion des contenus abrégés par recherche web | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | Structure de projet : vérification de la structure PARA, regroupement par similarité, mise en forme des références d'images, suivi de fichiers | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | Atomisation de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, autocontrôles locaux | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | Compaction axée sur la lisibilité : réécriture structurelle et élagage des détails pour les notes humaines, plus compression sémantique par paliers pour les longs Markdown générés par IA | `skills/rationisvolume/SKILL.md` |
+| RationisVolume | Compaction axée sur la lisibilité : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, plus compression sémantique par paliers pour les longs Markdown générés par IA | `skills/rationisvolume/SKILL.md` |
 
 ### Commandes
 

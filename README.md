@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.3.2" src="https://img.shields.io/badge/version-0.3.2-3fb950">
+  <img alt="version 0.3.3" src="https://img.shields.io/badge/version-0.3.3-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -22,7 +22,7 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 | NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, and fill in abbreviated or under-explained content by web search | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | Course-note atomization: structure-aware chunking, concurrent core-entity extraction, per-lecture Markdown entity lists, and local self-checks | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | Readability-focused compaction: structural rewrite and detail pruning for human notes, plus tiered semantic compression for large AI-generated Markdown | `skills/rationisvolume/SKILL.md` |
+| RationisVolume | Readability-focused compaction: structural rewrite, detail pruning and filler removal for human notes, plus tiered semantic compression for large AI-generated Markdown | `skills/rationisvolume/SKILL.md` |
 
 ### Commands
 
