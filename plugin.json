@@ -1,6 +1,6 @@
 {
   "name": "syntacis",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "description": "笔记与项目结构整理插件：纳入 OrdiNotarum（Git 子模块）、NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume（直接跟踪）五个技能，覆盖笔记提取、规范化、导出、已有笔记增补、笔记补充完善、图片描述生成、课程笔记原子化、以人类可读性为中心的笔记压缩，以及目录结构整理、文件追踪与图片引用格式化。",
   "author": {

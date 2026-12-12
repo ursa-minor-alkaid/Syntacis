@@ -1,6 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.1] - 2026-12-12
+
+### Changed
+
+- 插件版本升至 0.3.1，三份 README 的版本徽章同步更新。
+- OrdiNotarum 子模块明确去噪与规范化阶段禁止翻译，需要翻译时交由 `/NoteTrans` 命令处理。
 
 ### Fixed
 
