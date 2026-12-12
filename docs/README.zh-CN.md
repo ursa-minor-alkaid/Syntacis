@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.3.3" src="https://img.shields.io/badge/version-0.3.3-3fb950">
+  <img alt="version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -21,8 +21,8 @@
 | OrdiNotarum | 通用笔记整理：提取、去噪、规范化、导出 | `skills/ordinotarum/SKILL.md` |
 | NovumVolume | 已有笔记增补：把子笔记合并进母笔记，为图片批量生成描述，联网补充完善略写内容 | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、图片引用格式化、文件追踪 | `skills/texturanexus/SKILL.md` |
-| MachinaNotarum | 课程笔记原子化：结构感知切块、并发抽取核心实体、每讲一份 Markdown 实体清单、本地自检 | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | 笔记可读性压缩：重构人工笔记的标题骨架，按判据剪枝并清理无信息量空话，对 AI 生成的大量 Markdown 按档位做机械语义压缩 | `skills/rationisvolume/SKILL.md` |
+| MachinaNotarum | 课程笔记原子化与聚类：结构感知切块、并发抽取核心实体、每讲一份 Markdown 实体清单、跨讲同义归并、主题分簇、本地自检 | `skills/machinanotarum/SKILL.md` |
+| RationisVolume | 笔记可读性整理：重构人工笔记的标题骨架，按判据剪枝并清理无信息量空话，对 AI 生成的大量 Markdown 按档位做机械语义压缩，梳理课程逻辑主线并只产出新文档 | `skills/rationisvolume/SKILL.md` |
 
 ### 命令
 
@@ -56,12 +56,12 @@ Syntacis/
 │   │   └── local/            # 已忽略
 │   ├── machinanotarum/       # 直接跟踪
 │   │   ├── SKILL.md
-│   │   ├── scripts/
-│   │   ├── references/
-│   │   └── assets/
+│   │   ├── scripts/          # chunk_notes.py · atomize.py · cluster_atoms.py
+│   │   ├── references/       # machinanotarum-atomize.md · machinanotarum-cluster.md
+│   │   └── assets/           # chunk.example.toml · atomize.example.toml · cluster.example.toml
 │   └── rationisvolume/       # 直接跟踪
 │       ├── SKILL.md
-│       └── references/
+│       └── references/       # rationisvolume-compress.md · rationisvolume-squeeze.md · rationisvolume-thread.md
 ├── docs/                    # 文档：翻译版说明、更新日志、路线图、配图
 │   ├── README.zh-CN.md
 │   ├── README.fr.md
@@ -89,5 +89,5 @@ Syntacis/
 - `mineru_api.py`：仅标准库；需要环境变量 `MINERU_API_TOKEN`
 - TexturaNexus：无额外运行时依赖。
 - NovumVolume：Python 3.11+、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `depict.toml` 的 `api_key_env` 为准）
-- MachinaNotarum：Python 3.11+、`pydantic`、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `atomize.toml` 的 `api_key_env` 为准）
+- MachinaNotarum：Python 3.11+、`pydantic`、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `atomize.toml` 与 `cluster.toml` 的 `api_key_env` 为准）
 - RationisVolume：无额外运行时依赖。

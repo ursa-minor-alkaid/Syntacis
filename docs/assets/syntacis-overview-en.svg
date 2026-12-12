@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 812" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
   <title>Syntacis at a Glance: Skills, Modules, Commands and Data Flow</title>
-  <desc>Left column lists five skills with their modules and two slash commands; OrdiNotarum is a Git submodule, while NovumVolume, TexturaNexus, MachinaNotarum and RationisVolume are tracked directly. Right column shows the three-stage note pipeline: extract and clean, organize and augment, chunk and atomize, each with its artifacts</desc>
+  <desc>Left column lists five skills with their modules and two slash commands; OrdiNotarum is a Git submodule, while NovumVolume, TexturaNexus, MachinaNotarum and RationisVolume are tracked directly. Right column shows the three-stage note pipeline: extract and clean, organize and augment, chunk, atomize and cluster, each with its artifacts</desc>
   <style>
     svg {
       /* Palette: tokens/visual-tokens.md scheme 4, warm sand and scarlet */
@@ -94,8 +94,8 @@
     <text class="name" x="60" y="332">MachinaNotarum</text>
     <text class="tag" x="440" y="332">Tracked in this repo</text>
     <text class="path" x="60" y="354">skills/machinanotarum</text>
-    <text class="mods" x="60" y="378">Modules chunk · atomize</text>
-    <text class="role" x="60" y="398">Chunking · entity extraction · entity lists · checks</text>
+    <text class="mods" x="60" y="378">Modules chunk · atomize · cluster</text>
+    <text class="role" x="60" y="398">Chunking · entity extraction · merging · clustering</text>
   </g>
 
   <g id="skill-texturanexus">
@@ -112,8 +112,8 @@
     <text class="name" x="60" y="544">RationisVolume</text>
     <text class="tag" x="440" y="544">Tracked in this repo</text>
     <text class="path" x="60" y="566">skills/rationisvolume</text>
-    <text class="mods" x="60" y="590">Modules compress · squeeze</text>
-    <text class="role" x="60" y="610">Structure pruning · detail pruning · compaction</text>
+    <text class="mods" x="60" y="590">Modules compress · squeeze · thread</text>
+    <text class="role" x="60" y="610">Structure pruning · compaction · logic thread</text>
   </g>
 
   <text class="section" x="40" y="644">Commands</text>
@@ -153,14 +153,15 @@
   </g>
 
   <g id="stage-3">
-    <rect class="card" x="520" y="548" width="400" height="152" rx="8"/>
+    <rect class="card" x="520" y="548" width="400" height="200" rx="8"/>
     <circle class="badge" cx="546" cy="578" r="10"/>
     <text class="num" x="546" y="582">3</text>
-    <text class="name" x="568" y="582">Chunk &amp; Atomize</text>
+    <text class="name" x="568" y="582">Chunk, Atomize &amp; Cluster</text>
     <text class="role" x="568" y="606">chunk_notes.py chunks, atomize.py extracts entities</text>
-    <text class="role" x="568" y="630">Compiles one entity list per lecture with local checks</text>
-    <text class="path" x="568" y="654">Artifact chunks.jsonl · compiled/*.md</text>
-    <text class="path" x="568" y="678">Artifact atomize-report.txt</text>
+    <text class="role" x="568" y="630">cluster_atoms.py merges synonyms and builds topic clusters</text>
+    <text class="role" x="568" y="654">rationisvolume-thread traces the course logic thread</text>
+    <text class="path" x="568" y="678">Artifact chunks.jsonl · compiled/*.md</text>
+    <text class="path" x="568" y="702">Artifact clusters/*.md · cluster-report.txt</text>
   </g>
 
   <g id="flow">

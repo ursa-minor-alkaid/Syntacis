@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.0] - 2026-12-12
+
+### Added
+
+- MachinaNotarum 新增阶段 3 聚类（`scripts/cluster_atoms.py`）：只读消费 atomize 账本与 `chunks.jsonl`，先按归一化精确归并，再用字符 n-gram 相似度筛候选对，调用接口判定同义写法，并查集合并后调用接口做主题分簇与命名；产物为 `clusters/terms.md`、`clusters/clusters.md`、`clusters/cluster_map.jsonl`，账本为 `cluster/cluster_cache.jsonl`，报告为 `cluster/cluster-report.txt`。
+- 新增 `assets/cluster.example.toml` 与 `references/machinanotarum-cluster.md`，登记聚类的输入输出契约、候选对规则、两类判定的 Schema、账本语义与自检项。
+- RationisVolume 新增逻辑线模块（`thread`，`references/rationisvolume-thread.md`）：消费 machinanotarum 的聚类产物与讲义原文，按课程级骨架与讲内逻辑线两级处理，产出单份 `{课程名}-逻辑主线.md`，进度写 `<run>/logic/progress.md`。
+
+### Changed
+
+- 插件版本升至 0.4.0，三份 README 的版本徽章、技能描述、目录树与依赖说明同步更新，`plugin.json` 的描述与关键词同步。
+- MachinaNotarum 边界改写：跨讲去重与主题聚类改由阶段 3 完成，逻辑串联与成品笔记仍不在范围内并指向 RationisVolume。
+- RationisVolume 定位改写：`compress` 与 `squeeze` 做有损删减，`thread` 无损且只产出新文档；模块选择判据、关键约束与技能分工同步补充。
+- 中英文总览图登记 `cluster` 与 `thread` 模块，数据流第三阶段补入聚类与逻辑线。
+
 ## [0.3.3] - 2026-12-12
 
 ### Added

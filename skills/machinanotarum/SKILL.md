@@ -1,15 +1,15 @@
 ---
 name: machinanotarum
-description: 把已清洗的课程 Markdown/TXT 切成结构块，用脚本并发抽取核心实体，编译成每讲一个带小节的 Markdown 清单，并做本地自检。当用户要批量处理课件、演讲稿、课堂转写等课程笔记的实体化时使用。只覆盖分块、实体抽取、编译与自检，不做格式转换、去噪、翻译、聚类、逻辑串联与成品笔记。
+description: 把已清洗的课程 Markdown/TXT 切成结构块，用脚本并发抽取核心实体，编译成每讲一个带小节的 Markdown 清单，再跨讲归并同义写法并分出主题簇，全程带本地自检。当用户要批量处理课件、演讲稿、课堂转写等课程笔记的实体化与术语聚类时使用。只覆盖分块、实体抽取、编译、聚类与自检，不做格式转换、去噪、翻译、逻辑串联与成品笔记。
 ---
 
 # machinanotarum 原子化流水线
 
 ## 适用范围
 
-输入是已经完成格式转换、去噪、标准化与中文翻译的课程 Markdown 或 TXT。产出是 `<run>/compiled/<序号>.md`，每讲一份按小节分组的核心实体清单。每条原子只有一个模型字段 `atom`（核心实体名词短语）；`id`、`chunk_id`、`doc`、`order`、`section_path` 由代码写死，留在账本里供溯源。需要完整 JSONL 时加 `--jsonl-dir` 另存。
+输入是已经完成格式转换、去噪、标准化与中文翻译的课程 Markdown 或 TXT。产出是 `<run>/compiled/<序号>.md`，每讲一份按小节分组的核心实体清单，以及 `<run>/clusters/` 下的全局术语索引、主题簇清单与原子映射。每条原子只有一个模型字段 `atom`（核心实体名词短语）；`id`、`chunk_id`、`doc`、`order`、`section_path` 由代码写死，留在账本里供溯源。需要完整 JSONL 时加 `--jsonl-dir` 另存。
 
-PPT、PDF、录音转写、噪声清理、翻译、聚类、逻辑串联与成品笔记都不在范围内。用户提出这些需求时，说明本技能不含该阶段并停止。同一小节内的重复实体会被去掉，跨讲去重与大纲重组交给下游。
+PPT、PDF、录音转写、噪声清理、翻译、逻辑串联与成品笔记都不在范围内。用户提出这些需求时，说明本技能不含该阶段并停止。同一小节内的重复实体会被去掉，跨讲去重与主题聚类由阶段 3 完成，逻辑串联交给 `rationisvolume`。
 
 ## 变量
 
@@ -30,14 +30,17 @@ PPT、PDF、录音转写、噪声清理、翻译、聚类、逻辑串联与成�
 <run>/
 ├── config/
 │   ├── chunk.toml
-│   └── atomize.toml
+│   ├── atomize.toml
+│   └── cluster.toml
 ├── chunks/                块文件与 chunks.jsonl
 ├── atomize/               atomize_cache.jsonl 与 atomize-report.txt
-├── compiled/              <序号>.md（主产物）
+├── compiled/              <序号>.md（阶段 2 主产物）
+├── cluster/               cluster_cache.jsonl 与 cluster-report.txt
+├── clusters/              terms.md、clusters.md、cluster_map.jsonl（阶段 3 主产物）
 └── atoms_jsonl/           可选：完整原子 JSONL，仅 --jsonl-dir 时生成
 ```
 
-默认 `<run>` 是 `<project_root>/ai/machina`，该目录不存在时自动创建。脚本自身仍保留相对当前工作目录的 `ai/machina/chunks`、`ai/machina/atomize`、`ai/machina/compiled` 默认值；本技能默认工作目录就是 `<project_root>`，流水线一律显式使用 `<run>` 下的路径。
+默认 `<run>` 是 `<project_root>/ai/machina`，该目录不存在时自动创建。脚本自身仍保留相对当前工作目录的 `ai/machina/chunks`、`ai/machina/atomize`、`ai/machina/compiled`、`ai/machina/cluster`、`ai/machina/clusters` 默认值；本技能默认工作目录就是 `<project_root>`，流水线一律显式使用 `<run>` 下的路径。
 
 `compiled/` 是脚本专用目录，不放手工文件。每个输入笔记对应一个 `<序号>.md`；该笔记没有原子时，文件仍会创建，只是只有标题。编译结果长这样：
 
@@ -63,19 +66,19 @@ PPT、PDF、录音转写、噪声清理、翻译、聚类、逻辑串联与成�
 
 ## 执行顺序
 
-三个阶段按顺序跑，不跳步、不换序、不并行。前一阶段的门禁不过，不进入下一阶段。
+四个阶段按顺序跑，不跳步、不换序、不并行。前一阶段的门禁不过，不进入下一阶段。
 
 ### 阶段 0 预检
 
 先确定路径：用户明确声明 `<notes>` 或 `<run>` 时以用户为准；否则取 `<notes> = <project_root>`、`<run> = <project_root>/ai/machina`。使用默认值时不再向用户确认。
 
 1. 确认 `python --version` 为 3.11 或更高。低于 3.11 读不了 TOML，改用 `.json` 配置或请用户升级。
-2. 确认 `pydantic` 与 `openai` 已安装：`python -c "import pydantic, openai"`。缺包时提示 `pip install pydantic openai` 并停止。`atomize.py --init-config` 与 `--dry-run` 不需要 `openai`，其余模式需要。
-3. 确认抽取要用的密钥环境变量已设置，默认 `OPENAI_API_KEY`，以 `atomize.toml` 的 `api_key_env` 为准。只检查是否存在，不打印内容。
+2. 确认 `pydantic` 与 `openai` 已安装：`python -c "import pydantic, openai"`。缺包时提示 `pip install pydantic openai` 并停止。`atomize.py` 与 `cluster_atoms.py` 的 `--init-config`、`--dry-run` 不需要 `openai`，其余模式需要。
+3. 确认抽取与聚类要用的密钥环境变量已设置，默认 `OPENAI_API_KEY`，以 `atomize.toml` 与 `cluster.toml` 的 `api_key_env` 为准。只检查是否存在，不打印内容。
 4. 确认 `<notes>` 存在，且至少有一个 `.md` 或 `.txt` 文件。
 5. 检查文件名冲突。讲义序号取文件名第一个 `-` 之前的前缀，一个序号只能对应一个 Markdown 文件。不同子目录的同名文件、大小写差异、空格与连字符互换都可能清洗成同一个 `doc`；发现同序号多来源时先让用户改名，不要合并。
-6. 创建 `<run>`（不存在时自动新建）及其下的 `config/`、`chunks/`、`atomize/`、`compiled/` 子目录。
-7. 首次运行把 `assets/` 下 `chunk.example.toml` 与 `atomize.example.toml` 复制为 `<run>/config/chunk.toml`、`<run>/config/atomize.toml`。恢复运行时沿用已有配置，不覆盖用户改过的提示词与阈值。
+6. 创建 `<run>`（不存在时自动新建）及其下的 `config/`、`chunks/`、`atomize/`、`compiled/`、`cluster/`、`clusters/` 子目录。
+7. 首次运行把 `assets/` 下 `chunk.example.toml`、`atomize.example.toml` 与 `cluster.example.toml` 复制为 `<run>/config/chunk.toml`、`<run>/config/atomize.toml`、`<run>/config/cluster.toml`。恢复运行时沿用已有配置，不覆盖用户改过的提示词与阈值。
 
 ### 阶段 1 分块
 
@@ -130,7 +133,45 @@ python "<skill>/scripts/atomize.py" "<run>/chunks/chunks.jsonl" `
 
 提示词分层、字段约束、账本语义、零产出与自检规则见 [machinanotarum-atomize.md](references/machinanotarum-atomize.md)。
 
-### 阶段 3 交付
+### 阶段 3 聚类
+
+```powershell
+python "<skill>/scripts/cluster_atoms.py" "<run>/atomize/atomize_cache.jsonl" `
+    --chunks "<run>/chunks/chunks.jsonl" `
+    --config "<run>/config/cluster.toml" `
+    --out-dir "<run>/cluster" --clusters-dir "<run>/clusters"
+```
+
+脚本只读 atomize 账本与块索引，不回写、不改 `compiled/`。归一化后完全相同的写法先精确归并，再按字符 n-gram 相似度筛出候选对，调用接口判定是否同一概念，用并查集合并后把全部术语分进主题簇并命名。先加 `--dry-run` 看候选对规模与批次数，再加 `--limit 1` 试跑一批，确认判定与簇命名符合预期后全量。
+
+常用参数：
+
+| 参数 | 用途 |
+|---|---|
+| `--chunks <path>` | 块索引路径，必填 |
+| `--limit N` | 本次只处理前 N 个未完成批次，归并与分簇共用额度 |
+| `--only <batch_id>` | 只处理指定批次，可重复；配合 `--force` 做定点重判 |
+| `--force` | 忽略账本，整批重跑 |
+| `--concurrency N` | 覆盖配置里的并发数 |
+| `--clusters-dir <dir>` | 主产物目录，默认 `ai/machina/clusters` |
+| `--no-merge` | 跳过 LLM 归并，只做精确归并，调试用 |
+| `--dry-run` | 只打印候选对规模、批次数与产物路径，不调接口、不写文件 |
+
+产出是 `<run>/clusters/terms.md`、`<run>/clusters/clusters.md`、`<run>/clusters/cluster_map.jsonl`、`<run>/cluster/cluster_cache.jsonl` 与 `<run>/cluster/cluster-report.txt`。账本完整的批次重跑同一条命令即可重建产物，不会重新调接口。
+
+门禁：
+
+- `cluster-report.txt` 的失败批次为 0，未判定批次为 0，分簇已完成。
+- `cluster_map.jsonl` 的行数等于阶段 2 的 `ok` 原子数；每个 term 恰好归属一个簇。
+- 报告自检段逐条看：原子未映射、簇归属异常、形状异常、专有名词无出处、计数不一致。
+- 阈值边界候选对逐条看过，确认没有漏掉同义写法。
+- 抽查 10 条合并，优先看跨讲合并与英文、缩写写法。
+- 抽查簇命名与成员一致性，簇名不得空泛。
+- 随机抽 5 条 `cluster_map.jsonl` 记录回查块原文。
+
+精确归并、候选对生成、两类判定的 Schema、账本语义与自检项见 [machinanotarum-cluster.md](references/machinanotarum-cluster.md)。
+
+### 阶段 4 交付
 
 交付时报告下面这些数字，全部取自各阶段产物，不靠估算：
 
@@ -141,8 +182,11 @@ python "<skill>/scripts/atomize.py" "<run>/chunks/chunks.jsonl" `
 | 原子数、小节内去重条数、零产出块数、失败块数、Token 与估算费用 | `atomize/atomize-report.txt` |
 | 密度（每千字原子数）、自检异常数 | `atomize/atomize-report.txt` |
 | 各序号 Markdown 清单 | `compiled/*.md` |
+| 精确归并组数、最终术语数、候选对数、判为同一的对数、主题簇数 | `cluster/cluster-report.txt` |
+| 跨讲合并术语数、阈值边界对数、失败与未判定批次、Token 与估算费用 | `cluster/cluster-report.txt` |
+| 全局术语索引、主题簇清单、原子映射 | `clusters/terms.md`、`clusters/clusters.md`、`clusters/cluster_map.jsonl` |
 
-还要说清遗留风险：atom 粒度可能偏粗或偏碎，概括标签不逐字对应原文，图片内容按规则忽略，同一小节去重可能误合并措辞相同的实体，跨讲聚类与逻辑串联尚未实现。
+还要说清遗留风险：atom 粒度可能偏粗或偏碎，概括标签不逐字对应原文，图片内容按规则忽略，同一小节去重可能误合并措辞相同的实体，相似度阈值可能漏掉写法差异大的同义术语，簇为单层单归属，逻辑串联尚未实现。
 
 ---
 
@@ -151,6 +195,8 @@ python "<skill>/scripts/atomize.py" "<run>/chunks/chunks.jsonl" `
 每个阶段都看磁盘产物判断是否完成，不靠对话记忆。
 
 阶段 1 重跑会覆盖 `chunks/`，必须在阶段 2 开始前一次跑完。阶段 2 按账本跳过已完成块；块指纹由 schema 版本、`text`、`prev_context`、`table_role` 共同计算，任一项变化都会重跑该块。账本里记录了 `schema` 字段，旧版本账本（四字段原子）会自动失效并整批重跑，不需要手工删账本。整批重来加 `--force`，账本损坏行跳过并在报告里计数。`compiled/` 每次由账本全量重建，本批不存在的序号文件会被清掉。恢复时先读已有配置和账本，不重建配置，也不覆盖用户改过的提示词。
+
+阶段 3 按批次账本跳过已判定批次；批次指纹由 schema 版本、批输入与 system 提示词共同计算，任一项变化都会重跑该批。`--limit` 的额度由归并与分簇两个阶段共用。`clusters/` 每次全量重建，本批不存在的 `.md` 与 `.jsonl` 会被清掉；分簇批次未全部完成时只重写 `terms.md`，`clusters.md` 与 `cluster_map.jsonl` 保持原样。
 
 ## 失败处理
 
@@ -165,8 +211,14 @@ python "<skill>/scripts/atomize.py" "<run>/chunks/chunks.jsonl" `
 | 账本损坏 | 报告会给出损坏行数，脚本已跳过；需要时删掉 `atomize/atomize_cache.jsonl` 重跑 |
 | 自检报专有名词无出处 | 该 atom 可能被模型改写，核对原文后 `--force --only <chunk_id>` 重抽该块 |
 | 自检报形状异常 | atom 过长、带分隔符或句末标点，改提示词或重抽该块 |
+| 聚类批次失败 | 报告列出失败批次与错误摘要；处理后重跑同一条命令，失败批次自动重判 |
+| 分簇未完成 | 只重写 `terms.md`；补齐未判定批次后重跑同一条命令 |
+| 聚类自检报原子未映射或计数不一致 | atomize 账本可能被改动过，核对账本后重跑阶段 3 |
+| 聚类自检报专有名词无出处 | canonical 或别名可能被模型改写，`--force --only <batch_id>` 重判该批 |
+| 相似度阈值漏掉同义写法 | 调低 `merge.sim_threshold` 或调大 `run.max_pairs_per_term` 后 `--force` 重跑 |
+| 簇名空泛或成员不一致 | 改提示词后 `--force --only <batch_id>` 重判该批 |
 | `<run>`（默认 `<project_root>/ai/machina`）非空且含非本技能文件 | 与用户确认覆盖还是换目录，不擅自删除已有产物 |
 
 ## 边界
 
-原子只有 `atom` 一个模型字段，写名词短语，不写定义展开、断言句、自测题、GAP 或图片说明。英文术语、分子名、基因名、药物名与数值必须与原文一致，不得捏造。`<img>` 与纯图片内容忽略，不猜图里的知识。原子只由 `atomize.py` 产出，不手工改 `compiled/`；要换行为就改配置或 Prompt，改完重跑该批块。跨讲去重、聚类、逻辑串联与成品笔记不在本技能范围内。`scripts/` 下的算法脚本不改；需要换行为时改配置或提示词。
+原子只有 `atom` 一个模型字段，写名词短语，不写定义展开、断言句、自测题、GAP 或图片说明。英文术语、分子名、基因名、药物名与数值必须与原文一致，不得捏造。`<img>` 与纯图片内容忽略，不猜图里的知识。原子只由 `atomize.py` 产出，不手工改 `compiled/`；`clusters/` 同样只由 `cluster_atoms.py` 产出，不手工改。要换行为就改配置或 Prompt，改完重跑该批块或该批次。跨讲去重与主题聚类由阶段 3 完成，逻辑串联与成品笔记不在本技能范围内。`scripts/` 下的算法脚本不改；需要换行为时改配置或提示词。

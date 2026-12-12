@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 0.3.3" src="https://img.shields.io/badge/version-0.3.3-3fb950">
+  <img alt="version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -21,8 +21,8 @@ Extension de notes et d'organisation de structure de projet, construite autour d
 | OrdiNotarum | Organisation générale des notes : extraction, débruitage, normalisation, export | `skills/ordinotarum/SKILL.md` |
 | NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, complétion des contenus abrégés par recherche web | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | Structure de projet : vérification de la structure PARA, regroupement par similarité, mise en forme des références d'images, suivi de fichiers | `skills/texturanexus/SKILL.md` |
-| MachinaNotarum | Atomisation de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, autocontrôles locaux | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | Compaction axée sur la lisibilité : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, plus compression sémantique par paliers pour les longs Markdown générés par IA | `skills/rationisvolume/SKILL.md` |
+| MachinaNotarum | Atomisation et regroupement de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, fusion des synonymes entre séances, regroupement thématique, autocontrôles locaux | `skills/machinanotarum/SKILL.md` |
+| RationisVolume | Travail axé sur la lisibilité : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, compression sémantique par paliers pour les longs Markdown générés par IA, plus fils logiques de cours qui ne produisent qu'un nouveau document | `skills/rationisvolume/SKILL.md` |
 
 ### Commandes
 
@@ -56,12 +56,12 @@ Syntacis/
 │   │   └── local/            # ignoré
 │   ├── machinanotarum/       # suivi directement
 │   │   ├── SKILL.md
-│   │   ├── scripts/
-│   │   ├── references/
-│   │   └── assets/
+│   │   ├── scripts/          # chunk_notes.py · atomize.py · cluster_atoms.py
+│   │   ├── references/       # machinanotarum-atomize.md · machinanotarum-cluster.md
+│   │   └── assets/           # chunk.example.toml · atomize.example.toml · cluster.example.toml
 │   └── rationisvolume/       # suivi directement
 │       ├── SKILL.md
-│       └── references/
+│       └── references/       # rationisvolume-compress.md · rationisvolume-squeeze.md · rationisvolume-thread.md
 ├── docs/                    # documentation : traductions, journal, feuille de route, figures
 │   ├── README.zh-CN.md
 │   ├── README.fr.md
@@ -89,5 +89,5 @@ Syntacis/
 - `mineru_api.py` : bibliothèque standard uniquement ; nécessite la variable d'environnement `MINERU_API_TOKEN`
 - TexturaNexus : aucune dépendance d'exécution supplémentaire.
 - NovumVolume : Python 3.11+, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `depict.toml`).
-- MachinaNotarum : Python 3.11+, `pydantic`, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `atomize.toml`).
+- MachinaNotarum : Python 3.11+, `pydantic`, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `atomize.toml` et `cluster.toml`).
 - RationisVolume : aucune dépendance d'exécution supplémentaire.
