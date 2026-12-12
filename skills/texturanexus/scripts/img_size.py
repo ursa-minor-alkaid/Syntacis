@@ -23,7 +23,8 @@ CONTENT_WIDTH = 650   # 版心宽：A4 210mm − 左右各 18mm ≈ 657.6px @96d
 MAX_WIDTH = CONTENT_WIDTH  # 显示宽度上限，不超过版心，避免被渲染端的 max-width 压成整页宽
 MAX_HEIGHT = 1000     # 长图显示高度上限，仅用于约束宽度
 MIN_WIDTH = 240       # 长图宽度下限，不超过原生宽度
-MIN_LAYOUT_WIDTH = 200  # 有版面数据时的宽度下限，保证很小的分图仍可辨认
+LAYOUT_SCALE = 1.25   # 版面规则的观感系数：版面图缩到版心后普遍偏小，整体放大
+MIN_LAYOUT_WIDTH = 250  # 版面规则宽度下限，已含观感系数（200 × 1.25）
 ROUND_STEP = 10       # 显示宽度取整步长
 FALLBACK_WIDTH = 400  # 尺寸无法解析时的回退宽度
 LAYOUT_NAME = "layout.json"  # 版面占比文件名，与图片同目录
@@ -342,14 +343,18 @@ def _layout_frac(path):
 
 
 def compute_layout_width(page_frac, pixel_width=None):
-    """按原始页面的宽度占比计算显示宽度；占比无效时返回 None。"""
+    """按原始页面的宽度占比计算显示宽度；占比无效时返回 None。
+
+    占比乘以版心宽后再乘 LAYOUT_SCALE，让版面图在正文里不至于过小；上限仍是
+    版心宽，下限已含该系数，最终不放大到超过原生像素。
+    """
     try:
         frac = float(page_frac)
     except (TypeError, ValueError):
         return None
     if not 0 < frac <= 1:
         return None
-    base = frac * CONTENT_WIDTH
+    base = frac * CONTENT_WIDTH * LAYOUT_SCALE
     base = max(base, float(MIN_LAYOUT_WIDTH))  # 下限：极小的分图也保留可读宽度
     base = min(base, float(MAX_WIDTH))         # 上限：不超过版心
     if pixel_width:
@@ -486,6 +491,7 @@ def main():
             "max_height": MAX_HEIGHT,
             "min_width": MIN_WIDTH,
             "min_layout_width": MIN_LAYOUT_WIDTH,
+            "layout_scale": LAYOUT_SCALE,
             "round_step": ROUND_STEP,
             "fallback_width": FALLBACK_WIDTH,
             "layout_file": LAYOUT_NAME,
