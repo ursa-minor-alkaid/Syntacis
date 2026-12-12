@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- imgformat 的显示宽度上限由 800px 改为 650px（A4 版心宽：纸宽 210mm 减去左右页边距各 18mm 得 174mm ≈ 657.6 CSS px @96dpi，向下取整到 10）。此前的 800px 超过版心，赋了该宽度的图片会被渲染端的 `img{max-width:100%}` 压成整页宽，导致幻灯片里的小分图在笔记中占满一页。
+- 新增版面占比作为宽度的第一依据：PDF/PPT 提取时记录每张图在原始页面上的宽度占比（安置宽 ÷ 页宽、形状宽 ÷ 幻灯片宽），由 `img_assets.py` 的 `ImageSink` 合并写入图片目录的 `layout.json`；`img_size.py` 发现该文件时按「占比 × 650」计算宽度（下限 200px、上限 650px、不超过原生像素），`rule` 记为 `layout`。无版面数据时仍按像素规则计算，上限同为 650px。
+- `extract_pdf_pptx.py` 新增 `--backfill-layout <源 PDF> <图片目录>` 维护模式：用字节哈希匹配已落盘的图片，只为命中的图补写 `layout.json`，不改动任何图片，供旧提取稿补齐版面数据。
+
 ## [0.3.0] - 2026-12-11
 
 ### Added

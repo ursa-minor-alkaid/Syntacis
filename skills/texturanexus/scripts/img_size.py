@@ -5,6 +5,11 @@
     python img_size.py <图片路径> [更多图片路径...]
 
 脚本只读文件，不修改、不移动任何内容，结果以 JSON 输出。
+
+两种宽度来源，优先用版面占比：
+1. 图片同目录存在 layout.json（由提取阶段写出，记录图片在原始页面上的宽度
+   占比）时，按「占比 × 版心宽」计算，能还原图片在原始文档中的相对大小；
+2. 没有版面记录时按位图原生像素计算，受版心宽与长图高度约束。
 """
 
 import json
@@ -14,11 +19,14 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 # 宽度规则参数
-MAX_WIDTH = 800       # 显示宽度上限
+CONTENT_WIDTH = 650   # 版心宽：A4 210mm − 左右各 18mm ≈ 657.6px @96dpi，向下取整到 10
+MAX_WIDTH = CONTENT_WIDTH  # 显示宽度上限，不超过版心，避免被渲染端的 max-width 压成整页宽
 MAX_HEIGHT = 1000     # 长图显示高度上限，仅用于约束宽度
 MIN_WIDTH = 240       # 长图宽度下限，不超过原生宽度
+MIN_LAYOUT_WIDTH = 200  # 有版面数据时的宽度下限，保证很小的分图仍可辨认
 ROUND_STEP = 10       # 显示宽度取整步长
 FALLBACK_WIDTH = 400  # 尺寸无法解析时的回退宽度
+LAYOUT_NAME = "layout.json"  # 版面占比文件名，与图片同目录
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 JPEG_SOF_MARKERS = set(range(0xC0, 0xD0)) - {0xC4, 0xC8, 0xCC}
@@ -306,8 +314,54 @@ def _rounded(value):
     return int((value + ROUND_STEP / 2.0) // ROUND_STEP) * ROUND_STEP
 
 
+# 同一目录的 layout.json 只读一次，批量处理时避免重复 IO
+_LAYOUT_CACHE = {}
+
+
+def _layout_frac(path):
+    """取图片在原始页面上的宽度占比；同目录无 layout.json 或无该图记录时返回 None。"""
+    directory = path.parent
+    if directory not in _LAYOUT_CACHE:
+        mapping = {}
+        layout_path = directory / LAYOUT_NAME
+        if layout_path.is_file():
+            try:
+                data = json.loads(layout_path.read_text(encoding="utf-8"))
+            except Exception:
+                data = {}
+            images = data.get("images") if isinstance(data, dict) else None
+            for name, entry in (images or {}).items():
+                if not isinstance(entry, dict):
+                    continue
+                frac = entry.get("page_frac")
+                # 占比必须在 (0, 1] 内，越界视为脏数据
+                if isinstance(frac, (int, float)) and not isinstance(frac, bool) and 0 < frac <= 1:
+                    mapping[name] = float(frac)
+        _LAYOUT_CACHE[directory] = mapping
+    return _LAYOUT_CACHE[directory].get(path.name)
+
+
+def compute_layout_width(page_frac, pixel_width=None):
+    """按原始页面的宽度占比计算显示宽度；占比无效时返回 None。"""
+    try:
+        frac = float(page_frac)
+    except (TypeError, ValueError):
+        return None
+    if not 0 < frac <= 1:
+        return None
+    base = frac * CONTENT_WIDTH
+    base = max(base, float(MIN_LAYOUT_WIDTH))  # 下限：极小的分图也保留可读宽度
+    base = min(base, float(MAX_WIDTH))         # 上限：不超过版心
+    if pixel_width:
+        base = min(base, float(pixel_width))   # 不放大到超过原生像素
+    display = max(_rounded(base), 1)
+    if pixel_width:
+        display = min(display, int(pixel_width))
+    return display
+
+
 def compute_width(pixel_width, pixel_height):
-    """按原生尺寸计算显示宽度，返回 (宽度, 规则)。"""
+    """按原生像素计算显示宽度（无版面数据时使用），返回 (宽度, 规则)。"""
     if not pixel_width or not pixel_height:
         return FALLBACK_WIDTH, "fallback"
     width_cap = min(float(pixel_width), MAX_WIDTH)
@@ -338,6 +392,8 @@ def collect(raw):
             "pixel_height": None,
             "display_width": None,
             "rule": "missing",
+            "page_frac": None,
+            "layout_source": None,
         }
 
     path = Path(raw).expanduser().resolve()
@@ -351,6 +407,8 @@ def collect(raw):
         "pixel_height": None,
         "display_width": None,
         "rule": "missing",
+        "page_frac": None,
+        "layout_source": None,
     }
     if not path.exists():
         record["error"] = "文件不存在"
@@ -375,12 +433,32 @@ def collect(raw):
             record["rule"] = "fallback"
             return record
 
-    display, rule = compute_width(width, height)
+    pixel_width = int(round(width))
+    pixel_height = int(round(height))
+
+    # 优先用版面占比：能还原图片在原始文档中的相对大小
+    frac = _layout_frac(path)
+    if frac is not None:
+        display = compute_layout_width(frac, pixel_width)
+        if display is not None:
+            record.update({
+                "format": image_format,
+                "size_source": source,
+                "pixel_width": pixel_width,
+                "pixel_height": pixel_height,
+                "display_width": display,
+                "rule": "layout",
+                "page_frac": round(frac, 4),
+                "layout_source": str(path.parent / LAYOUT_NAME),
+            })
+            return record
+
+    display, rule = compute_width(pixel_width, pixel_height)
     record.update({
         "format": image_format,
         "size_source": source,
-        "pixel_width": int(round(width)),
-        "pixel_height": int(round(height)),
+        "pixel_width": pixel_width,
+        "pixel_height": pixel_height,
         "display_width": display,
         "rule": rule,
     })
@@ -403,11 +481,14 @@ def main():
     result = {
         "count": len(images),
         "config": {
+            "content_width": CONTENT_WIDTH,
             "max_width": MAX_WIDTH,
             "max_height": MAX_HEIGHT,
             "min_width": MIN_WIDTH,
+            "min_layout_width": MIN_LAYOUT_WIDTH,
             "round_step": ROUND_STEP,
             "fallback_width": FALLBACK_WIDTH,
+            "layout_file": LAYOUT_NAME,
         },
         "images": images,
     }
