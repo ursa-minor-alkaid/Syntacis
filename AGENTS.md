@@ -15,7 +15,7 @@
 
 - 改 `plugin.json` 的 `version` 时，同步三份 README 的版本徽章与 `docs/CHANGELOG.md` 的版本段。
 - 增删模块、脚本、技能或仓库级文档时，按 [docs/开发指南.md](docs/开发指南.md) 第 5 节同步三份 README、两张总览 SVG 与 CHANGELOG。
-- 发版前运行 `python scripts/check_release.py`，把 ERROR 清零后再提交。
+- 发版前核对版本号、三份 README 的版本徽章、CHANGELOG 首段与引用路径。
 
 ## 禁止事项
 

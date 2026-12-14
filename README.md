@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-3fb950">
+  <img alt="version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -64,9 +64,10 @@ Syntacis/
 │   │   └── assets/           # chunk.example.toml · atomize.example.toml · cluster.example.toml
 │   └── rationisvolume/       # tracked directly
 │       ├── SKILL.md
-│       └── references/       # rationisvolume-compress.md · rationisvolume-squeeze.md · rationisvolume-thread.md · rationisvolume-readable.md · rationisvolume-cohere.md
-├── scripts/                  # repo-level read-only checks
-│   └── check_release.py
+│       └── references/
+│           ├── down/         # rationisvolume-compress.md · rationisvolume-squeeze.md
+│           ├── flat/         # rationisvolume-readable.md · rationisvolume-thread.md
+│           └── up/           # rationisvolume-cohere.md
 ├── docs/                     # docs: translations, changelog, roadmap, guides, figures
 │   ├── README.zh-CN.md
 │   ├── README.fr.md

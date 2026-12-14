@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.1] - 2026-12-12
+
+### Changed
+
+- 插件版本升至 1.0.1，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
+- RationisVolume 的 `references/` 按模块性质拆入三个子目录：`down/` 放 `compress` 与 `squeeze`，`flat/` 放 `thread` 与 `readable`，`up/` 放 `cohere`；SKILL.md 的模块清单与各模块引用指路、三份 README 的目录树同步更新。
+- NovumVolume 的图片描述提示词改为简洁、易懂、非口语化，描述长度调整为 1~3 句；`enrich` 规则收紧措辞，去掉括号与破折号衔接的示例，保留原有内容零改动与不确定的略写宁可不补充的要求。
+
+### Removed
+
+- 删除 `scripts/check_release.py`，三份 README 的目录树、`AGENTS.md` 的发版步骤与 `docs/ROADMAP.md` 的状态说明同步移除对应引用。
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

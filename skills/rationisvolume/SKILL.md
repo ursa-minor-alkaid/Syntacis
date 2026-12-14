@@ -37,13 +37,13 @@ description: "以人类可读性为中心的笔记整理技能，包含五个模
 
 ## 功能与引用指引
 
-本 Skill 包含三个核心功能模块，分别定义在 `references/` 目录下的独立文件中。请根据用户的具体需求，查阅对应文件并按其规范执行。
+本 Skill 包含五个核心功能模块，分别定义在 `references/` 目录下的独立文件中。请根据用户的具体需求，查阅对应文件并按其规范执行。
 
-- `references/rationisvolume-compress.md`：精巧压缩（compress）
-- `references/rationisvolume-squeeze.md`：机械压缩（squeeze）
-- `references/rationisvolume-thread.md`：逻辑线（thread）
-- `references/rationisvolume-readable.md`：排版重构（readable）
-- `references/rationisvolume-cohere.md`：逻辑调整（cohere）
+- `references/down/rationisvolume-compress.md`：精巧压缩（compress）
+- `references/down/rationisvolume-squeeze.md`：机械压缩（squeeze）
+- `references/flat/rationisvolume-thread.md`：逻辑线（thread）
+- `references/flat/rationisvolume-readable.md`：排版重构（readable）
+- `references/up/rationisvolume-cohere.md`：逻辑调整（cohere）
 
 模块选择判据：
 
@@ -59,7 +59,7 @@ description: "以人类可读性为中心的笔记整理技能，包含五个模
 
 适用于：用户要求精简一篇冗长、杂乱的笔记，或要求重排标题层级、删掉过度细碎的细节、清理空话套话，例如“这篇笔记太啰嗦，帮我压一下，标题也整理一下”。
 
-请查阅 `references/rationisvolume-compress.md`，其中详细定义了：
+请查阅 `references/down/rationisvolume-compress.md`，其中详细定义了：
 
 - 适用范围（人工笔记的层级失控、段落冗长、细节过载）与不适用清单（AI 生成文本、只调顺序、需要增补、提取导出）
 - 标题数量硬约束（`##` 不超过 4 个、每个 `##` 下 `###` 不超过 6 个）、拆分触发条件，以及禁止加粗伪标题、`####` 变相拆解与垃圾桶式合并
@@ -74,7 +74,7 @@ description: "以人类可读性为中心的笔记整理技能，包含五个模
 
 适用于：用户要求把 AI 生成的大量 Markdown 压短，或要求生成一份可核对的压缩稿，例如“这些 AI 输出的长文太多，压成标准档”。
 
-请查阅 `references/rationisvolume-squeeze.md`，其中详细定义了：
+请查阅 `references/down/rationisvolume-squeeze.md`，其中详细定义了：
 
 - 适用范围硬约束（仅 AI 生成、篇幅偏长、未经人工审阅的 Markdown）与默认不处理清单（命名清晰、结构完整、有人工痕迹、组织良好、含 `<mark>` 或 TODO 等）
 - 前置确认（必须指定文件、必须指定压缩档位，未指定时先询问，不得默认选择）
@@ -88,7 +88,7 @@ description: "以人类可读性为中心的笔记整理技能，包含五个模
 
 适用于：用户要求梳理课程逻辑主线、跨讲承接或学习顺序，例如“这几讲之间是什么关系，按什么顺序学”。
 
-请查阅 `references/rationisvolume-thread.md`，其中详细定义了：
+请查阅 `references/flat/rationisvolume-thread.md`，其中详细定义了：
 
 - 适用范围（梳理课程主线、跨讲承接与学习顺序）与不适用清单（结构失控、AI 生成文本压缩、需要增补、尚未聚类）
 - 输入（`machinanotarum` 的 `clusters/`、`compiled/` 与清洗后的讲义原文）与产物（单份 `{课程名}-逻辑主线.md`，进度写 `<run>/logic/progress.md`）
@@ -103,7 +103,7 @@ description: "以人类可读性为中心的笔记整理技能，包含五个模
 
 适用于：用户要求调整笔记的版面形态、消灭文字墙或让笔记能扫读，例如“这篇笔记全是大段文字，帮我拆成要点和层级”。
 
-请查阅 `references/rationisvolume-readable.md`，其中详细定义了：
+请查阅 `references/flat/rationisvolume-readable.md`，其中详细定义了：
 
 - 适用范围（文字墙、条目平铺、列表项过长、缩进混乱、缺少扫读锚点）与不适用清单（标题层级失控、细节剪枝、AI 长文压缩、逻辑补承接、章节调序、跨讲主线）
 - 前置确认（必须指定文件；默认覆盖原文件，副本模式输出 `{原文件名}-排版版.md`；未指定时不得扫描）
@@ -117,7 +117,7 @@ description: "以人类可读性为中心的笔记整理技能，包含五个模
 
 适用于：用户要求梳理或调整单篇笔记的逻辑，使章节之间关联更紧密、读完能建立整体理解，例如“这篇笔记条目都是平铺的，帮我把逻辑串起来”。
 
-请查阅 `references/rationisvolume-cohere.md`，其中详细定义了：
+请查阅 `references/up/rationisvolume-cohere.md`，其中详细定义了：
 
 - 适用范围（单篇笔记或指定段落、选区的承接与铺垫）与不适用清单（跨讲课程主线、标题骨架重构、AI 长文压缩、只补略写、只改版面形态、只调章节顺序）
 - 逻辑断裂诊断（七类断裂、四类段落级问题、三级定位、3 至 5 句全文主线）
