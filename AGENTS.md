@@ -9,7 +9,7 @@
 - 执行 `git commit` 前，先清除或改写环境变量 `GIT_COMMITTER_NAME` 与 `GIT_COMMITTER_EMAIL`（TraeCode 会注入 `trae-solo-agent` 与 `solo-agent@trae.ai`），保证 committer 与 author 一致。
 - 提交后核对 committer；已推送的提交记录了 `trae-solo-agent` 时，在用户明确确认后重写该提交，并以 `--force-with-lease` 推送。
 - 不绕过钩子，不对 main / master 强推。
-- `skills/ordinotarum` 是子模块：先在子模块内提交并推送，再回父仓库执行 `git add skills/ordinotarum` 更新 gitlink。
+- `skills/OrdiNotarum` 是子模块：先在子模块内提交并推送，再回父仓库执行 `git add skills/OrdiNotarum` 更新 gitlink。
 
 ## 改动后的同步
 

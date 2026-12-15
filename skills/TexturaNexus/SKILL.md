@@ -1,5 +1,5 @@
 ---
-name: "textura-nexus"
+name: "TexturaNexus"
 description: "项目结构整理与内容处理技能，基于 PARA 思想（Area → Projects → files/docs）：确认 Area / Project 归属、评估领域分类是否合理、按标准结构初始化文件夹（structure）、对附属项目与散落文件聚类分类（organize）、对单个笔记内的图片与 svg 引用做归档、重命名、按版面占比或像素尺寸设定宽度与 `<img>` 统一（imgformat）、初始化文件追踪并记录文件变动（filefollow，仅 Word、PDF、Markdown、HTML 文件）；用户要求整理文件夹结构、检查或初始化项目结构、规划文件归属、整理笔记中的图片与 svg 引用，或初始化文件追踪、查询文件位置与变动记录时使用该技能"
 ---
 
@@ -28,15 +28,15 @@ description: "项目结构整理与内容处理技能，基于 PARA 思想（Are
 
 本 Skill 的功能定义在 `references/` 目录下的独立文件中。请根据用户的具体需求，查阅对应文件并按其规范执行：
 
-- `references/texturanexus-organize.md`：结构检查与初始化（structure）、内容聚类整理（organize）
-- `references/texturanexus-filefollow.md`：文件追踪（filefollow）
-- `references/texturanexus-imgformat.md`：图片格式化（imgformat）
+- `references/TexturaNexus-organize.md`：结构检查与初始化（structure）、内容聚类整理（organize）
+- `references/TexturaNexus-filefollow.md`：文件追踪（filefollow）
+- `references/TexturaNexus-imgformat.md`：图片格式化（imgformat）
 
 ### 1. 结构检查与初始化（structure）
 
 适用于：用户要求确认文件夹的 Area / Project 归属、评估领域分类，或要求按标准结构初始化项目结构。
 
-请查阅 `references/texturanexus-organize.md`，其中详细定义了：
+请查阅 `references/TexturaNexus-organize.md`，其中详细定义了：
 
 - 项目组织方法论（PARA 思想：Area → Projects → files/docs；Area 大小划分原则；标准 Area / Project 目录结构）
 - Area 与 Project 归属的确认方式（递归扫描，非 markdown 文件只记录文件名；必要时读取文件开头辅助判断）
@@ -48,7 +48,7 @@ description: "项目结构整理与内容处理技能，基于 PARA 思想（Are
 
 适用于：用户要求对主要项目下的附属项目、散落文件做聚类、分类、整理。
 
-请查阅 `references/texturanexus-organize.md`，其中详细定义了：
+请查阅 `references/TexturaNexus-organize.md`，其中详细定义了：
 
 - 扫描范围与文件内容判定流程（能根据文件名判断的尽量不读取文件）
 - 整理方案的三大原则（逻辑归属、聚类、合理的文件夹嵌套）
@@ -60,7 +60,7 @@ description: "项目结构整理与内容处理技能，基于 PARA 思想（Are
 
 适用于：用户要求初始化文件追踪、创建 `AGENTS.md` 与 `ai/memo-file_track`，或查询文件位置、状态与变动记录。
 
-请查阅 `references/texturanexus-filefollow.md`，其中详细定义了：
+请查阅 `references/TexturaNexus-filefollow.md`，其中详细定义了：
 
 - 初始化：在项目根创建 `ai/`、`AGENTS.md`、`ai/memo-file_track`；已有内容不覆盖，向已有 `AGENTS.md` 追加规则段须经确认
 - 追踪范围仅限 Word、PDF、Markdown、HTML 文件，扩展名不区分大小写；其他类型不记录、不比较，也不出现在文件树中
@@ -75,7 +75,7 @@ description: "项目结构整理与内容处理技能，基于 PARA 思想（Are
 
 适用于：用户要求整理单个笔记文件内的图片与 svg 引用，把图片归档到笔记所在目录的 `assets`，按出现顺序重命名，按版面占比或像素尺寸计算显示宽度，并把引用统一为 `<img>` 写法。
 
-请查阅 `references/texturanexus-imgformat.md`，其中详细定义了：
+请查阅 `references/TexturaNexus-imgformat.md`，其中详细定义了：
 
 - 适用范围：仅用户指定的单个 Markdown 笔记；代码块、行内代码与 frontmatter 内的引用不处理
 - 目录与命名：`assets/images/{笔记序号}-figs`、`assets/svgs/{笔记序号}-svgs`；序号按出现顺序连续，svg 与非 svg 统一编号
@@ -119,7 +119,7 @@ description: "项目结构整理与内容处理技能，基于 PARA 思想（Are
 
 ## 与其他技能的分工
 
-本技能处理目录结构、文件位置、单个笔记内的图片与 svg 引用整理，以及文件追踪记录的维护。笔记的初始化整理、规范化与内容提取、导出等操作由 `ordinotarum` 负责；向已有笔记中合并内容与为图片生成内容描述由 `novumvolume` 负责；文献速读、精读、protocol、预习资料由 `resenote-organizer` 负责。`ordinotarum-standardize` 只调整顺序和结构，不删内容；imgformat 只整理图片引用与对应文件，不改写正文，也不做图片内容的编辑、压缩与格式转换。filefollow 只维护追踪记录与文件树，不移动、不删除、不改写业务文件；实际文件操作完成后按 filefollow 规则记录。
+本技能处理目录结构、文件位置、单个笔记内的图片与 svg 引用整理，以及文件追踪记录的维护。笔记的初始化整理、规范化与内容提取、导出等操作由 `OrdiNotarum` 负责；向已有笔记中合并内容与为图片生成内容描述由 `NovumVolume` 负责；文献速读、精读、protocol、预习资料由 `resenote-organizer` 负责。`OrdiNotarum-standardize` 只调整顺序和结构，不删内容；imgformat 只整理图片引用与对应文件，不改写正文，也不做图片内容的编辑、压缩与格式转换。filefollow 只维护追踪记录与文件树，不移动、不删除、不改写业务文件；实际文件操作完成后按 filefollow 规则记录。
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: "rationisvolume"
+name: "RationisVolume"
 description: "以人类可读性为中心的笔记整理与理解技能，包含四个模块：精巧压缩（compress）重构标题骨架，按四条判据剪掉过度细碎的细节并清理无信息量空话，让冗长、杂乱的笔记重新变得可读；机械压缩（squeeze）按轻度、标准、强力三档，对 AI 生成且未经人工审阅的大量 Markdown 删除冗余表述、合并内容过少的小节、把长段落改写为要点；排版重构（readable）拆文字墙、列表化、嵌套缩进、克制使用表格与条首加粗，无损不改信息；逻辑线（logic）从单篇或多篇笔记整理有依据的主线与分支，指出逻辑断裂的位置与需要补充的内容，检查二级至四级标题的讲解顺序并给出理由，在可视化技能可用时生成逻辑节点图。用户要求精简笔记、重排标题层级、删掉钻牛角尖的细节、清理空话套话、压缩 AI 生成的长文、把长段落改成要点、消灭文字墙、理清笔记逻辑主线、查找逻辑断裂与待补内容、检查或调整讲解顺序、生成笔记逻辑节点图时使用该技能；不负责原始提取、OCR 去噪、规范化整理、内容增补、目录结构整理、直接改写笔记顺序与导出。"
 ---
 
@@ -12,9 +12,9 @@ description: "以人类可读性为中心的笔记整理与理解技能，包含
 | 占位 | 含义 |
 |---|---|
 | `<project_root>` | 当前 IDE 打开的文件夹（项目根目录）；优先读取常见 Agent/AI IDE 注入的工作区变量，取不到时用当前工作目录；不要按技能目录的位置推导 |
-| `<skill_root>` | 本技能的安装目录，即包含本 `SKILL.md` 的 `rationisvolume` 目录 |
+| `<skill_root>` | 本技能的安装目录，即包含本 `SKILL.md` 的 `RationisVolume` 目录 |
 | `<plugin_root>` | 插件安装根目录，即同时包含 `plugin.json` 与 `skills/` 的目录；由 `<skill_root>` 上溯两级定位 |
-| `<run>` | 本技能的运行目录，默认 `<project_root>/ai/rationisvolume`；用户明确声明时以用户为准 |
+| `<run>` | 本技能的运行目录，默认 `<project_root>/ai/RationisVolume`；用户明确声明时以用户为准 |
 
 除非用户明确声明别的路径，否则直接使用上述默认值，不要因缺省而询问。`<run>` 不存在时自动创建。写入规则按 `<plugin_root>/shared/fileops/fileops.md`，已有文件一律覆盖写入，不另存副本；仅 `compress` 与 `squeeze` 覆盖原文件前按 `<plugin_root>/shared/fileops/backup.md` 备份到 `<run>/backup/`，已有同名备份时换一个时间戳，不覆盖旧备份；其余模块不创建备份、不读取 `backup.md`。两阶段流程按 `<plugin_root>/shared/twophase/twophase.md`，仅 `compress`、`squeeze` 与 `readable` 读取；`logic` 不走两阶段，也不读取该规范。
 
@@ -42,10 +42,10 @@ description: "以人类可读性为中心的笔记整理与理解技能，包含
 
 本 Skill 包含四个功能模块，分别定义在 `references/` 目录下的独立文件中。请根据用户的具体需求，查阅对应文件并按其规范执行。
 
-- `references/down/rationisvolume-compress.md`：精巧压缩（compress）
-- `references/down/rationisvolume-squeeze.md`：机械压缩（squeeze）
-- `references/flat/rationisvolume-readable.md`：排版重构（readable）
-- `references/flat/rationisvolume-logic.md`：逻辑线（logic）
+- `references/down/RationisVolume-compress.md`：精巧压缩（compress）
+- `references/down/RationisVolume-squeeze.md`：机械压缩（squeeze）
+- `references/flat/RationisVolume-readable.md`：排版重构（readable）
+- `references/flat/RationisVolume-logic.md`：逻辑线（logic）
 
 模块选择判据：
 
@@ -60,7 +60,7 @@ description: "以人类可读性为中心的笔记整理与理解技能，包含
 
 适用于：用户要求精简一篇冗长、杂乱的笔记，或要求重排标题层级、删掉过度细碎的细节、清理空话套话，例如“这篇笔记太啰嗦，帮我压一下，标题也整理一下”。
 
-请查阅 `references/down/rationisvolume-compress.md`，其中详细定义了：
+请查阅 `references/down/RationisVolume-compress.md`，其中详细定义了：
 
 - 适用范围（人工笔记的层级失控、段落冗长、细节过载）与不适用清单（AI 生成文本、只调顺序、需要增补、提取导出）
 - 标题数量硬约束（`##` 不超过 4 个、每个 `##` 下 `###` 不超过 6 个）、拆分触发条件，以及禁止加粗伪标题、`####` 变相拆解与垃圾桶式合并
@@ -75,7 +75,7 @@ description: "以人类可读性为中心的笔记整理与理解技能，包含
 
 适用于：用户要求把 AI 生成的大量 Markdown 压短，或要求生成一份可核对的压缩稿，例如“这些 AI 输出的长文太多，压成标准档”。
 
-请查阅 `references/down/rationisvolume-squeeze.md`，其中详细定义了：
+请查阅 `references/down/RationisVolume-squeeze.md`，其中详细定义了：
 
 - 适用范围硬约束（仅 AI 生成、篇幅偏长、未经人工审阅的 Markdown）与默认不处理清单（命名清晰、结构完整、有人工痕迹、组织良好、含 TODO 等）
 - 前置确认（必须指定文件、必须指定压缩档位，未指定时先询问，不得默认选择）
@@ -88,7 +88,7 @@ description: "以人类可读性为中心的笔记整理与理解技能，包含
 
 适用于：用户要求调整笔记的版面形态、消灭文字墙或让笔记能扫读，例如“这篇笔记全是大段文字，帮我拆成要点和层级”。
 
-请查阅 `references/flat/rationisvolume-readable.md`，其中详细定义了：
+请查阅 `references/flat/RationisVolume-readable.md`，其中详细定义了：
 
 - 适用范围（文字墙、条目平铺、列表项过长、缩进混乱、缺少扫读锚点）、不适用清单（标题层级失控、细节剪枝、AI 长文压缩、逻辑补承接、章节调序、跨讲主线）与已排版良好 / 明显摘要的暂停询问边界
 - 前置确认（必须指定文件；默认覆盖原文件，不另存副本；未指定时不得扫描）
@@ -102,7 +102,7 @@ description: "以人类可读性为中心的笔记整理与理解技能，包含
 
 适用于：用户要求理清一篇或多篇笔记的逻辑主线、查找逻辑断裂与需要补充的内容、检查二级至四级标题的讲解顺序，或生成逻辑节点图，例如“帮我理清这门课的主线，看看哪里缺了前提”“这些标题的讲解顺序是不是有问题”。
 
-请查阅 `references/flat/rationisvolume-logic.md`，其中详细定义了：
+请查阅 `references/flat/RationisVolume-logic.md`，其中详细定义了：
 
 - 输入要求（笔记必填；MachinaNotarum 的 `compiled/`、`clusters/` 产物可选，按标题与内容核对归属，聚类分组不能充当关系证据）
 - 关系判断（常见类型、原文依据与位置、“原文明示”与“据上下文归纳”的区分；主线节点写成判断或问题，支线与跨篇联系保留出处）
@@ -146,12 +146,12 @@ description: "以人类可读性为中心的笔记整理与理解技能，包含
 
 ## 与其他技能的分工
 
-- 原始笔记的 OCR 去噪、规范化整理、内容提取与 PDF/Word 导出由 `ordinotarum` 负责；`ordinotarum-standardize` 只调整顺序和结构，不删内容。
-- 向已有笔记中合并内容、为图片生成描述、补充完善略写内容由 `novumvolume` 负责；本技能只做删减、版面整理与逻辑线，不向原笔记增补内容。`logic` 指出的逻辑断裂与待补内容需要实际补写时，由 `novumvolume-enrich` 接手。
-- 文件夹结构、文件聚类、图片引用格式化与文件追踪由 `texturanexus` 负责。
-- 课程笔记的分块、核心实体抽取、跨讲归并与主题聚类由 `machinanotarum` 负责。其 `compiled/` 与 `clusters/` 产物可由 `logic` 只读消费，用于统一术语和核对范围；`logic` 不重新聚类，聚类分组不能替代对原文逻辑关系的判断，也不回写聚类产物。
-- `novumvolume-enrich` 只补略写、缩写与残缺公式，不改结构；是否采纳 `logic` 指出的待补内容由用户决定。
-- 版面形态（列表化、嵌套缩进、表格、条首加粗）由本技能的 `readable` 负责；章节顺序与结构的重排由 `ordinotarum-standardize` 负责。`logic` 只报告二级至四级标题的顺序问题与建议顺序，不直接改标题；实际调序交给 `ordinotarum-standardize`。
+- 原始笔记的 OCR 去噪、规范化整理、内容提取与 PDF/Word 导出由 `OrdiNotarum` 负责；`OrdiNotarum-standardize` 只调整顺序和结构，不删内容。
+- 向已有笔记中合并内容、为图片生成描述、补充完善略写内容由 `NovumVolume` 负责；本技能只做删减、版面整理与逻辑线，不向原笔记增补内容。`logic` 指出的逻辑断裂与待补内容需要实际补写时，由 `NovumVolume-enrich` 接手。
+- 文件夹结构、文件聚类、图片引用格式化与文件追踪由 `TexturaNexus` 负责。
+- 课程笔记的分块、核心实体抽取、跨讲归并与主题聚类由 `MachinaNotarum` 负责。其 `compiled/` 与 `clusters/` 产物可由 `logic` 只读消费，用于统一术语和核对范围；`logic` 不重新聚类，聚类分组不能替代对原文逻辑关系的判断，也不回写聚类产物。
+- `NovumVolume-enrich` 只补略写、缩写与残缺公式，不改结构；是否采纳 `logic` 指出的待补内容由用户决定。
+- 版面形态（列表化、嵌套缩进、表格、条首加粗）由本技能的 `readable` 负责；章节顺序与结构的重排由 `OrdiNotarum-standardize` 负责。`logic` 只报告二级至四级标题的顺序问题与建议顺序，不直接改标题；实际调序交给 `OrdiNotarum-standardize`。
 - 逻辑主线、关系梳理、断裂检查与讲解顺序建议由本技能的 `logic` 负责；它只新建独立学习文档，不改原笔记，也不代替 `compress`、`squeeze` 的删减或 `readable` 的版面调整。
 - 本技能中只有 `compress` 与 `squeeze` 允许有损删减内容；`readable` 无损，只改版面形态；`logic` 只读原笔记并另建文档。其余技能改写正文时一律不删内容。
 

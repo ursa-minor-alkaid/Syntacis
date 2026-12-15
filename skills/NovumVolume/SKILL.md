@@ -1,5 +1,5 @@
 ---
-name: "novumvolume"
+name: "NovumVolume"
 description: "向已有笔记框架或雏形中补充内容的技能：把新笔记按内容归入已有母笔记（add，支持无损与去重两种模式），为笔记中的图片批量生成描述并写回（depict），或识别笔记中略写、缩写、一笔带过的内容与残缺公式，联网搜索后补充完善并用淡粉色 `<mark>` 高亮（enrich）。用户要求向已有笔记中添加、合并内容，为笔记图片补写描述，或补充完善笔记、展开缩写与概念时使用；不负责原始提取、OCR 去噪、标准化、目录整理与导出。"
 ---
 
@@ -12,9 +12,9 @@ description: "向已有笔记框架或雏形中补充内容的技能：把新笔
 | 占位 | 含义 |
 |---|---|
 | `<project_root>` | 当前 IDE 打开的文件夹（项目根目录）；优先读取常见 Agent/AI IDE 注入的工作区变量，取不到时用当前工作目录；不要按技能目录的位置推导 |
-| `<skill_root>` | 本技能的安装目录，即包含本 `SKILL.md` 的 `novumvolume` 目录 |
+| `<skill_root>` | 本技能的安装目录，即包含本 `SKILL.md` 的 `NovumVolume` 目录 |
 | `<plugin_root>` | 插件安装根目录，即同时包含 `plugin.json` 与 `skills/` 的目录；由 `<skill_root>` 上溯两级定位 |
-| `<run>` | 本技能的运行目录，默认 `<project_root>/ai/novumvolume`；用户明确声明时以用户为准 |
+| `<run>` | 本技能的运行目录，默认 `<project_root>/ai/NovumVolume`；用户明确声明时以用户为准 |
 
 除非用户明确声明别的路径，否则直接使用上述默认值，不要因缺省而询问。`<run>` 不存在时自动创建。由本技能生成的 TOML 放在 `<run>/depict.toml`；后续调用不传 `--config` 时会自动读取该文件，文件不存在才使用内建默认值。已存在的配置按覆盖写入规则覆盖。
 
@@ -37,15 +37,15 @@ description: "向已有笔记框架或雏形中补充内容的技能：把新笔
 
 本 Skill 包含三个核心功能模块，分别定义在 `references/` 目录下的独立文件中。请根据用户的具体需求，查阅对应文件并按其规范执行。
 
-- `references/novumvolume-add.md`：向已有笔记中添加内容（add）
-- `references/novumvolume-depict.md`：图片描述（depict）
-- `references/novumvolume-enrich.md`：笔记补充完善（enrich）
+- `references/NovumVolume-add.md`：向已有笔记中添加内容（add）
+- `references/NovumVolume-depict.md`：图片描述（depict）
+- `references/NovumVolume-enrich.md`：笔记补充完善（enrich）
 
 ### 1. 向已有笔记中添加内容（add）
 
 适用于：用户要求将新的笔记（子笔记）合并到已有整理好的笔记（母笔记）中。提供两种模式：无损add 将子笔记全部归入母笔记、母/子内容零删改；去重add 先通读母笔记、剔除子笔记中与其重复的部分，生成合并计划经用户确认后再执行。用户只要求 add 而未指定模式时，必须先询问使用哪种模式，不得自行选择。
 
-请查阅 `references/novumvolume-add.md`，其中详细定义了：
+请查阅 `references/NovumVolume-add.md`，其中详细定义了：
 
 - 模式选择规则（未说明无损add / 去重add 时先询问用户）
 - 两种模式通用的母笔记与子笔记归类规则（按内容匹配到对应母笔记，可归入多个母笔记）
@@ -57,7 +57,7 @@ description: "向已有笔记框架或雏形中补充内容的技能：把新笔
 
 适用于：用户要求为笔记中的图片批量添加描述，例如“提取出的课件图片没有配文，给每张图补上讲解”。
 
-请查阅 `references/novumvolume-depict.md`，其中详细定义了：
+请查阅 `references/NovumVolume-depict.md`，其中详细定义了：
 
 - 描述脚本（`scripts/depict_images.py`：扫描 `<img src>` 与 `![alt](src)` 两种语法，批量调用 OpenAI 兼容视觉接口生成 2~3 句描述，写回图片行紧下方；只插入描述，不改动既有内容；默认用浅绿底 `<mark>` 包裹，公式定界统一为 `$...$`）
 - TOML 配置（`--init-config "<run>/depict.toml"` 生成或覆盖模板，见 `assets/depict.example.toml`；`[api]` base_url 与密钥环境变量、`[model]` 视觉模型、`[prompt]` system 系统提示词可直接修改、`[run]` 并发与上下文片段、`[output]` 账本/报告目录）
@@ -69,7 +69,7 @@ description: "向已有笔记框架或雏形中补充内容的技能：把新笔
 调用脚本时使用 `<skill_root>` 的绝对路径，并在目标项目根目录执行，以保持 `[output] dir` 的既有相对路径语义：
 
 ```bash
-python "<skill_root>/scripts/depict_images.py" --init-config "<project_root>/ai/novumvolume/depict.toml"
+python "<skill_root>/scripts/depict_images.py" --init-config "<project_root>/ai/NovumVolume/depict.toml"
 python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> [更多...]
 python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> --dry-run
 ```
@@ -78,7 +78,7 @@ python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> --dry-run
 
 适用于：用户要求对指定笔记做补充完善，例如“这份笔记里缩写和概念都没展开，帮我补全”。只增加内容，不删改原有文字。
 
-请查阅 `references/novumvolume-enrich.md`，其中详细定义了：
+请查阅 `references/NovumVolume-enrich.md`，其中详细定义了：
 
 - 略写部分的六类识别标准（缩写/简写、一笔带过的概念、省略的内容、上下文指代、残缺或乱码公式、黄色高亮部分）
 - 处理流程（先通读并形成补充清单，再按来源分流：术语、概念、人物联网检索，上下文指代用本篇内容，公式结合上下文推断并必要时联网确认；补充内容 1~3 句，紧跟原处自然衔接）
@@ -117,8 +117,8 @@ python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> --dry-run
 
 ## 与其他技能的分工
 
-- 原始笔记的 OCR 去噪、规范化整理、内容提取和 PDF/Word 导出由 `ordinotarum` 负责。
-- 文件夹结构、文件聚类、图片引用归档与宽高格式化由 `texturanexus` 负责；`imgformat` 只处理引用和文件，不生成图片内容描述。
+- 原始笔记的 OCR 去噪、规范化整理、内容提取和 PDF/Word 导出由 `OrdiNotarum` 负责。
+- 文件夹结构、文件聚类、图片引用归档与宽高格式化由 `TexturaNexus` 负责；`imgformat` 只处理引用和文件，不生成图片内容描述。
 - 本技能只做“在已有笔记上增补”：`add` 负责内容归入，`depict` 负责图片描述，`enrich` 负责补充完善略写内容，不重建或重排整篇笔记，也不调整笔记的逻辑与结构；`enrich` 只补略写与缩写、不改结构。
 
 ---

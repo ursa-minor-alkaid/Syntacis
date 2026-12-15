@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-depict_images.py —— 图片配文（novumvolume-depict 功能）
+depict_images.py —— 图片配文（NovumVolume-depict 功能）
 
 功能：
     扫描 markdown 笔记中的图片引用（<img src> 与 ![alt](src) 两种语法），
@@ -17,15 +17,15 @@ depict_images.py —— 图片配文（novumvolume-depict 功能）
 用法：
     <project_root> 指当前 IDE 打开的文件夹（项目根目录），优先取 IDE 提供的工作区环境变量，缺省用当前工作目录。
     python depict_images.py --init-config
-        # 默认生成 <project_root>/ai/novumvolume/depict.toml
-    python depict_images.py <笔记.md 或目录> [...] --config "<project_root>/ai/novumvolume/depict.toml"
-    python depict_images.py <笔记.md> --config "<project_root>/ai/novumvolume/depict.toml" --dry-run
-    python depict_images.py <笔记.md> --config "<project_root>/ai/novumvolume/depict.toml" --limit 5
-    python depict_images.py <笔记.md> --config "<project_root>/ai/novumvolume/depict.toml" --force
+        # 默认生成 <project_root>/ai/NovumVolume/depict.toml
+    python depict_images.py <笔记.md 或目录> [...] --config "<project_root>/ai/NovumVolume/depict.toml"
+    python depict_images.py <笔记.md> --config "<project_root>/ai/NovumVolume/depict.toml" --dry-run
+    python depict_images.py <笔记.md> --config "<project_root>/ai/NovumVolume/depict.toml" --limit 5
+    python depict_images.py <笔记.md> --config "<project_root>/ai/NovumVolume/depict.toml" --force
 
 选项：
-    --config <路径>       TOML 配置路径（省略时读取 <project_root>/ai/novumvolume/depict.toml，不存在则用内建默认值）
-    --init-config [路径]  生成或覆盖配置模板后退出（默认 <project_root>/ai/novumvolume/depict.toml）
+    --config <路径>       TOML 配置路径（省略时读取 <project_root>/ai/NovumVolume/depict.toml，不存在则用内建默认值）
+    --init-config [路径]  生成或覆盖配置模板后退出（默认 <project_root>/ai/NovumVolume/depict.toml）
     --dry-run             只扫描与分类，输出预览报告；不调 API、不写笔记、不需要密钥
     --limit <N>           本次最多调用 API 的图片数（0 为不限），其余留待下次运行
     --force               忽略账本跳过逻辑，全部重新生成；旧描述原位替换
@@ -115,7 +115,7 @@ def detect_project_root() -> Path:
 
 
 PROJECT_ROOT = detect_project_root()
-DEFAULT_CONFIG_PATH = PROJECT_ROOT / "ai" / "novumvolume" / "depict.toml"
+DEFAULT_CONFIG_PATH = PROJECT_ROOT / "ai" / "NovumVolume" / "depict.toml"
 
 DEFAULT_CONFIG: dict = {
     "api": {
@@ -143,7 +143,7 @@ DEFAULT_CONFIG: dict = {
         "context_chars": 300,
     },
     "output": {
-        "dir": "ai/novumvolume/depict",
+        "dir": "ai/NovumVolume/depict",
         "cache": "depict_cache.jsonl",
         "report": "depict-report.txt",
         "highlight": True,
@@ -184,7 +184,7 @@ context_chars = 300    # 随图发送的前后文片段长度（字符），0 �
 
 # ───────────── 输出 ─────────────
 [output]
-dir = "ai/novumvolume/depict"   # 账本、报告所在目录，相对当前工作目录，不存在会自动新建
+dir = "ai/NovumVolume/depict"   # 账本、报告所在目录，相对当前工作目录，不存在会自动新建
 cache = "depict_cache.jsonl"    # 账本，断点续跑与防重复写回靠它
 report = "depict-report.txt"
 highlight = true                 # 写回时用 <mark> 包裹描述；false 为纯文本
@@ -1089,7 +1089,7 @@ def main() -> int:
         description="为 markdown 笔记中的图片批量生成描述并写回（OpenAI 兼容视觉接口）")
     parser.add_argument("inputs", nargs="*",
                         help="笔记 .md 文件或目录（目录处理其下全部 .md，不递归）")
-    parser.add_argument("--config", help="TOML 配置路径（省略时读取 <project_root>/ai/novumvolume/depict.toml，不存在则用内建默认值）")
+    parser.add_argument("--config", help="TOML 配置路径（省略时读取 <project_root>/ai/NovumVolume/depict.toml，不存在则用内建默认值）")
     parser.add_argument("--init-config", nargs="?", const=str(DEFAULT_CONFIG_PATH), metavar="路径",
                         help=f"生成或覆盖配置模板后退出（默认 {DEFAULT_CONFIG_PATH}）")
     parser.add_argument("--dry-run", action="store_true",

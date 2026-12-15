@@ -1,170 +1,195 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 812" font-family="'SF Pro Text','PingFang SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
-  <title>Syntacis 插件总览：技能、模块、命令与数据流</title>
-  <desc>左侧列出五个技能及其内部模块与两个斜杠命令；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 由父仓库直接跟踪。右侧为笔记处理数据流的三个阶段：提取与清洗、整理与增补、分块、原子化与聚类，各阶段附主要产物</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">Syntacis 插件总览：技能、模块与命令</title>
+  <desc id="fig-desc">按技能列出五个技能的路径、内部模块与职责说明，并列出两个斜杠命令；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 由父仓库直接跟踪</desc>
   <style>
     svg {
-      /* 配色：tokens/visual-tokens.md 方案四「暖砂绯橘」 */
-      --surface: #F9F7F2;
-      --surface-muted: #EEEAE2;
-      --text: #2C2823;
-      --text-muted: #71675C;
-      --border: #DBD4C9;
-      --brand: #88523C;
-      --brand-soft: #F8EDE8;
-      --brand-text: #522D25;
-      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      background: var(--surface);
+      --paper: #FAF3E3;
+      --panel: #FFF9EC;
+      --card: #FFFEFA;
+      --ink: #1F2436;
+      --muted: #5C5868;
+      --on-ink: #FFF8EC;
+      --butter: #FFE7A3;
+      --rule-strong: #B9AE97;
+
+      --ordi: #C84327;
+      --ordi-ink: #7A2414;
+      --textura: #0B7C79;
+      --textura-ink: #084C4A;
+      --novum: #E0A100;
+      --novum-line: #B57900;
+      --novum-ink: #664300;
+      --rationis: #3557C9;
+      --rationis-ink: #20347F;
+      --machina: #7A46B0;
+      --machina-ink: #472574;
+      --slash: #C73A72;
+
+      --font-sans: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", "Menlo", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", monospace;
+
+      background: var(--paper);
+      font-family: var(--font-sans);
     }
-    .card {
-      fill: var(--surface-muted);
-      stroke: var(--border);
-      stroke-width: 1.5;
+
+    .eyebrow { fill: var(--ink); }
+    .eyebrow-text {
+      fill: var(--on-ink); font-family: var(--font-mono); font-size: 12px;
+      font-weight: 700; letter-spacing: .6px;
     }
-    .badge {
-      fill: var(--surface);
-      stroke: var(--border);
-      stroke-width: 1.5;
+    .header-meta {
+      fill: var(--muted); font-family: var(--font-sans); font-size: 12px;
+      font-weight: 600; text-anchor: end;
     }
-    .link {
-      stroke: var(--brand);
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-      marker-end: url(#arrow);
+    .fig-title { fill: var(--ink); font-size: 16px; font-weight: 700; }
+    .fig-sub { fill: var(--muted); font-size: 12px; font-weight: 400; }
+
+    .section-pill { fill: var(--ink); }
+    .section-pill-text {
+      fill: var(--on-ink); font-family: var(--font-mono); font-size: 12px;
+      font-weight: 700; text-anchor: middle; letter-spacing: .5px;
     }
-    .arrowhead { fill: var(--brand); }
-    .title { fill: var(--text); font-size: 16px; font-weight: 500; }
-    .section { fill: var(--text-muted); font-size: 12px; }
-    .name { fill: var(--text); font-size: 14px; font-weight: 500; }
-    .path {
-      fill: var(--text-muted);
-      font-size: 12px;
-      font-family: var(--font-mono);
+    .section-title { fill: var(--ink); font-size: 14px; font-weight: 600; }
+    .section-meta {
+      fill: var(--muted); font-family: var(--font-sans); font-size: 12px;
+      font-weight: 600; text-anchor: end;
     }
-    .mods {
-      fill: var(--text-muted);
-      font-size: 12px;
-      font-family: var(--font-mono);
+
+    .card { fill: var(--card); stroke-width: 2; }
+    .edge-ordi { stroke: var(--ordi); }
+    .edge-textura { stroke: var(--textura); }
+    .edge-novum { stroke: var(--novum-line); }
+    .edge-rationis { stroke: var(--rationis); }
+    .edge-machina { stroke: var(--machina); }
+    .edge-slash { stroke: var(--slash); }
+
+    .name { fill: var(--ink); font-size: 14px; font-weight: 600; }
+    .path { fill: var(--muted); font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-anchor: end; }
+    .mods { font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+    #skill-OrdiNotarum .mods { fill: var(--ordi-ink); }
+    #skill-NovumVolume .mods { fill: var(--novum-ink); }
+    #skill-MachinaNotarum .mods { fill: var(--machina-ink); }
+    #skill-TexturaNexus .mods { fill: var(--textura-ink); }
+    #skill-RationisVolume .mods { fill: var(--rationis-ink); }
+    .role { fill: var(--muted); font-size: 12px; font-weight: 400; }
+
+    .badge-text {
+      fill: var(--on-ink); font-family: var(--font-mono); font-size: 12px;
+      font-weight: 700; text-anchor: middle; letter-spacing: .2px;
     }
-    .role { fill: var(--text-muted); font-size: 12px; }
-    .tag { fill: var(--text-muted); font-size: 12px; text-anchor: end; }
-    .cmd {
-      fill: var(--text);
-      font-size: 13px;
-      font-weight: 500;
-      font-family: var(--font-mono);
-    }
-    .num { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+    .fg-ink { fill: var(--ink); }
+    .bg-ordi { fill: var(--ordi); }
+    .bg-textura { fill: var(--textura); }
+    .bg-novum { fill: var(--novum); }
+    .bg-rationis { fill: var(--rationis); }
+    .bg-machina { fill: var(--machina); }
+    .bg-slash { fill: var(--slash); }
+
+    .tag { font-size: 12px; font-weight: 600; text-anchor: middle; }
+    .tag-git { fill: var(--butter); stroke: var(--ink); stroke-width: 1.5; }
+    .tag-tracked { fill: var(--panel); stroke: var(--rule-strong); stroke-width: 1.5; }
+    .tag-git-text { fill: var(--ink); }
+    .tag-tracked-text { fill: var(--muted); }
+
+    .cmd { fill: var(--ink); font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
   </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4"
-            markerWidth="8" markerHeight="8"
-            markerUnits="userSpaceOnUse" orient="auto">
-      <path class="arrowhead" d="M1 1 L7 4 L1 7 Z"/>
-    </marker>
-  </defs>
 
-  <text class="title" x="480" y="54" text-anchor="middle">Syntacis 插件总览：技能、模块、命令与数据流</text>
-
-  <text class="section" x="40" y="88">技能与子模块</text>
-  <text class="section" x="520" y="88">数据流与产物</text>
-
-  <g id="skill-ordinotarum">
-    <rect class="card" x="40" y="100" width="420" height="96" rx="8"/>
-    <text class="name" x="60" y="128">OrdiNotarum</text>
-    <text class="tag" x="440" y="128">Git 子模块</text>
-    <text class="path" x="60" y="148">skills/ordinotarum</text>
-    <text class="mods" x="60" y="168">模块 wash · standardize · extract · export</text>
-    <text class="role" x="60" y="188">提取 · 去噪 · 规范化 · 导出</text>
+  <g id="header">
+    <rect class="eyebrow" x="32" y="32" width="208" height="24" rx="12"/>
+    <text class="eyebrow-text" x="46" y="48">SYNTACIS / 插件总览</text>
+    <text class="header-meta" x="926" y="48">5 个技能 · 2 个命令</text>
+    <text class="fig-title" x="32" y="82">Syntacis 插件总览：技能、模块与命令</text>
+    <text class="fig-sub" x="34" y="103">五个技能及其内部模块，加上两个斜杠命令</text>
   </g>
 
-  <g id="skill-novumvolume">
-    <rect class="card" x="40" y="204" width="420" height="96" rx="8"/>
-    <text class="name" x="60" y="228">NovumVolume</text>
-    <text class="tag" x="440" y="228">父仓库直接跟踪</text>
-    <text class="path" x="60" y="248">skills/novumvolume</text>
-    <text class="mods" x="60" y="270">模块 add · depict · enrich</text>
-    <text class="role" x="60" y="288">向已有笔记增补 · 图片描述 · 内容补充完善</text>
+  <g id="section-skills">
+    <rect class="section-pill" x="32" y="116" width="56" height="24" rx="12"/>
+    <text class="section-pill-text" x="60" y="132">技能</text>
+    <text class="section-title" x="100" y="132">技能与子模块</text>
+    <text class="section-meta" x="926" y="132">5 个技能</text>
   </g>
 
-  <g id="skill-machinanotarum">
-    <rect class="card" x="40" y="308" width="420" height="96" rx="8"/>
-    <text class="name" x="60" y="332">MachinaNotarum</text>
-    <text class="tag" x="440" y="332">父仓库直接跟踪</text>
-    <text class="path" x="60" y="352">skills/machinanotarum</text>
-    <text class="mods" x="60" y="374">模块 chunk · atomize · cluster</text>
-    <text class="role" x="60" y="392">分块 · 核心实体抽取 · 跨讲归并 · 主题分簇 · 自检</text>
+  <g id="skill-OrdiNotarum">
+    <rect class="card edge-ordi" x="33" y="159" width="438" height="90" rx="8"/>
+    <rect class="bg-ordi" x="45" y="151" width="44" height="20" rx="10"/>
+    <text class="badge-text" x="67" y="165">ordi</text>
+    <rect class="tag-git" x="360" y="151" width="92" height="20" rx="10"/>
+    <text class="tag tag-git-text" x="406" y="165">Git 子模块</text>
+    <text class="name" x="52" y="193">OrdiNotarum</text>
+    <text class="path" x="452" y="193">skills/OrdiNotarum</text>
+    <text class="mods" x="52" y="215">模块 wash · standardize · extract · export</text>
+    <text class="role" x="52" y="235">提取 · 去噪 · 规范化 · 导出</text>
   </g>
 
-  <g id="skill-texturanexus">
-    <rect class="card" x="40" y="412" width="420" height="96" rx="8"/>
-    <text class="name" x="60" y="436">TexturaNexus</text>
-    <text class="tag" x="440" y="436">父仓库直接跟踪</text>
-    <text class="path" x="60" y="456">skills/texturanexus</text>
-    <text class="mods" x="60" y="478">模块 structure · organize · filefollow · imgformat</text>
-    <text class="role" x="60" y="496">PARA 结构 · 聚类归类 · 图片引用 · 文件追踪</text>
+  <g id="skill-NovumVolume">
+    <rect class="card edge-novum" x="489" y="159" width="438" height="90" rx="8"/>
+    <rect class="bg-novum" x="501" y="151" width="50" height="20" rx="10"/>
+    <text class="badge-text fg-ink" x="526" y="165">novum</text>
+    <rect class="tag-tracked" x="796" y="151" width="112" height="20" rx="10"/>
+    <text class="tag tag-tracked-text" x="852" y="165">父仓库直接跟踪</text>
+    <text class="name" x="508" y="193">NovumVolume</text>
+    <text class="path" x="908" y="193">skills/NovumVolume</text>
+    <text class="mods" x="508" y="215">模块 add · depict · enrich</text>
+    <text class="role" x="508" y="235">向已有笔记增补 · 图片描述 · 内容补充完善</text>
   </g>
 
-  <g id="skill-rationisvolume">
-    <rect class="card" x="40" y="516" width="420" height="96" rx="8"/>
-    <text class="name" x="60" y="544">RationisVolume</text>
-    <text class="tag" x="440" y="544">父仓库直接跟踪</text>
-    <text class="path" x="60" y="564">skills/rationisvolume</text>
-    <text class="mods" x="60" y="586">模块 compress · squeeze · readable · logic</text>
-    <text class="role" x="60" y="604">结构精简 · 机械压缩 · 版面排版 · 逻辑线</text>
+  <g id="skill-MachinaNotarum">
+    <rect class="card edge-machina" x="33" y="267" width="438" height="90" rx="8"/>
+    <rect class="bg-machina" x="45" y="259" width="64" height="20" rx="10"/>
+    <text class="badge-text" x="77" y="273">machina</text>
+    <rect class="tag-tracked" x="360" y="259" width="112" height="20" rx="10"/>
+    <text class="tag tag-tracked-text" x="416" y="273">父仓库直接跟踪</text>
+    <text class="name" x="52" y="301">MachinaNotarum</text>
+    <text class="path" x="452" y="301">skills/MachinaNotarum</text>
+    <text class="mods" x="52" y="323">模块 chunk · atomize · cluster</text>
+    <text class="role" x="52" y="343">分块 · 核心实体抽取 · 跨讲归并 · 主题分簇 · 自检</text>
   </g>
 
-  <text class="section" x="40" y="644">命令</text>
+  <g id="skill-TexturaNexus">
+    <rect class="card edge-textura" x="489" y="267" width="438" height="90" rx="8"/>
+    <rect class="bg-textura" x="501" y="259" width="64" height="20" rx="10"/>
+    <text class="badge-text" x="533" y="273">textura</text>
+    <rect class="tag-tracked" x="796" y="259" width="112" height="20" rx="10"/>
+    <text class="tag tag-tracked-text" x="852" y="273">父仓库直接跟踪</text>
+    <text class="name" x="508" y="301">TexturaNexus</text>
+    <text class="path" x="908" y="301">skills/TexturaNexus</text>
+    <text class="mods" x="508" y="323">模块 structure · organize · filefollow · imgformat</text>
+    <text class="role" x="508" y="343">PARA 结构 · 聚类归类 · 图片引用 · 文件追踪</text>
+  </g>
+
+  <g id="skill-RationisVolume">
+    <rect class="card edge-rationis" x="33" y="375" width="894" height="90" rx="8"/>
+    <rect class="bg-rationis" x="45" y="367" width="72" height="20" rx="10"/>
+    <text class="badge-text" x="81" y="381">rationis</text>
+    <rect class="tag-tracked" x="796" y="367" width="112" height="20" rx="10"/>
+    <text class="tag tag-tracked-text" x="852" y="381">父仓库直接跟踪</text>
+    <text class="name" x="52" y="409">RationisVolume</text>
+    <text class="path" x="908" y="409">skills/RationisVolume</text>
+    <text class="mods" x="52" y="431">模块 compress · squeeze · readable · logic</text>
+    <text class="role" x="52" y="451">结构精简 · 机械压缩 · 版面排版 · 逻辑线</text>
+  </g>
+
+  <g id="section-commands">
+    <rect class="section-pill" x="32" y="490" width="56" height="24" rx="12"/>
+    <text class="section-pill-text" x="60" y="506">命令</text>
+    <text class="section-title" x="100" y="506">斜杠命令</text>
+    <text class="section-meta" x="926" y="506">2 个命令</text>
+  </g>
 
   <g id="cmd-notetrans">
-    <rect class="card" x="40" y="656" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="679">/NoteTrans</text>
-    <text class="role" x="60" y="698">就地翻译，并标注专有名词</text>
+    <rect class="card edge-slash" x="33" y="531" width="438" height="62" rx="8"/>
+    <rect class="bg-slash" x="45" y="523" width="50" height="20" rx="10"/>
+    <text class="badge-text" x="70" y="537">slash</text>
+    <text class="cmd" x="52" y="563">/NoteTrans</text>
+    <text class="role" x="52" y="582">就地翻译，并标注专有名词</text>
   </g>
 
   <g id="cmd-notewritten">
-    <rect class="card" x="40" y="724" width="420" height="56" rx="8"/>
-    <text class="cmd" x="60" y="747">/NoteWritten</text>
-    <text class="role" x="60" y="766">书面化表述，不改动内容</text>
-  </g>
-
-  <g id="stage-1">
-    <rect class="card" x="520" y="100" width="400" height="152" rx="8"/>
-    <circle class="badge" cx="546" cy="130" r="10"/>
-    <text class="num" x="546" y="134">1</text>
-    <text class="name" x="568" y="134">提取与清洗</text>
-    <text class="role" x="568" y="158">本地脚本优先，MinerU 兜底</text>
-    <text class="role" x="568" y="182">支持 PDF / PPT / Word / HTML / 图片</text>
-    <text class="path" x="568" y="206">产物 {名}-提取.md · assets/</text>
-    <text class="path" x="568" y="230">产物 {名}-去噪.md</text>
-  </g>
-
-  <g id="stage-2">
-    <rect class="card" x="520" y="312" width="400" height="152" rx="8"/>
-    <circle class="badge" cx="546" cy="342" r="10"/>
-    <text class="num" x="546" y="346">2</text>
-    <text class="name" x="568" y="346">整理与增补</text>
-    <text class="role" x="568" y="370">结构重排；depict 补写图片描述，enrich 联网补全略写</text>
-    <text class="role" x="568" y="394">novumvolume-add 合并母笔记与子笔记</text>
-    <text class="path" x="568" y="418">产物 {名}-标准化.md</text>
-    <text class="path" x="568" y="442">产物 {母笔记}.md（合并结果）</text>
-  </g>
-
-  <g id="stage-3">
-    <rect class="card" x="520" y="524" width="400" height="154" rx="8"/>
-    <circle class="badge" cx="546" cy="554" r="10"/>
-    <text class="num" x="546" y="558">3</text>
-    <text class="name" x="568" y="558">分块、原子化与聚类</text>
-    <text class="role" x="568" y="582">chunk_notes.py 切块，atomize.py 抽取核心实体</text>
-    <text class="role" x="568" y="606">cluster_atoms.py 跨讲归并并分出主题簇</text>
-    <text class="path" x="568" y="630">产物 chunks.jsonl · compiled/*.md</text>
-    <text class="path" x="568" y="654">产物 clusters/*.md · cluster-report.txt</text>
-  </g>
-
-  <g id="flow">
-    <path class="link" d="M 720 252 L 720 310"/>
-    <path class="link" d="M 720 464 L 720 522"/>
+    <rect class="card edge-slash" x="489" y="531" width="438" height="62" rx="8"/>
+    <rect class="bg-slash" x="501" y="523" width="50" height="20" rx="10"/>
+    <text class="badge-text" x="526" y="537">slash</text>
+    <text class="cmd" x="508" y="563">/NoteWritten</text>
+    <text class="role" x="508" y="582">书面化表述，不改动内容</text>
   </g>
 </svg>

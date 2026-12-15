@@ -32,7 +32,7 @@
 - 组织良好、术语统一、有目录或索引的文件
 - 位于 `resources/`、`archives/`、主要项目正文区的整理笔记
 - 含 TODO、个人简写、手写补充、版本记录的文件
-- 已由 `ordinotarum-standardize`、`novumvolume-add` 等整理并审核的笔记
+- 已由 `OrdiNotarum-standardize`、`NovumVolume-add` 等整理并审核的笔记
 - 篇幅很短、明显不属于“大量”的文件
 - 无法确认是否由 AI 生成的文件
 
@@ -40,21 +40,21 @@
 
 - 代码、配置文件、脚本、日志
 - 纯数据表格、数据集说明
-- 非 Markdown 文件（pdf、docx、pptx、图片等）；需要时先由 `ordinotarum` 的 extract 转为 Markdown
+- 非 Markdown 文件（pdf、docx、pptx、图片等）；需要时先由 `OrdiNotarum` 的 extract 转为 Markdown
 - 跨文件的知识合并（把多篇笔记整合成一篇新笔记）、补充新知识、翻译、格式转换、文件打包压缩；多文件压缩为一个文件不属于跨文件知识合并，仍由本模块处理
 - 仅删除重复内容、不做语义压缩与要点提炼；此类纯去重请求不属于本模块
-- 仅调整顺序和结构、不改内容；这属于 `ordinotarum-standardize`
+- 仅调整顺序和结构、不改内容；这属于 `OrdiNotarum-standardize`
 - 结构杂乱但内容已由人工整理，且主要问题是标题层级失控与细节过载；这属于 `compress`
 
 ## 与其他模块和技能的分工
 
 | 功能 | 行为 | 是否改写 | 输出 |
 | --- | --- | --- | --- |
-| `ordinotarum-standardize` | 调整顺序与结构 | 不改写 | `-标准化.md` |
-| `rationisvolume-compress` | 重构标题骨架、按四条判据剪枝并清理空话；面向人工笔记 | 有损改写 | 默认覆盖原文件；不另存副本 |
-| `rationisvolume-squeeze`（本模块） | 删冗余、合并薄节、改写为要点；仅限 AI 生成的大量文件 | 有损改写 | 默认覆盖原文件；不另存副本 |
+| `OrdiNotarum-standardize` | 调整顺序与结构 | 不改写 | `-标准化.md` |
+| `RationisVolume-compress` | 重构标题骨架、按四条判据剪枝并清理空话；面向人工笔记 | 有损改写 | 默认覆盖原文件；不另存副本 |
+| `RationisVolume-squeeze`（本模块） | 删冗余、合并薄节、改写为要点；仅限 AI 生成的大量文件 | 有损改写 | 默认覆盖原文件；不另存副本 |
 
-本模块不负责跨文件的知识合并、补充新知识、翻译、格式转换、代码压缩。需要合并笔记时使用 `novumvolume-add`；需要文献补充时使用 `resenote-referize`。
+本模块不负责跨文件的知识合并、补充新知识、翻译、格式转换、代码压缩。需要合并笔记时使用 `NovumVolume-add`；需要文献补充时使用 `resenote-referize`。
 
 ## 前置确认（最重要）
 

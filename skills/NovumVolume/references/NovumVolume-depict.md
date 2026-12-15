@@ -2,7 +2,7 @@
 
 ## 功能定义
 
-为笔记中的图片批量生成简洁描述（默认 2~3 句），写回图片链接的紧下方。适用于提取出的课件笔记中“图片没有描述”的情况：`extract_docx.py` / `extract_html.py` 落盘的本地图片、自带 assets 图片目录的课程笔记等。脚本调用 OpenAI 兼容视觉接口，系统提示词在 TOML 配置中可直接修改。本功能**只插入图片描述，不改动笔记任何其他内容**；笔记正文的整理仍走 `ordinotarum-wash` / `ordinotarum-standardize`。
+为笔记中的图片批量生成简洁描述（默认 2~3 句），写回图片链接的紧下方。适用于提取出的课件笔记中“图片没有描述”的情况：`extract_docx.py` / `extract_html.py` 落盘的本地图片、自带 assets 图片目录的课程笔记等。脚本调用 OpenAI 兼容视觉接口，系统提示词在 TOML 配置中可直接修改。本功能**只插入图片描述，不改动笔记任何其他内容**；笔记正文的整理仍走 `OrdiNotarum-wash` / `OrdiNotarum-standardize`。
 
 ---
 
@@ -19,7 +19,7 @@ python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> [更多...]
 python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> [更多...] --config "其他配置.toml"
 ```
 
-- `<project_root>` 为当前 IDE 打开的文件夹（项目根目录），不要按脚本位置推导；`<skill_root>` 为包含本技能 `SKILL.md` 的 `novumvolume` 目录；`<run>` 默认为 `<project_root>/ai/novumvolume`，不存在时自动创建
+- `<project_root>` 为当前 IDE 打开的文件夹（项目根目录），不要按脚本位置推导；`<skill_root>` 为包含本技能 `SKILL.md` 的 `NovumVolume` 目录；`<run>` 默认为 `<project_root>/ai/NovumVolume`，不存在时自动创建
 - 用户明确声明路径时以用户声明为准
 - 首次运行用 `--init-config "<run>/depict.toml"` 生成配置模板（已有配置按覆盖写入规则覆盖），修改 `[api]`、`[model]`、`[prompt]` 后使用
 - 不传 `--config` 时按以下顺序读取：显式 `--config` → `<run>/depict.toml` → 内建默认值；不存在其他回退路径
@@ -51,7 +51,7 @@ python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> [更多...]
 - `[model]`：`name`（**必须支持图片输入**）、`temperature`、`max_output_tokens`（0 为不传该参数；**思考类模型的推理 token 也计入该预算**，默认 4096，设太小会导致空内容或截断，脚本会如实报错）
 - `[prompt]`：`system` 内联多行字符串，简短、可直接修改；`system_file` 填文件路径则整份覆盖内联版本
 - `[run]`：`max_concurrency`（并发数，遇 429 调低）、`context_chars`（随图发送的前后文片段长度，0 为只发图片）
-- `[output]`：`dir`（账本、报告所在目录，相对当前工作目录，默认 `ai/novumvolume/depict`）、`cache`（默认 `depict_cache.jsonl`）、`report`（默认 `depict-report.txt`）
+- `[output]`：`dir`（账本、报告所在目录，相对当前工作目录，默认 `ai/NovumVolume/depict`）、`cache`（默认 `depict_cache.jsonl`）、`report`（默认 `depict-report.txt`）
 
 密钥只读环境变量，不写进配置文件。用 PowerShell 永久写入（重开终端后生效）：
 

@@ -1,24 +1,36 @@
 # Changelog
 
+## [2.1.0] - 2026-12-15
+
+### Added
+
+- 新增内部共享说明 `shared/overview/overview.md` 与工作流总览图 `shared/overview/syntacis-workflow.svg`（不含 `SKILL.md`，不面向用户单独调用），以精简篇幅汇总插件定位、五个技能与两个斜杠命令的职责、三阶段工作流及面向新手的介绍要点；打包脚本 `local/exports/package.py` 将概览文件与其余共享规范列为必需文件，尚未被 Git 跟踪时也从工作区补入；三份 README 目录树、`docs/开发指南.md` 与 `local/scripts/check_release.py` 同步更新。
+- 新增英文版工作流总览图 `docs/assets/syntacis-workflow-en.svg`；中文 README 插入中文版 `docs/assets/syntacis-workflow.svg`，英文与法文 README 插入英文版，三份 README 均补充“工作流”小节与说明。
+
+### Changed
+
+- 插件版本升至 2.1.0，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
+- 五个技能名、技能目录与 reference 文件统一改为每个单词首字母大写：`machinanotarum` → `MachinaNotarum`、`novumvolume` → `NovumVolume`、`ordinotarum` → `OrdiNotarum`、`rationisvolume` → `RationisVolume`、`texturanexus`（`textura-nexus`）→ `TexturaNexus`；SKILL.md 的 frontmatter `name`、文档、SVG、脚本、配置模板与校验脚本中的引用同步更新，`TexturaNexus` 的 `name` 与目录名不一致问题一并解决。
+
 ## [2.0.0] - 2026-12-15
 
 ### Changed
 
 - 插件版本升至 2.0.0，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
 - 打包合并为单个多清单插件包：`local/exports/package.py` 在归档顶层保留 Agent Plugins 1.0 布局，并生成 Claude Code、Qoder、Cursor、CodeBuddy、Antigravity 与 Codex 的客户端清单，删除独立生成 CodeBuddy 市场包的脚本；三份 README 的分发说明与 `docs/开发指南.md` 的打包约定同步更新。
-- 统一 `novumvolume`、`ordinotarum`、`rationisvolume` 的写入、备份与分块规范：新增内部共享模块 `shared/fileops/fileops.md`、`backup.md` 与 `divide&conquer.md`（不含 `SKILL.md`，不面向用户单独调用）；已有文件一律覆盖写入、不另存副本，仅 `rationisvolume` 的 `compress`、`squeeze` 保留备份；分块改为 LLM 按约 6000 至 7000 字/词估算并按章节边界切分，不使用脚本，只由 `wash`、`standardize`、`enrich`、`readable` 调用；删除 `novumvolume` 的 depict 备份并将配置初始化改为覆盖写入；同步更新三个技能文档、`docs/接口配置.md`、三份 README 目录树与校验脚本。
-- 新增内部共享规范 `shared/twophase/twophase.md`（不含 `SKILL.md`，不面向用户单独调用），将 `rationisvolume` 的 `compress`、`squeeze`、`readable`、`novumvolume` 的去重 `add`、`texturanexus` 的 `structure` 与 `organize` 共有的“先汇报方案、确认后执行”两阶段逻辑抽为通用规范；各模块保留自身方案字段、保护清单、执行与校验规则并改为引用共享规范，`structure` 的阶段一新建文件夹保留为声明例外；同步更新三个技能文档、三份 README 目录树、`docs/开发指南.md`、`docs/决策记录.md` 与校验脚本。
+- 统一 `NovumVolume`、`OrdiNotarum`、`RationisVolume` 的写入、备份与分块规范：新增内部共享模块 `shared/fileops/fileops.md`、`backup.md` 与 `divide&conquer.md`（不含 `SKILL.md`，不面向用户单独调用）；已有文件一律覆盖写入、不另存副本，仅 `RationisVolume` 的 `compress`、`squeeze` 保留备份；分块改为 LLM 按约 6000 至 7000 字/词估算并按章节边界切分，不使用脚本，只由 `wash`、`standardize`、`enrich`、`readable` 调用；删除 `NovumVolume` 的 depict 备份并将配置初始化改为覆盖写入；同步更新三个技能文档、`docs/接口配置.md`、三份 README 目录树与校验脚本。
+- 新增内部共享规范 `shared/twophase/twophase.md`（不含 `SKILL.md`，不面向用户单独调用），将 `RationisVolume` 的 `compress`、`squeeze`、`readable`、`NovumVolume` 的去重 `add`、`TexturaNexus` 的 `structure` 与 `organize` 共有的“先汇报方案、确认后执行”两阶段逻辑抽为通用规范；各模块保留自身方案字段、保护清单、执行与校验规则并改为引用共享规范，`structure` 的阶段一新建文件夹保留为声明例外；同步更新三个技能文档、三份 README 目录树、`docs/开发指南.md`、`docs/决策记录.md` 与校验脚本。
 
 ## [1.3.0] - 2026-12-14
 
 ### Added
 
-- RationisVolume 新增逻辑线模块（`logic`，`references/flat/rationisvolume-logic.md`）：读取一篇或多篇笔记，按需使用 MachinaNotarum 的 `compiled/` 与 `clusters/` 产物，整理有原文依据的主线与分支；定位逻辑断裂并说明需要补充的内容，不替原文补写答案；检查二级至四级标题的讲解顺序并给出建议顺序与理由；生成少量回忆提示。可视化优先调用 `ars-graphica`，不可用时使用其他能绘制静态节点连线的技能，均不可用时静默跳过。产出独立逻辑线文档，不修改输入笔记。SKILL.md 的模块清单、选择判据、关键约束与分工，`readable` 的不适用项，`machinanotarum` 的交接说明，`plugin.json`、三份 README、两张总览 SVG、ROADMAP 与决策记录同步更新。
+- RationisVolume 新增逻辑线模块（`logic`，`references/flat/RationisVolume-logic.md`）：读取一篇或多篇笔记，按需使用 MachinaNotarum 的 `compiled/` 与 `clusters/` 产物，整理有原文依据的主线与分支；定位逻辑断裂并说明需要补充的内容，不替原文补写答案；检查二级至四级标题的讲解顺序并给出建议顺序与理由；生成少量回忆提示。可视化优先调用 `ars-graphica`，不可用时使用其他能绘制静态节点连线的技能，均不可用时静默跳过。产出独立逻辑线文档，不修改输入笔记。SKILL.md 的模块清单、选择判据、关键约束与分工，`readable` 的不适用项，`MachinaNotarum` 的交接说明，`plugin.json`、三份 README、两张总览 SVG、ROADMAP 与决策记录同步更新。
 
 ### Removed
 
-- RationisVolume 删除逻辑调整模块（`cohere`）及其 `references/up/rationisvolume-cohere.md`，SKILL.md 的模块清单、选择判据、关键约束与分工引用同步移除；`readable` 与 `novumvolume` 中指向 `cohere` 的引用同步改写，`plugin.json` 描述与关键词、三份 README 的技能描述与目录树、中英文总览 SVG 与 `docs/ROADMAP.md` 同步更新。
-- RationisVolume 删除逻辑线模块（`thread`，`references/flat/rationisvolume-thread.md`），SKILL.md 的模块清单、选择判据、关键约束与分工、`cohere` 与 `readable` 的不适用清单同步移除该模块引用。
+- RationisVolume 删除逻辑调整模块（`cohere`）及其 `references/up/RationisVolume-cohere.md`，SKILL.md 的模块清单、选择判据、关键约束与分工引用同步移除；`readable` 与 `NovumVolume` 中指向 `cohere` 的引用同步改写，`plugin.json` 描述与关键词、三份 README 的技能描述与目录树、中英文总览 SVG 与 `docs/ROADMAP.md` 同步更新。
+- RationisVolume 删除逻辑线模块（`thread`，`references/flat/RationisVolume-thread.md`），SKILL.md 的模块清单、选择判据、关键约束与分工、`cohere` 与 `readable` 的不适用清单同步移除该模块引用。
 
 ### Changed
 
@@ -59,8 +71,8 @@
 
 ### Added
 
-- RationisVolume 新增排版重构模块（`readable`，`references/rationisvolume-readable.md`）：承接原 `local/readable.md` 的版面可读性规范，拆文字墙、列表化、嵌套缩进、克制使用表格与条首加粗；无损，不删信息，不动标题层级与章节顺序；补规模判定与切窗、强制两阶段、覆盖前备份与 filefollow 联动。
-- RationisVolume 新增逻辑调整模块（`cohere`，`references/rationisvolume-cohere.md`）：移植原 `local/novacodium/references/novacodium-cohere.md` 的笔记逻辑调整规范，保留七类逻辑断裂、四类段落级问题、三级定位、200 行切窗与子智能体降级流程，新增强制两阶段、覆盖前备份与 filefollow 联动；新增内容沿用淡粉色 `<mark>`，删除逐条汇报。
+- RationisVolume 新增排版重构模块（`readable`，`references/RationisVolume-readable.md`）：承接原 `local/readable.md` 的版面可读性规范，拆文字墙、列表化、嵌套缩进、克制使用表格与条首加粗；无损，不删信息，不动标题层级与章节顺序；补规模判定与切窗、强制两阶段、覆盖前备份与 filefollow 联动。
+- RationisVolume 新增逻辑调整模块（`cohere`，`references/RationisVolume-cohere.md`）：移植原 `local/novacodium/references/novacodium-cohere.md` 的笔记逻辑调整规范，保留七类逻辑断裂、四类段落级问题、三级定位、200 行切窗与子智能体降级流程，新增强制两阶段、覆盖前备份与 filefollow 联动；新增内容沿用淡粉色 `<mark>`，删除逐条汇报。
 - `docs/开发指南.md` 作为本地维护文档保留：仓库结构与跟踪方式、SKILL.md 与 reference 骨架、命名约定、改动后的同步清单、发版步骤、校验脚本、脚本与测试位置、子模块更新流程与禁忌；该文件由 `.gitignore` 排除，不随插件分发。
 - 新增 `scripts/check_release.py`：只读、仅标准库的发版前一致性校验，覆盖 `plugin.json` 版本、三份 README 版本徽章、CHANGELOG 版本段、reference 双向引用与命名、总览 SVG 的模块登记、SKILL.md 的 `name` 与目录名、文档中的本机绝对路径；存在 ERROR 时退出码为 1。
 - 新增 `docs/接口配置.md`：合并原 atomize、depict、MinerU 三份接口教程，路径统一改占位符，删除个人课程路径，并补 cluster 配置的指引。
@@ -70,11 +82,11 @@
 
 - 插件版本升至 1.0.0，三份 README 的版本徽章、技能描述与目录树同步更新，`plugin.json` 的描述与关键词同步。
 - RationisVolume 定位改写为五个模块：`compress` 与 `squeeze` 有损删减，`readable` 无损排版，`cohere` 允许改写调序与新增承接且删除须逐条汇报，`thread` 无损只产出新文档；模块选择判据、关键约束与技能分工同步补充。
-- NovumVolume 的高亮约定改为淡粉色 `lightpink` 由 `enrich` 与 `rationisvolume-cohere` 共用，浅绿 `#e6f4ea` 仍只属于 `depict`；分工段补充 `cohere` 与 `enrich` 的边界。
+- NovumVolume 的高亮约定改为淡粉色 `lightpink` 由 `enrich` 与 `RationisVolume-cohere` 共用，浅绿 `#e6f4ea` 仍只属于 `depict`；分工段补充 `cohere` 与 `enrich` 的边界。
 - 中英文总览图登记 `readable` 与 `cohere` 模块。
 - 删除 `docs/atomize-接口配置教程.md`、`docs/depict-接口配置教程.md`、`docs/mineru-接口配置教程.md`，内容并入 `docs/接口配置.md`。
 - `docs/项目思想.md` 去掉「临时」标题并保留入库，三份 README 增加主旨与维护文档的指向。
-- `docs/ROADMAP.md` 补当前状态与待办，含 texturanexus 名称不一致与子模块教程指针两处遗留。
+- `docs/ROADMAP.md` 补当前状态与待办，含 TexturaNexus 名称不一致与子模块教程指针两处遗留。
 - 根 `AGENTS.md` 扩展 Git 约束、改动后的同步清单、禁止事项与写作约束，并从 `.gitignore` 移出纳入版本控制。
 
 ## [0.4.0] - 2026-12-12
@@ -82,8 +94,8 @@
 ### Added
 
 - MachinaNotarum 新增阶段 3 聚类（`scripts/cluster_atoms.py`）：只读消费 atomize 账本与 `chunks.jsonl`，先按归一化精确归并，再用字符 n-gram 相似度筛候选对，调用接口判定同义写法，并查集合并后调用接口做主题分簇与命名；产物为 `clusters/terms.md`、`clusters/clusters.md`、`clusters/cluster_map.jsonl`，账本为 `cluster/cluster_cache.jsonl`，报告为 `cluster/cluster-report.txt`。
-- 新增 `assets/cluster.example.toml` 与 `references/machinanotarum-cluster.md`，登记聚类的输入输出契约、候选对规则、两类判定的 Schema、账本语义与自检项。
-- RationisVolume 新增逻辑线模块（`thread`，`references/rationisvolume-thread.md`）：消费 machinanotarum 的聚类产物与讲义原文，按课程级骨架与讲内逻辑线两级处理，产出单份 `{课程名}-逻辑主线.md`，进度写 `<run>/logic/progress.md`。
+- 新增 `assets/cluster.example.toml` 与 `references/MachinaNotarum-cluster.md`，登记聚类的输入输出契约、候选对规则、两类判定的 Schema、账本语义与自检项。
+- RationisVolume 新增逻辑线模块（`thread`，`references/RationisVolume-thread.md`）：消费 MachinaNotarum 的聚类产物与讲义原文，按课程级骨架与讲内逻辑线两级处理，产出单份 `{课程名}-逻辑主线.md`，进度写 `<run>/logic/progress.md`。
 
 ### Changed
 
@@ -126,8 +138,8 @@
 
 ### Added
 
-- 新增 RationisVolume 技能（`skills/rationisvolume`），定位为以人类可读性为中心的笔记压缩，入口登记两个模块：精巧压缩（`compress`，`references/rationisvolume-compress.md`）与机械压缩（`squeeze`，`references/rationisvolume-squeeze.md`）。
-- `compress` 承接原 `local/compress.md` 规范并补齐缺失细节：`##` 不超过 4 个、每个 `##` 下 `###` 不超过 6 个、四条剪枝判据、保护清单、强制两步法；默认覆盖原文件，覆盖前备份到 `ai/rationisvolume/backup/`，校验失败时用备份还原。
+- 新增 RationisVolume 技能（`skills/RationisVolume`），定位为以人类可读性为中心的笔记压缩，入口登记两个模块：精巧压缩（`compress`，`references/RationisVolume-compress.md`）与机械压缩（`squeeze`，`references/RationisVolume-squeeze.md`）。
+- `compress` 承接原 `local/compress.md` 规范并补齐缺失细节：`##` 不超过 4 个、每个 `##` 下 `###` 不超过 6 个、四条剪枝判据、保护清单、强制两步法；默认覆盖原文件，覆盖前备份到 `ai/RationisVolume/backup/`，校验失败时用备份还原。
 - `squeeze` 承接原 `/NotePress` 规范：保留适用范围硬约束、三档压缩强度与两阶段流程，输出方式改为默认覆盖原文件，副本模式输出 `-压缩版.md`。
 
 ### Changed
@@ -139,8 +151,8 @@
 
 ### Removed
 
-- 删除 `commands/NotePress.md`，其规范迁入 `references/rationisvolume-squeeze.md`，不保留命令转发入口。
-- 删除 `local/compress.md`，其规范迁入 `references/rationisvolume-compress.md`。
+- 删除 `commands/NotePress.md`，其规范迁入 `references/RationisVolume-squeeze.md`，不保留命令转发入口。
+- 删除 `local/compress.md`，其规范迁入 `references/RationisVolume-compress.md`。
 
 ## [0.2.2] - 2026-12-11
 
@@ -163,19 +175,19 @@
 
 ### Added
 
-- 新增 NovumVolume 技能（`skills/novumvolume`），承接向已有笔记框架、雏形中增补内容的职责：`add` 负责把子笔记归入母笔记，`depict` 负责批量生成图片描述并写回。
-- 新增笔记补充完善（enrich）至 NovumVolume，规范文件为 `references/novumvolume-enrich.md`：识别略写、缩写、一笔带过的内容与残缺公式，联网检索后补充并用淡粉色 `<mark>` 高亮，原有内容零改动；SKILL.md 入口、插件描述、三份 README 与总览图同步登记。
+- 新增 NovumVolume 技能（`skills/NovumVolume`），承接向已有笔记框架、雏形中增补内容的职责：`add` 负责把子笔记归入母笔记，`depict` 负责批量生成图片描述并写回。
+- 新增笔记补充完善（enrich）至 NovumVolume，规范文件为 `references/NovumVolume-enrich.md`：识别略写、缩写、一笔带过的内容与残缺公式，联网检索后补充并用淡粉色 `<mark>` 高亮，原有内容零改动；SKILL.md 入口、插件描述、三份 README 与总览图同步登记。
 
 ### Changed
 
 - 插件版本升至 0.2.0，三份 README 的版本徽章同步更新。
-- OrdiNotarum 的 `add` 与 `caption` 迁出，模块由六个调整为四个；`caption` 更名为 `depict`，默认配置改为 `ai/novumvolume/depict.toml`，账本与报告改为 `depict_cache.jsonl` 与 `depict-report.txt`。
+- OrdiNotarum 的 `add` 与 `caption` 迁出，模块由六个调整为四个；`caption` 更名为 `depict`，默认配置改为 `ai/NovumVolume/depict.toml`，账本与报告改为 `depict_cache.jsonl` 与 `depict-report.txt`。
 - 插件描述、三份 README、总览图与接口教程同步为四个技能，并更新 NovumVolume 的依赖说明。
-- 原 `caption` 本地测试迁至根目录 `local/tests/novumvolume/depict`，仓库内 `caption.toml` 统一更名为 `depict.toml`。
+- 原 `caption` 本地测试迁至根目录 `local/tests/NovumVolume/depict`，仓库内 `caption.toml` 统一更名为 `depict.toml`。
 
 ### Removed
 
-- 删除 OrdiNotarum 中 `caption_images.py`、`caption.example.toml`、`ordinotarum-add.md` 与 `ordinotarum-caption.md`，不保留旧命令转发入口。
+- 删除 OrdiNotarum 中 `caption_images.py`、`caption.example.toml`、`OrdiNotarum-add.md` 与 `OrdiNotarum-caption.md`，不保留旧命令转发入口。
 - 新 `depict` 不读取旧 `caption` 配置或旧账本；已有笔记重新运行前需确认是否接受重新生成图片描述。
 
 ## [0.1.5] - 2026-12-11
@@ -183,7 +195,7 @@
 ### Changed
 
 - 插件版本升至 0.1.5，三份 README 的版本徽章同步更新。
-- OrdiNotarum 子模块统一本地提取与 MinerU 的图片落盘规则：新增 `scripts/img_assets.py` 按笔记序号编号、去重并写入 `assets/`；移除专用 HTML 清洗脚本 `wash_html.py`，HTML 仅做逐页提取，整理与核对交由 `ordinotarum-wash`。
+- OrdiNotarum 子模块统一本地提取与 MinerU 的图片落盘规则：新增 `scripts/img_assets.py` 按笔记序号编号、去重并写入 `assets/`；移除专用 HTML 清洗脚本 `wash_html.py`，HTML 仅做逐页提取，整理与核对交由 `OrdiNotarum-wash`。
 - 中英文总览图与 MinerU 接口教程同步改为提取稿加 `assets/` 的产物表述。
 
 ## [0.1.3] - 2026-12-11
@@ -191,7 +203,7 @@
 ### Changed
 
 - TexturaNexus 结束 Git 子模块身份，改为由父仓库直接跟踪；`.gitmodules` 仅保留 OrdiNotarum 一段，克隆与发布不再需要初始化第二个子模块。
-- 删除 `skills/texturanexus/README.md` 与 `skills/texturanexus/.gitignore`：功能说明由该技能的 `SKILL.md` 与 `references/` 承载，忽略规则并入根 `.gitignore`（按技能锚定 `local/`、`.screenshots/` 与历史安装包暂存目录），打包产物段落新增 `*.zip`。
+- 删除 `skills/TexturaNexus/README.md` 与 `skills/TexturaNexus/.gitignore`：功能说明由该技能的 `SKILL.md` 与 `references/` 承载，忽略规则并入根 `.gitignore`（按技能锚定 `local/`、`.screenshots/` 与历史安装包暂存目录），打包产物段落新增 `*.zip`。
 - 插件版本升至 0.1.3，三份 README 的简介、目录树注释与子模块更新说明同步修订，版本徽章同步更新。
 
 ## [0.1.2] - 2026-12-09
@@ -217,30 +229,30 @@
 ### Added
 
 - 新增斜杠命令 `commands/NotePress.md`，由 TexturaNexus 的 compress 功能迁出，完整规范内联，行为与原技能功能一致。
-- 新增根目录 `docs/`，收纳 `atomize-接口配置教程.md` 与 `mineru-接口配置教程.md`，原 `skills/machinanotarum/docs/` 不再保留。
+- 新增根目录 `docs/`，收纳 `atomize-接口配置教程.md` 与 `mineru-接口配置教程.md`，原 `skills/MachinaNotarum/docs/` 不再保留。
 
 ### Changed
 
-- 更新 TexturaNexus 子模块至 0.8.0：移除 compress 功能及 `references/texturanexus-compress.md`，功能重排为 structure、organize、filefollow、imgformat；imgformat 的显示宽度改由 `scripts/img_size.py` 读取图片像素尺寸计算（小图不放大、上限 800px、长图受高度约束、解析失败回退 400px），不再固定 400px；filefollow 中压缩版联动规则改为通用的新建 Markdown 记录规则。
+- 更新 TexturaNexus 子模块至 0.8.0：移除 compress 功能及 `references/TexturaNexus-compress.md`，功能重排为 structure、organize、filefollow、imgformat；imgformat 的显示宽度改由 `scripts/img_size.py` 读取图片像素尺寸计算（小图不放大、上限 800px、长图受高度约束、解析失败回退 400px），不再固定 400px；filefollow 中压缩版联动规则改为通用的新建 Markdown 记录规则。
 - 更新 OrdiNotarum 子模块：MinerU 提取默认把结果包中正文引用的图片落盘到 `assets` 并改写引用，`--no-images` 关闭；图片配文写回默认用浅绿 `<mark>` 高亮，公式定界统一为 `$...$`。
 - MachinaNotarum 报告按本轮成功块统计块均原子数；校验比对符号时忽略 `$`，兼容 `T$^{14}$` 一类写法。
 - 插件描述与双语 README 不再包含压缩功能表述，目录树补入 `commands/` 与根目录 `docs/` 并新增命令说明，版本升至 0.0.8。
 
 ### Removed
 
-- TexturaNexus 的 `references/texturanexus-compress.md` 已迁移为 `/NotePress` 命令，不再作为技能功能保留。
+- TexturaNexus 的 `references/TexturaNexus-compress.md` 已迁移为 `/NotePress` 命令，不再作为技能功能保留。
 
 ## [0.0.7] - 2026-12-08
 
 ### Added
 
-- 新增 MachinaNotarum 技能（`skills/machinanotarum`），由本地 machina 原子化流水线复制纳入，直接置于本仓库（非子模块）：结构感知切块、并发原子化、机械原文校验与定向重抽。
+- 新增 MachinaNotarum 技能（`skills/MachinaNotarum`），由本地 machina 原子化流水线复制纳入，直接置于本仓库（非子模块）：结构感知切块、并发原子化、机械原文校验与定向重抽。
 
 ### Changed
 
-- 技能内所有 machina 名称统一为 machinanotarum；接口教程中的旧工作区绝对路径迁移至本项目路径（脚本指向 `skills/machinanotarum/scripts/`，运行目录示例指向 `local/syntacis/`）。
+- 技能内所有 machina 名称统一为 MachinaNotarum；接口教程中的旧工作区绝对路径迁移至本项目路径（脚本指向 `skills/MachinaNotarum/scripts/`，运行目录示例指向 `local/syntacis/`）。
 - 插件描述、双语 README 与技能数量同步为三个技能，版本升至 0.0.7。
-- `.gitignore` 技能目录策略注释更新：子模块与直接跟踪目录并存；`skills/machinanotarum/tests` 不入库。
+- `.gitignore` 技能目录策略注释更新：子模块与直接跟踪目录并存；`skills/MachinaNotarum/tests` 不入库。
 
 ## [0.0.6] - 2026-12-08
 
@@ -271,7 +283,7 @@
 ### Removed
 
 - `commands/ParaSmooth.md` 与 `commands/EnrichEnhancer.md` 已整合为 NovaCodium 的逻辑调整功能（cohere），不再作为独立命令保留。
-- OrdiNotarum 移除 `references/ordinotarum-enrich.md` 与对应的技能入口、功能表与工作流节点。
+- OrdiNotarum 移除 `references/OrdiNotarum-enrich.md` 与对应的技能入口、功能表与工作流节点。
 
 ## [0.0.4] - 2026-12-07
 
@@ -295,7 +307,7 @@
 
 ### Removed
 
-- 移除 TexturaNexus 的内容去重（prune）功能，删除 `references/texturanexus-prune.md`，并清理技能入口、约束、功能表与交叉引用。
+- 移除 TexturaNexus 的内容去重（prune）功能，删除 `references/TexturaNexus-prune.md`，并清理技能入口、约束、功能表与交叉引用。
 - 插件描述与技能清单不再包含去重相关表述。
 
 ## [0.0.2] - 2026-12-07
@@ -303,7 +315,7 @@
 ### Added
 
 - 纳入笔记处理命令定义（`commands/`）。
-- 以 Git 子模块方式纳入 TexturaNexus 技能（`skills/texturanexus`），保留其独立仓库与完整历史。
+- 以 Git 子模块方式纳入 TexturaNexus 技能（`skills/TexturaNexus`），保留其独立仓库与完整历史。
 - 更新插件描述、技能清单、目录结构与子模块更新说明。
 
 ## [0.0.1] - 2026-12-07
@@ -311,4 +323,4 @@
 ### Added
 
 - 新建 Syntacis 插件骨架，采用 Agent Plugins 1.0 布局。
-- 以 Git 子模块方式纳入 OrdiNotarum 技能（`skills/ordinotarum`），保留其独立仓库与完整历史。
+- 以 Git 子模块方式纳入 OrdiNotarum 技能（`skills/OrdiNotarum`），保留其独立仓库与完整历史。

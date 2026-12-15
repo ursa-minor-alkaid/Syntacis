@@ -1,6 +1,6 @@
 # 内部 divide&conquer 分块处理规范
 
-内部共享规范，非技能，不面向用户单独调用。仅 `ordinotarum-wash`、`ordinotarum-standardize`、`novumvolume-enrich`、`rationisvolume-readable` 四个模块读取并执行分块处理。其他模块一概不调用分块处理逻辑，也不得引用本文件。
+内部共享规范，非技能，不面向用户单独调用。仅 `OrdiNotarum-wash`、`OrdiNotarum-standardize`、`NovumVolume-enrich`、`RationisVolume-readable` 四个模块读取并执行分块处理。其他模块一概不调用分块处理逻辑，也不得引用本文件。
 
 ## 规模判定
 

@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-3fb950">
+  <img alt="version 2.1.0" src="https://img.shields.io/badge/version-2.1.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -10,9 +10,9 @@
 
 Extension de notes et d'organisation de structure de projet, construite autour de la disposition Agent Plugins 1.0. Elle réunit cinq compétences : OrdiNotarum en tant que sous-module Git, conservant son propre dépôt et son historique complet, tandis que NovumVolume, TexturaNexus, MachinaNotarum et RationisVolume sont suivies directement dans ce dépôt.
 
-<p align="center"><img src="assets/syntacis-overview-en.svg" alt="Syntacis at a Glance: Skills, Modules, Commands and Data Flow" width="960"></p>
+<p align="center"><img src="assets/syntacis-overview-en.svg" alt="Syntacis at a Glance: Skills, Modules and Commands" width="960"></p>
 
-Intention du projet et notes de maintenance (en chinois) : [项目思想](项目思想.md) · [开发指南](开发指南.md) · [接口配置](接口配置.md) · [决策记录](决策记录.md)
+Intention du projet et notes de maintenance (en chinois) : [项目思想](项目思想.md) · [开发指南](开发指南.md) · [接口配置](接口配置.md)
 
 ## Composants
 
@@ -20,11 +20,11 @@ Intention du projet et notes de maintenance (en chinois) : [项目思想](项目
 
 | Compétence | Rôle | Point d'entrée |
 |---|---|---|
-| OrdiNotarum | Organisation générale des notes : extraction, débruitage, normalisation, export | `skills/ordinotarum/SKILL.md` |
-| NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, complétion des contenus abrégés par recherche web | `skills/novumvolume/SKILL.md` |
-| TexturaNexus | Structure de projet : vérification de la structure PARA, regroupement par similarité, mise en forme des références d'images, suivi de fichiers | `skills/texturanexus/SKILL.md` |
-| MachinaNotarum | Atomisation et regroupement de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, fusion des synonymes entre séances, regroupement thématique, autocontrôles locaux | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | Travail axé sur la lisibilité et la compréhension : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, compression sémantique par paliers pour les longs Markdown générés par IA, restructuration de mise en page sans perte, et fils logiques étayés par les notes avec repérage des ruptures, ordre d'explication conseillé et schéma de nœuds facultatif | `skills/rationisvolume/SKILL.md` |
+| OrdiNotarum | Organisation générale des notes : extraction, débruitage, normalisation, export | `skills/OrdiNotarum/SKILL.md` |
+| NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, complétion des contenus abrégés par recherche web | `skills/NovumVolume/SKILL.md` |
+| TexturaNexus | Structure de projet : vérification de la structure PARA, regroupement par similarité, mise en forme des références d'images, suivi de fichiers | `skills/TexturaNexus/SKILL.md` |
+| MachinaNotarum | Atomisation et regroupement de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, fusion des synonymes entre séances, regroupement thématique, autocontrôles locaux | `skills/MachinaNotarum/SKILL.md` |
+| RationisVolume | Travail axé sur la lisibilité et la compréhension : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, compression sémantique par paliers pour les longs Markdown générés par IA, restructuration de mise en page sans perte, et fils logiques étayés par les notes avec repérage des ruptures, ordre d'explication conseillé et schéma de nœuds facultatif | `skills/RationisVolume/SKILL.md` |
 
 ### Commandes
 
@@ -32,6 +32,12 @@ Intention du projet et notes de maintenance (en chinois) : [项目思想](项目
 |---|---|---|
 | `/NoteTrans` | Traduire une note sur place et annoter les noms propres | `commands/NoteTrans.md` |
 | `/NoteWritten` | Réécrire une note dans une langue écrite et concise, sans modifier le contenu | `commands/NoteWritten.md` |
+
+## Flux de travail
+
+<p align="center"><img src="assets/syntacis-workflow-en.svg" alt="Schéma du flux de travail Syntacis en trois phases : compétences, modules, commandes slash et relecture humaine" width="960"></p>
+
+Cinq compétences, deux commandes slash et la relecture humaine coopèrent sur trois phases : la phase 1 prétraite les dossiers, les images et le pipeline de texte ; la phase 2 enrichit le contenu, fusionne et élague, puis améliore la lisibilité ; la phase 3 agrège `compiled` et `clusters` dans `machina`, ajoute une référence logique fournie par `logic`, puis transmet le résultat de lisibilité et la référence logique à la relecture humaine. `written`, `squeeze` et `enrich` sont des nœuds facultatifs en pointillés, à inclure ou à omettre.
 
 ## Arborescence
 
@@ -42,32 +48,35 @@ Syntacis/
 ├── AGENTS.md                # contraintes de collaboration
 ├── commands/                # commandes slash
 ├── skills/
-│   ├── ordinotarum/          # sous-module Git
+│   ├── OrdiNotarum/          # sous-module Git
 │   │   ├── SKILL.md
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── local/            # ignoré
-│   ├── novumvolume/          # suivi directement
+│   ├── NovumVolume/          # suivi directement
 │   │   ├── SKILL.md
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── assets/
-│   ├── texturanexus/         # suivi directement
+│   ├── TexturaNexus/         # suivi directement
 │   │   ├── SKILL.md
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── local/            # ignoré
-│   ├── machinanotarum/       # suivi directement
+│   ├── MachinaNotarum/       # suivi directement
 │   │   ├── SKILL.md
 │   │   ├── scripts/          # chunk_notes.py · atomize.py · cluster_atoms.py
-│   │   ├── references/       # machinanotarum-atomize.md · machinanotarum-cluster.md
+│   │   ├── references/       # MachinaNotarum-atomize.md · MachinaNotarum-cluster.md
 │   │   └── assets/           # chunk.example.toml · atomize.example.toml · cluster.example.toml
-│   └── rationisvolume/       # suivi directement
+│   └── RationisVolume/       # suivi directement
 │       ├── SKILL.md
 │       └── references/
-│           ├── down/         # rationisvolume-compress.md · rationisvolume-squeeze.md
-│           └── flat/         # rationisvolume-readable.md · rationisvolume-logic.md
+│           ├── down/         # RationisVolume-compress.md · RationisVolume-squeeze.md
+│           └── flat/         # RationisVolume-readable.md · RationisVolume-logic.md
 ├── shared/                   # spécifications internes partagées (non-skill, non appelable seul)
+│   ├── overview/
+│   │   ├── overview.md       # idée directrice, flux de travail et présentation rapide pour l'IA
+│   │   └── syntacis-workflow.svg # schéma de synthèse du flux de travail en trois phases
 │   ├── fileops/
 │   │   ├── fileops.md        # règles de création et d'écrasement
 │   │   ├── backup.md         # sauvegarde/restauration (squeeze, compress uniquement)
@@ -82,7 +91,6 @@ Syntacis/
 │   ├── 项目思想.md
 │   ├── 接口配置.md
 │   ├── 开发指南.md
-│   ├── 决策记录.md
 │   └── assets/              # figures du README
 ├── README.md
 └── .gitignore
@@ -93,7 +101,7 @@ Syntacis/
 - Clonage avec les sous-modules : `git clone --recurse-submodules https://github.com/ursa-minor-alkaid/Syntacis.git`
 - Dépôt déjà cloné : `git submodule update --init --recursive`
 - Chargement par le client : lire `plugin.json` à la racine, parcourir les sous-répertoires directs de `skills/` et traiter tout répertoire contenant `SKILL.md` comme une compétence.
-- Mise à jour du sous-module : valider et pousser dans `skills/ordinotarum`, puis exécuter `git add skills/ordinotarum` dans ce dépôt et valider le gitlink mis à jour ; `skills/novumvolume`, `skills/texturanexus`, `skills/machinanotarum` et `skills/rationisvolume` sont modifiées et validées directement dans ce dépôt.
+- Mise à jour du sous-module : valider et pousser dans `skills/OrdiNotarum`, puis exécuter `git add skills/OrdiNotarum` dans ce dépôt et valider le gitlink mis à jour ; `skills/NovumVolume`, `skills/TexturaNexus`, `skills/MachinaNotarum` et `skills/RationisVolume` sont modifiées et validées directement dans ce dépôt.
 - Distribution : les archives source générées par GitHub n'incluent pas le contenu des sous-modules. Les paquets de version doivent être construits depuis une copie de travail dont les sous-modules sont initialisés ; le paquet conserve la disposition Agent Plugins 1.0 à la racine de l'archive et ajoute les manifestes clients pour Claude Code, Qoder, Cursor, Codex/ChatGPT, Antigravity et CodeBuddy.
 
 ## Dépendances
