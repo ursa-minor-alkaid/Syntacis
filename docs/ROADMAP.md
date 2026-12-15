@@ -2,9 +2,10 @@
 
 ## 当前状态
 
-- 版本 1.1.1，五个技能与两个斜杠命令已入库；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 由父仓库直接跟踪
-- 课程笔记聚类与逻辑线已落地：MachinaNotarum 阶段 3 与 RationisVolume 的 `thread` 模块
-- 版面排版重构（`readable`）与单篇笔记逻辑调整（`cohere`）已落地
+- 版本 1.3.0，五个技能与两个斜杠命令已入库；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 由父仓库直接跟踪
+- 课程笔记聚类已落地：MachinaNotarum 阶段 3
+- 版面排版重构（`readable`）已落地
+- 逻辑线模块（`logic`）已落地：整理有依据的主线与分支，定位逻辑断裂与待补内容，给出讲解顺序建议，并在可视化技能可用时生成节点图
 - 文档体系（接口配置、项目思想）与本地维护文档（开发指南、决策记录）已就位
 
 ## 待办

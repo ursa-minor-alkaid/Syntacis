@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 1.1.1" src="https://img.shields.io/badge/version-1.1.1-3fb950">
+  <img alt="version 1.3.0" src="https://img.shields.io/badge/version-1.3.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -24,7 +24,7 @@ Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思
 | NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, and fill in abbreviated or under-explained content by web search | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | Course-note atomization and clustering: structure-aware chunking, concurrent core-entity extraction, per-lecture Markdown entity lists, cross-lecture synonym merging, topic clustering, and local self-checks | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | Readability-focused note work: structural rewrite, detail pruning and filler removal for human notes, tiered semantic compression for large AI-generated Markdown, course logic threads that only produce a new document, lossless layout restructuring, and in-note logic repair with highlighted additions | `skills/rationisvolume/SKILL.md` |
+| RationisVolume | Readability and comprehension work: structural rewrite, detail pruning and filler removal for human notes, tiered semantic compression for large AI-generated Markdown, lossless layout restructuring, and evidence-based logic threads that locate logical gaps, suggest an explanation order, and optionally draw a node diagram | `skills/rationisvolume/SKILL.md` |
 
 ### Commands
 
@@ -66,8 +66,7 @@ Syntacis/
 │       ├── SKILL.md
 │       └── references/
 │           ├── down/         # rationisvolume-compress.md · rationisvolume-squeeze.md
-│           ├── flat/         # rationisvolume-readable.md · rationisvolume-thread.md
-│           └── up/           # rationisvolume-cohere.md
+│           └── flat/         # rationisvolume-readable.md · rationisvolume-logic.md
 ├── docs/                     # docs: translations, changelog, roadmap, guides, figures
 │   ├── README.zh-CN.md
 │   ├── README.fr.md

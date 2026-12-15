@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 1.1.1" src="https://img.shields.io/badge/version-1.1.1-3fb950">
+  <img alt="version 1.3.0" src="https://img.shields.io/badge/version-1.3.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -24,7 +24,7 @@ Intention du projet et notes de maintenance (en chinois) : [项目思想](项目
 | NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, complétion des contenus abrégés par recherche web | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | Structure de projet : vérification de la structure PARA, regroupement par similarité, mise en forme des références d'images, suivi de fichiers | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | Atomisation et regroupement de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, fusion des synonymes entre séances, regroupement thématique, autocontrôles locaux | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | Travail axé sur la lisibilité : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, compression sémantique par paliers pour les longs Markdown générés par IA, fils logiques de cours qui ne produisent qu'un nouveau document, restructuration de mise en page sans perte, et réparation de la logique interne d'une note avec ajouts surlignés | `skills/rationisvolume/SKILL.md` |
+| RationisVolume | Travail axé sur la lisibilité et la compréhension : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, compression sémantique par paliers pour les longs Markdown générés par IA, restructuration de mise en page sans perte, et fils logiques étayés par les notes avec repérage des ruptures, ordre d'explication conseillé et schéma de nœuds facultatif | `skills/rationisvolume/SKILL.md` |
 
 ### Commandes
 
@@ -66,8 +66,7 @@ Syntacis/
 │       ├── SKILL.md
 │       └── references/
 │           ├── down/         # rationisvolume-compress.md · rationisvolume-squeeze.md
-│           ├── flat/         # rationisvolume-readable.md · rationisvolume-thread.md
-│           └── up/           # rationisvolume-cohere.md
+│           └── flat/         # rationisvolume-readable.md · rationisvolume-logic.md
 ├── docs/                    # documentation : traductions, journal, feuille de route, guides, figures
 │   ├── README.zh-CN.md
 │   ├── README.fr.md

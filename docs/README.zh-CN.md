@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 1.1.1" src="https://img.shields.io/badge/version-1.1.1-3fb950">
+  <img alt="version 1.3.0" src="https://img.shields.io/badge/version-1.3.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -24,7 +24,7 @@
 | NovumVolume | 已有笔记增补：把子笔记合并进母笔记，为图片批量生成描述，联网补充完善略写内容 | `skills/novumvolume/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、图片引用格式化、文件追踪 | `skills/texturanexus/SKILL.md` |
 | MachinaNotarum | 课程笔记原子化与聚类：结构感知切块、并发抽取核心实体、每讲一份 Markdown 实体清单、跨讲同义归并、主题分簇、本地自检 | `skills/machinanotarum/SKILL.md` |
-| RationisVolume | 笔记可读性整理：重构人工笔记的标题骨架，按判据剪枝并清理无信息量空话，对 AI 生成的大量 Markdown 按档位做机械语义压缩，梳理课程逻辑主线并只产出新文档，无损重构版面形态，补齐单篇笔记的逻辑承接与铺垫 | `skills/rationisvolume/SKILL.md` |
+| RationisVolume | 笔记可读性整理与理解：重构人工笔记的标题骨架，按判据剪枝并清理无信息量空话，对 AI 生成的大量 Markdown 按档位做机械语义压缩，无损重构版面形态，从单篇或多篇笔记整理有依据的逻辑线、定位逻辑断裂与待补内容、给出讲解顺序建议，并可选生成逻辑节点图 | `skills/rationisvolume/SKILL.md` |
 
 ### 命令
 
@@ -66,8 +66,7 @@ Syntacis/
 │       ├── SKILL.md
 │       └── references/
 │           ├── down/         # rationisvolume-compress.md · rationisvolume-squeeze.md
-│           ├── flat/         # rationisvolume-readable.md · rationisvolume-thread.md
-│           └── up/           # rationisvolume-cohere.md
+│           └── flat/         # rationisvolume-readable.md · rationisvolume-logic.md
 ├── docs/                    # 文档：翻译版说明、更新日志、路线图、指南、配图
 │   ├── README.zh-CN.md
 │   ├── README.fr.md

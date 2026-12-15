@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.3.0] - 2026-12-14
+
+### Added
+
+- RationisVolume 新增逻辑线模块（`logic`，`references/flat/rationisvolume-logic.md`）：读取一篇或多篇笔记，按需使用 MachinaNotarum 的 `compiled/` 与 `clusters/` 产物，整理有原文依据的主线与分支；定位逻辑断裂并说明需要补充的内容，不替原文补写答案；检查二级至四级标题的讲解顺序并给出建议顺序与理由；生成少量回忆提示。可视化优先调用 `ars-graphica`，不可用时使用其他能绘制静态节点连线的技能，均不可用时静默跳过。产出独立逻辑线文档，不修改输入笔记。SKILL.md 的模块清单、选择判据、关键约束与分工，`readable` 的不适用项，`machinanotarum` 的交接说明，`plugin.json`、三份 README、两张总览 SVG、ROADMAP 与决策记录同步更新。
+
+### Removed
+
+- RationisVolume 删除逻辑调整模块（`cohere`）及其 `references/up/rationisvolume-cohere.md`，SKILL.md 的模块清单、选择判据、关键约束与分工引用同步移除；`readable` 与 `novumvolume` 中指向 `cohere` 的引用同步改写，`plugin.json` 描述与关键词、三份 README 的技能描述与目录树、中英文总览 SVG 与 `docs/ROADMAP.md` 同步更新。
+- RationisVolume 删除逻辑线模块（`thread`，`references/flat/rationisvolume-thread.md`），SKILL.md 的模块清单、选择判据、关键约束与分工、`cohere` 与 `readable` 的不适用清单同步移除该模块引用。
+
+### Changed
+
+- 插件版本升至 1.3.0，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
+- RationisVolume 当前模块为四个（`compress`、`squeeze`、`readable`、`logic`），`plugin.json` 描述、三份 README 的技能描述与目录树、中英文总览 SVG 与 `docs/ROADMAP.md` 同步更新。
+- RationisVolume 的 `readable` 移除 `<mark>` 的豁免与保护；允许图片重排，重排以图片紧下方 `<mark>` 图注的内容为准，图注包括所有颜色的 `<mark>` 且正文允许拆分、改写，图片与该图注需要移动时一起移动，无图注的图片不得重排；`SKILL.md` 的模块说明同步调整。
+- 排版重构（`readable`）补充视觉实字数口径与术语密集豁免登记、无现成父项时的中性分组与错层修正、双主体与纯分组父项的条首加粗规则、按有效正文量计算的新增表格动态配额，以及已排版良好 / 明显摘要的暂停询问边界；`SKILL.md` 的模块说明同步调整。
+
 ## [1.1.1] - 2026-12-14
 
 ### Changed
