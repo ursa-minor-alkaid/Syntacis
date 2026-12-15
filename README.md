@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 1.3.0" src="https://img.shields.io/badge/version-1.3.0-3fb950">
+  <img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -67,6 +67,13 @@ Syntacis/
 │       └── references/
 │           ├── down/         # rationisvolume-compress.md · rationisvolume-squeeze.md
 │           └── flat/         # rationisvolume-readable.md · rationisvolume-logic.md
+├── shared/                   # internal shared specs (not skills, not user-invocable)
+│   ├── fileops/
+│   │   ├── fileops.md        # new/overwrite rules
+│   │   ├── backup.md         # backup/restore (only squeeze, compress)
+│   │   └── divide&conquer.md # divide&conquer chunking (wash, standardize, enrich, readable)
+│   └── twophase/
+│       └── twophase.md       # report-then-execute flow (compress, squeeze, readable, dedupe add, structure, organize)
 ├── docs/                     # docs: translations, changelog, roadmap, guides, figures
 │   ├── README.zh-CN.md
 │   ├── README.fr.md
@@ -87,7 +94,7 @@ Syntacis/
 - Existing clone: `git submodule update --init --recursive`
 - Client loading: read `plugin.json` at the root, scan direct subdirectories of `skills/`, and treat every directory containing `SKILL.md` as a skill.
 - Updating the submodule: commit and push inside `skills/ordinotarum`, then run `git add skills/ordinotarum` in this repository and commit the updated gitlink. `skills/texturanexus`, `skills/novumvolume`, `skills/machinanotarum` and `skills/rationisvolume` are edited and committed directly in this repository.
-- Distribution: GitHub source archives do not include submodule contents. Build release packages from a worktree with initialized submodules.
+- Distribution: GitHub source archives do not include submodule contents. Build release packages from a worktree with initialized submodules; the archive keeps the Agent Plugins 1.0 layout at its root and adds client manifests for Claude Code, Qoder, Cursor, Codex/ChatGPT, Antigravity and CodeBuddy.
 
 ## Dependencies
 

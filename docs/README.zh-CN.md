@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 1.3.0" src="https://img.shields.io/badge/version-1.3.0-3fb950">
+  <img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -67,6 +67,13 @@ Syntacis/
 │       └── references/
 │           ├── down/         # rationisvolume-compress.md · rationisvolume-squeeze.md
 │           └── flat/         # rationisvolume-readable.md · rationisvolume-logic.md
+├── shared/                   # 内部共享规范（非技能，不可单独调用）
+│   ├── fileops/
+│   │   ├── fileops.md        # 新建与覆盖写入规则
+│   │   ├── backup.md         # 备份与还原（仅 squeeze、compress）
+│   │   └── divide&conquer.md # divide&conquer 分块处理（wash、standardize、enrich、readable）
+│   └── twophase/
+│       └── twophase.md       # 两阶段流程（compress、squeeze、readable、去重add、structure、organize）
 ├── docs/                    # 文档：翻译版说明、更新日志、路线图、指南、配图
 │   ├── README.zh-CN.md
 │   ├── README.fr.md
@@ -87,7 +94,7 @@ Syntacis/
 - 已克隆的父仓库：`git submodule update --init --recursive`
 - 客户端加载：读取根目录的 `plugin.json`，扫描 `skills/` 的直接子目录，把含 `SKILL.md` 的目录视为技能。
 - 更新子模块：在 `skills/ordinotarum` 内提交并推送后，回到本仓库执行 `git add skills/ordinotarum` 并提交，更新 gitlink；`skills/novumvolume`、`skills/texturanexus`、`skills/machinanotarum` 与 `skills/rationisvolume` 直接在本仓库内修改并提交。
-- 分发：GitHub 自动生成的源码归档不含子模块内容，发布包需在已初始化子模块的工作区中打包。
+- 分发：GitHub 自动生成的源码归档不含子模块内容，发布包需在已初始化子模块的工作区中打包；归档顶层保留 Agent Plugins 1.0 布局，并附带 Claude Code、Qoder、Cursor、Codex/ChatGPT、Antigravity 与 CodeBuddy 的客户端清单。
 
 ## 依赖
 

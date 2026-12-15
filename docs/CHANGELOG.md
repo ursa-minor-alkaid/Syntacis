@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.0] - 2026-12-15
+
+### Changed
+
+- 插件版本升至 2.0.0，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
+- 打包合并为单个多清单插件包：`local/exports/package.py` 在归档顶层保留 Agent Plugins 1.0 布局，并生成 Claude Code、Qoder、Cursor、CodeBuddy、Antigravity 与 Codex 的客户端清单，删除独立生成 CodeBuddy 市场包的脚本；三份 README 的分发说明与 `docs/开发指南.md` 的打包约定同步更新。
+- 统一 `novumvolume`、`ordinotarum`、`rationisvolume` 的写入、备份与分块规范：新增内部共享模块 `shared/fileops/fileops.md`、`backup.md` 与 `divide&conquer.md`（不含 `SKILL.md`，不面向用户单独调用）；已有文件一律覆盖写入、不另存副本，仅 `rationisvolume` 的 `compress`、`squeeze` 保留备份；分块改为 LLM 按约 6000 至 7000 字/词估算并按章节边界切分，不使用脚本，只由 `wash`、`standardize`、`enrich`、`readable` 调用；删除 `novumvolume` 的 depict 备份并将配置初始化改为覆盖写入；同步更新三个技能文档、`docs/接口配置.md`、三份 README 目录树与校验脚本。
+- 新增内部共享规范 `shared/twophase/twophase.md`（不含 `SKILL.md`，不面向用户单独调用），将 `rationisvolume` 的 `compress`、`squeeze`、`readable`、`novumvolume` 的去重 `add`、`texturanexus` 的 `structure` 与 `organize` 共有的“先汇报方案、确认后执行”两阶段逻辑抽为通用规范；各模块保留自身方案字段、保护清单、执行与校验规则并改为引用共享规范，`structure` 的阶段一新建文件夹保留为声明例外；同步更新三个技能文档、三份 README 目录树、`docs/开发指南.md`、`docs/决策记录.md` 与校验脚本。
+
 ## [1.3.0] - 2026-12-14
 
 ### Added

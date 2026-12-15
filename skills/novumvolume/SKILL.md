@@ -13,9 +13,10 @@ description: "向已有笔记框架或雏形中补充内容的技能：把新笔
 |---|---|
 | `<project_root>` | 当前 IDE 打开的文件夹（项目根目录）；优先读取常见 Agent/AI IDE 注入的工作区变量，取不到时用当前工作目录；不要按技能目录的位置推导 |
 | `<skill_root>` | 本技能的安装目录，即包含本 `SKILL.md` 的 `novumvolume` 目录 |
+| `<plugin_root>` | 插件安装根目录，即同时包含 `plugin.json` 与 `skills/` 的目录；由 `<skill_root>` 上溯两级定位 |
 | `<run>` | 本技能的运行目录，默认 `<project_root>/ai/novumvolume`；用户明确声明时以用户为准 |
 
-除非用户明确声明别的路径，否则直接使用上述默认值，不要因缺省而询问。`<run>` 不存在时自动创建。由本技能生成的 TOML 放在 `<run>/depict.toml`；后续调用不传 `--config` 时会自动读取该文件，文件不存在才使用内建默认值。已存在的配置不覆盖。
+除非用户明确声明别的路径，否则直接使用上述默认值，不要因缺省而询问。`<run>` 不存在时自动创建。由本技能生成的 TOML 放在 `<run>/depict.toml`；后续调用不传 `--config` 时会自动读取该文件，文件不存在才使用内建默认值。已存在的配置按覆盖写入规则覆盖。
 
 `<project_root>` 的识别顺序为：`AI_PROJECT_ROOT`、`CODEBUDDY_PROJECT_DIR`、`CLAUDE_PROJECT_DIR`、`CURSOR_CWD`、`GEMINI_PROJECT_DIR`、`VSCODE_CWD`、`IDEA_INITIAL_DIRECTORY`、`OPENCODE_PROJECT_DIR`、`QWEN_PROJECT_DIR`、`TRAE_PROJECT_DIR`、`TRAESOLO_WORKSPACE`、`PI_WORKSPACE_DIR`、`PI_PROJECT_DIR`、`WORKSPACE_FOLDER_PATHS`，最后回退当前工作目录。`WORKSPACE_FOLDER_PATHS` 有多个路径时取第一个。
 
@@ -49,7 +50,7 @@ description: "向已有笔记框架或雏形中补充内容的技能：把新笔
 - 模式选择规则（未说明无损add / 去重add 时先询问用户）
 - 两种模式通用的母笔记与子笔记归类规则（按内容匹配到对应母笔记，可归入多个母笔记）
 - 无损add 的执行要求（复制子笔记全部内容并根据母笔记格式调整）
-- 去重add 的两阶段流程（阶段一生成合并计划并汇报，不修改任何文件；阶段二用户确认后才执行）与重复判定标准（以语义为准）
+- 去重add 的两阶段流程（按 `<plugin_root>/shared/twophase/twophase.md`：阶段一生成合并计划并汇报，不修改任何文件；阶段二用户确认后才执行）与重复判定标准（以语义为准）
 - 用户汇报义务（操作完成后需向用户详细说明修改内容，去重add 另需说明剔除的重复内容）
 
 ### 2. 图片描述（depict）
@@ -59,10 +60,10 @@ description: "向已有笔记框架或雏形中补充内容的技能：把新笔
 请查阅 `references/novumvolume-depict.md`，其中详细定义了：
 
 - 描述脚本（`scripts/depict_images.py`：扫描 `<img src>` 与 `![alt](src)` 两种语法，批量调用 OpenAI 兼容视觉接口生成 2~3 句描述，写回图片行紧下方；只插入描述，不改动既有内容；默认用浅绿底 `<mark>` 包裹，公式定界统一为 `$...$`）
-- TOML 配置（`--init-config "<run>/depict.toml"` 生成模板，见 `assets/depict.example.toml`；`[api]` base_url 与密钥环境变量、`[model]` 视觉模型、`[prompt]` system 系统提示词可直接修改、`[run]` 并发与上下文窗口、`[output]` 账本/报告/备份目录）
+- TOML 配置（`--init-config "<run>/depict.toml"` 生成或覆盖模板，见 `assets/depict.example.toml`；`[api]` base_url 与密钥环境变量、`[model]` 视觉模型、`[prompt]` system 系统提示词可直接修改、`[run]` 并发与上下文片段、`[output]` 账本/报告目录）
 - 建议流程（先 `--dry-run` 核对扫描结果，再 `--limit 2` 试跑检查质量，最后全量；密钥只读环境变量不落盘）
-- 去重与上下文（按图片内容哈希去重，同图只调一次 API；随图发送最近标题链与前后文窗口）
-- 幂等与账本（jsonl 账本断点续跑；重跑跳过已写描述；图片或提示词变更时原位替换；人工修改保护；修改前自动备份、原子写回、保留 BOM 与换行风格）
+- 去重与上下文（按图片内容哈希去重，同图只调一次 API；随图发送最近标题链与前后文片段）
+- 幂等与账本（jsonl 账本断点续跑；重跑跳过已写描述；图片或提示词变更时原位替换；人工修改保护；原子写回、保留 BOM 与换行风格）
 - 失败处理（API 失败、图片缺失、超大文件如实上报，不得编造描述）与退出码
 
 调用脚本时使用 `<skill_root>` 的绝对路径，并在目标项目根目录执行，以保持 `[output] dir` 的既有相对路径语义：
@@ -83,7 +84,8 @@ python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> --dry-run
 - 处理流程（先通读并形成补充清单，再按来源分流：术语、概念、人物联网检索，上下文指代用本篇内容，公式结合上下文推断并必要时联网确认；补充内容 1~3 句，紧跟原处自然衔接）
 - 淡粉色高亮规范（新增内容一律用 `<mark style="background-color: lightpink;">` 包裹，原有内容不包裹；已有 `<mark>` 标记的内容不重复补充）
 - 公式的 LaTeX 转写规范（行内 `$...$`、独立成行的 `$$...$$`；转写结果紧跟原公式并用淡粉色 `<mark>` 包裹，原公式保留原样；无法推断原意的不强行转写）
-- 修改与保存规范（在原文件上直接补充，不另存新文件；不得删除或修改任何原有内容，含错别字）
+- 规模判定与分块处理（按正文体量估算，约 6000 至 7000 字/词为一个分割单位；超过时按章节边界切分并引用 `<plugin_root>/shared/fileops/divide&conquer.md`，主/子智能体分工、失败降级、跨窗追踪表与逐窗拼装写回按共享规范执行）
+- 修改与保存规范（在原文件上直接补充，不另存新文件；覆盖写入按 `<plugin_root>/shared/fileops/fileops.md`，不创建备份；不得删除或修改任何原有内容，含错别字）
 - 注意事项（搜索优先权威来源，不确定的内容宁可不补或加“据网络资料”限定语；避免过度补充；完成后汇报补充内容、信息来源与未能补充的部分；全篇无明显略写时如实反馈）
 
 ---
@@ -93,14 +95,17 @@ python "<skill_root>/scripts/depict_images.py" <笔记.md 或目录> --dry-run
 <important>
 
 - add 未指定无损add 或去重add 时必须先询问，不得自行选择模式后直接执行。
+- 写入规则按 `<plugin_root>/shared/fileops/fileops.md`：目标已存在时覆盖写入，不提供另存副本分支，不创建备份。
+- 仅 `enrich` 在正文体量超过约 7000 字/词时调用 `<plugin_root>/shared/fileops/divide&conquer.md` 分块处理，由主 agent 用 LLM 判断切分，不调用脚本、不从章节内部截断；`add` 与 `depict` 不调用分块处理逻辑。
 - 无损add 不因内容重复而省略；去重add 只省略不复制，不得删除子笔记源文件内容。
-- 去重add 阶段一只生成合并计划，不创建、不修改任何文件；只有用户确认后才执行。
+- 去重add 按 `<plugin_root>/shared/twophase/twophase.md` 执行两阶段流程：阶段一只生成合并计划，不创建、不修改任何文件；只有用户确认后才执行。无损add、depict 与 enrich 不走两阶段流程，也不读取该规范。
 - 不得删改母笔记原有内容，也不得删改子笔记源文件；只允许按母笔记格式调整新增内容的格式与位置。
 - 无合适母笔记的内容不得擅自写入，必须向用户列出未归类部分、原因与建议分类。
 - depict 只插入图片描述或原位替换本脚本先前生成的描述；不得改动标题、正文、图注和其他既有内容。
 - depict 不逐张手工编造描述。API 失败、图片缺失或文件超大时如实上报，不得声称已完成。
 - 密钥只从环境变量读取，不写入 TOML 或笔记。
-- enrich 只做补充：原有内容零改动（含错别字），只允许插入 `<mark style="background-color: lightpink;">` 包裹的新增内容；在原文件上直接补充，不另存新文件。
+- enrich 只做补充：原有内容零改动（含错别字），只允许插入 `<mark style="background-color: lightpink;">` 包裹的新增内容；在原文件上直接补充，不另存新文件，不创建备份。
+- enrich 的补充内容按共享 `divide&conquer` 规范逐窗处理时，跨窗维护追踪表，保持已补充项不重复、术语与写法一致；拼装前不改写原文件，全部完成后一次性覆盖写回。
 - enrich 的新增内容必须携带 `style="background-color: lightpink;"`，渲染为淡粉色；已有 `<mark>` 标记的内容不重复包裹。
 - 淡粉色 `lightpink` 是插件新增内容的统一标记，由 `enrich` 使用；浅绿 `#e6f4ea` 只属于 `depict`。两者不得混用，各自以对应 reference 为准。
 - enrich 不强行补充：常见常识与显而易见的内容不补；搜索不可靠的内容宁可不补，或使用“据网络资料”等限定语；全篇无明显略写时如实反馈。

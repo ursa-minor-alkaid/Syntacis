@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 1.3.0" src="https://img.shields.io/badge/version-1.3.0-3fb950">
+  <img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -67,6 +67,13 @@ Syntacis/
 │       └── references/
 │           ├── down/         # rationisvolume-compress.md · rationisvolume-squeeze.md
 │           └── flat/         # rationisvolume-readable.md · rationisvolume-logic.md
+├── shared/                   # spécifications internes partagées (non-skill, non appelable seul)
+│   ├── fileops/
+│   │   ├── fileops.md        # règles de création et d'écrasement
+│   │   ├── backup.md         # sauvegarde/restauration (squeeze, compress uniquement)
+│   │   └── divide&conquer.md # découpage divide&conquer (wash, standardize, enrich, readable)
+│   └── twophase/
+│       └── twophase.md       # flux en deux phases : rapport puis exécution (compress, squeeze, readable, add dédupliqué, structure, organize)
 ├── docs/                    # documentation : traductions, journal, feuille de route, guides, figures
 │   ├── README.zh-CN.md
 │   ├── README.fr.md
@@ -87,7 +94,7 @@ Syntacis/
 - Dépôt déjà cloné : `git submodule update --init --recursive`
 - Chargement par le client : lire `plugin.json` à la racine, parcourir les sous-répertoires directs de `skills/` et traiter tout répertoire contenant `SKILL.md` comme une compétence.
 - Mise à jour du sous-module : valider et pousser dans `skills/ordinotarum`, puis exécuter `git add skills/ordinotarum` dans ce dépôt et valider le gitlink mis à jour ; `skills/novumvolume`, `skills/texturanexus`, `skills/machinanotarum` et `skills/rationisvolume` sont modifiées et validées directement dans ce dépôt.
-- Distribution : les archives source générées par GitHub n'incluent pas le contenu des sous-modules. Les paquets de version doivent être construits depuis une copie de travail dont les sous-modules sont initialisés.
+- Distribution : les archives source générées par GitHub n'incluent pas le contenu des sous-modules. Les paquets de version doivent être construits depuis une copie de travail dont les sous-modules sont initialisés ; le paquet conserve la disposition Agent Plugins 1.0 à la racine de l'archive et ajoute les manifestes clients pour Claude Code, Qoder, Cursor, Codex/ChatGPT, Antigravity et CodeBuddy.
 
 ## Dépendances
 

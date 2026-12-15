@@ -9,10 +9,10 @@ depict_images.py —— 图片配文（novumvolume-depict 功能）
     写回笔记中图片行的紧下方。只插入描述，不改动任何既有内容。
 
     - 系统提示词在 TOML 配置 [prompt] system 中，可直接修改
-    - 随图发送最近标题链与前后文窗口（[run] context_chars，0 为只发图片）
+    - 随图发送最近标题链与前后文片段（[run] context_chars，0 为只发图片）
     - 按图片内容哈希去重：同一图片多处引用只调一次 API
     - jsonl 账本断点续跑：重跑核对描述仍在图片下方则跳过，不重复写入
-    - 首次修改前备份原笔记；临时文件 + 原子替换写回
+    - 已有笔记原位覆盖写回：临时文件 + 原子替换；不创建备份
 
 用法：
     <project_root> 指当前 IDE 打开的文件夹（项目根目录），优先取 IDE 提供的工作区环境变量，缺省用当前工作目录。
@@ -25,7 +25,7 @@ depict_images.py —— 图片配文（novumvolume-depict 功能）
 
 选项：
     --config <路径>       TOML 配置路径（省略时读取 <project_root>/ai/novumvolume/depict.toml，不存在则用内建默认值）
-    --init-config [路径]  生成配置模板后退出（默认 <project_root>/ai/novumvolume/depict.toml，不覆盖已有文件）
+    --init-config [路径]  生成或覆盖配置模板后退出（默认 <project_root>/ai/novumvolume/depict.toml）
     --dry-run             只扫描与分类，输出预览报告；不调 API、不写笔记、不需要密钥
     --limit <N>           本次最多调用 API 的图片数（0 为不限），其余留待下次运行
     --force               忽略账本跳过逻辑，全部重新生成；旧描述原位替换
@@ -40,7 +40,6 @@ depict_images.py —— 图片配文（novumvolume-depict 功能）
     - 笔记原位写回：描述以纯文本段落插入图片行下方（空行分隔）
     - {output.dir}/depict_cache.jsonl      账本（断点续跑与防重复写回）
     - {output.dir}/depict-report.txt       运行报告
-    - {output.dir}/backup/{名}-{时间戳}.md  修改前备份
 
 退出码：
     0  全部成功（含 --dry-run / --init-config）
@@ -63,7 +62,6 @@ import json
 import mimetypes
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -182,11 +180,11 @@ system_file = ""   # 可选：系统提示词文件路径，填了就整份覆�
 # ───────────── 运行参数 ─────────────
 [run]
 max_concurrency = 4    # 并发请求数，遇到 429 就往下调
-context_chars = 300    # 随图发送的前后文窗口长度（字符），0 为只发图片
+context_chars = 300    # 随图发送的前后文片段长度（字符），0 为只发图片
 
 # ───────────── 输出 ─────────────
 [output]
-dir = "ai/novumvolume/depict"   # 账本、报告、备份所在目录，相对当前工作目录，不存在会自动新建
+dir = "ai/novumvolume/depict"   # 账本、报告所在目录，相对当前工作目录，不存在会自动新建
 cache = "depict_cache.jsonl"    # 账本，断点续跑与防重复写回靠它
 report = "depict-report.txt"
 highlight = true                 # 写回时用 <mark> 包裹描述；false 为纯文本
@@ -736,12 +734,9 @@ def apply_note(note: dict, cfg: dict) -> int:
     return len(targets)
 
 
-def write_note(note: dict, backup_dir: Path, run_ts: str) -> Path:
-    """备份原文件后原子写回，返回备份路径。"""
+def write_note(note: dict) -> None:
+    """原子写回已有笔记，保留原文件 BOM 与换行风格；不创建备份。"""
     path = note["path"]
-    backup_dir.mkdir(parents=True, exist_ok=True)
-    backup = backup_dir / f"{path.stem}-{run_ts}.md"
-    shutil.copy2(path, backup)
     text = note["eol"].join(note["lines"])
     data = text.encode("utf-8")
     if note["bom"]:
@@ -757,7 +752,6 @@ def write_note(note: dict, backup_dir: Path, run_ts: str) -> Path:
         except OSError:
             pass
         raise
-    return backup
 
 
 # ------------------------------------------------------------
@@ -982,8 +976,6 @@ def run(args) -> int:
     out_dir = Path(str(cfg["output"]["dir"]))
     ledger_path = out_dir / str(cfg["output"]["cache"])
     report_path = out_dir / str(cfg["output"]["report"])
-    backup_dir = out_dir / "backup"
-    run_ts = datetime.now().strftime("%Y%m%d-%H%M%S")
 
     files = collect_inputs(args.inputs)
     notes = []
@@ -1051,14 +1043,14 @@ def run(args) -> int:
             if changed:
                 try:
                     n = apply_note(note, cfg)
-                    backup = write_note(note, backup_dir, run_ts)
+                    write_note(note)
                 except OSError as e:
                     for o in changed:
                         o.action = "failed"
                         o.error = f"写回失败：{e}"
                     print(f"[失败] 写回笔记失败：{note['path']}：{e}")
                     continue
-                print(f"[写回] {note['path'].name}：{n} 段描述（备份：{backup.name}）")
+                print(f"[写回] {note['path'].name}：{n} 段描述")
                 for o in changed:
                     new_rows.append(make_row(o, model, True, depiction=o.depiction))
             elif fixes:
@@ -1099,7 +1091,7 @@ def main() -> int:
                         help="笔记 .md 文件或目录（目录处理其下全部 .md，不递归）")
     parser.add_argument("--config", help="TOML 配置路径（省略时读取 <project_root>/ai/novumvolume/depict.toml，不存在则用内建默认值）")
     parser.add_argument("--init-config", nargs="?", const=str(DEFAULT_CONFIG_PATH), metavar="路径",
-                        help=f"生成配置模板后退出（默认 {DEFAULT_CONFIG_PATH}，不覆盖已有文件）")
+                        help=f"生成或覆盖配置模板后退出（默认 {DEFAULT_CONFIG_PATH}）")
     parser.add_argument("--dry-run", action="store_true",
                         help="只扫描与分类，输出预览报告；不调 API、不写笔记")
     parser.add_argument("--limit", type=int, default=0,
@@ -1117,12 +1109,9 @@ def main() -> int:
 
     if args.init_config is not None:
         target = Path(args.init_config)
-        if target.exists():
-            print(f"[失败] 配置文件已存在，不覆盖：{target}")
-            return 1
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(CONFIG_TEMPLATE, encoding="utf-8")
-        print(f"[完成] 配置模板已生成：{target}")
+        print(f"[完成] 配置模板已生成或覆盖：{target}")
         print("       请修改 [api] base_url / api_key_env、[model] name 与 [prompt] system，"
               "并配置密钥环境变量后运行。")
         return 0
@@ -1147,7 +1136,7 @@ def main() -> int:
         print(f"[失败] {e.message}")
         return e.code
     except KeyboardInterrupt:
-        print("\n[中断] 已取消；已写回的笔记有备份，账本支持下次续跑。")
+        print("\n[中断] 已取消；账本支持下次续跑。")
         return 2
 
 
