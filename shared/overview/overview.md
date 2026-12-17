@@ -13,7 +13,7 @@ Syntacis 把笔记中重复、批量的整理工作交给 AI：提取、清洗�
 | `OrdiNotarum` | `ordi` | 原始笔记整理与导出 | `wash` `standardize` `extract` `export` |
 | `TexturaNexus` | `textura` | 目录结构、文件归类、图片引用与追踪 | `structure` `organize` `imgformat` `filefollow` |
 | `NovumVolume` | `novum` | 在已有笔记上增补内容 | `add` `depict` `enrich` |
-| `RationisVolume` | `rationis` | 压缩、可读性重构与逻辑线 | `compress` `squeeze` `readable` `logic` |
+| `RationisVolume` | `rationis` | 压缩、可读性重构、顺序精修与逻辑线 | `compress` `squeeze` `readable` `logic` `refine` |
 | `MachinaNotarum` | `machina` | 批量课程材料的实体抽取与聚类 | `chunk` `atomize` `cluster` |
 | 斜杠命令 | `slash` | `/NoteWritten` 书面化；`/NoteTrans` 翻译并标注专有名词 | `written` `NoteTrans` |
 | 人工节点 | `manual` | 删图；自行梳理逻辑 | 不自动执行 |

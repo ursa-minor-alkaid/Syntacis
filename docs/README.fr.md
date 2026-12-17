@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-3fb950">
+  <img alt="version 2.3.0" src="https://img.shields.io/badge/version-2.3.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -24,7 +24,7 @@ Intention du projet et notes de maintenance (en chinois) : [项目思想](项目
 | NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, complétion des contenus abrégés par recherche web | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | Structure de projet : vérification de la structure PARA, regroupement par similarité, mise en forme des références d'images, suivi de fichiers | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | Atomisation et regroupement de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, fusion des synonymes entre séances, regroupement thématique, autocontrôles locaux | `skills/MachinaNotarum/SKILL.md` |
-| RationisVolume | Travail axé sur la lisibilité et la compréhension : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, compression sémantique par paliers pour les longs Markdown générés par IA, restructuration de mise en page sans perte, et fils logiques étayés par les notes avec repérage des ruptures, ordre d'explication conseillé et schéma de nœuds facultatif | `skills/RationisVolume/SKILL.md` |
+| RationisVolume | Travail axé sur la lisibilité et la compréhension : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, compression sémantique par paliers pour les longs Markdown générés par IA, restructuration de mise en page sans perte, affinage de l'ordre par blocs de titre de niveau 3 qui réordonne le contenu dans chaque section `###` avec de légères transitions tout en conservant la structure des titres de niveau 1 et 2, et fils logiques étayés par les notes avec repérage des ruptures, ordre d'explication conseillé et schéma de nœuds facultatif | `skills/RationisVolume/SKILL.md` |
 
 ### Commandes
 
@@ -70,16 +70,18 @@ Syntacis/
 │   │   └── assets/           # chunk.example.toml · atomize.example.toml · cluster.example.toml
 │   └── RationisVolume/       # suivi directement
 │       ├── SKILL.md
-│       └── references/
-│           ├── down/         # RationisVolume-compress.md · RationisVolume-squeeze.md
-│           └── flat/         # RationisVolume-readable.md · RationisVolume-logic.md
+│       ├── scripts/          # refine_notes.py
+│       ├── references/
+│       │   ├── down/         # RationisVolume-compress.md · RationisVolume-squeeze.md
+│       │   └── flat/         # RationisVolume-readable.md · RationisVolume-logic.md · RationisVolume-refine.md
+│       └── assets/           # refine.example.toml
 ├── shared/                   # spécifications internes partagées (non-skill, non appelable seul)
 │   ├── overview/
 │   │   ├── overview.md       # idée directrice, flux de travail et présentation rapide pour l'IA
 │   │   └── syntacis-workflow.svg # schéma de synthèse du flux de travail en trois phases
 │   ├── fileops/
 │   │   ├── fileops.md        # règles de création et d'écrasement
-│   │   ├── backup.md         # sauvegarde/restauration (squeeze, compress uniquement)
+│   │   ├── backup.md         # sauvegarde/restauration (compress, squeeze, refine uniquement)
 │   │   └── divide&conquer.md # découpage divide&conquer (wash, standardize, enrich, readable)
 │   └── twophase/
 │       └── twophase.md       # flux en deux phases : rapport puis exécution (compress, squeeze, readable, add dédupliqué, structure, organize)
@@ -114,4 +116,4 @@ Syntacis/
 - TexturaNexus : aucune dépendance d'exécution supplémentaire.
 - NovumVolume : Python 3.11+, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `depict.toml`).
 - MachinaNotarum : Python 3.11+, `pydantic`, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `atomize.toml` et `cluster.toml`).
-- RationisVolume : aucune dépendance d'exécution supplémentaire.
+- RationisVolume : Python 3.11+, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `refine.toml`).

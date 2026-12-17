@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.3.0] - 2026-12-15
+
+### Added
+
+- RationisVolume 新增顺序精修模块（`refine`，`references/flat/RationisVolume-refine.md`）：按三级标题 `###` 切分笔记，frontmatter、一、二级标题与无三级标题正文作为固定段保存在清单中；逐块调用 OpenAI 兼容文本接口调整内容顺序并限制新增内容，结果覆盖写回分块小文件后按固定段与清单拼回完整笔记，保留一、二级标题与章节结构。新增脚本 `scripts/refine_notes.py` 与配置模板 `assets/refine.example.toml`，沿用 depict 的配置、并发重试、账本、报告与原子写回方式；覆盖原笔记前复用共享 `backup.md` 备份与还原规则，失败或延后分块保留原文参与拼装。
+- 同步更新 `SKILL.md` 的五模块说明、选择判据、关键约束与分工，`shared/fileops/backup.md` 与 `fileops.md` 的备份使用者清单，`shared/overview/overview.md`，`plugin.json`，三份 README，`docs/接口配置.md`，`docs/ROADMAP.md`，`docs/决策记录.md`，`docs/开发指南.md` 与 `local/scripts/check_release.py` 的备份使用者登记；两个总览 SVG 同步登记 `refine` 模块，工作流 SVG 保持原样。
+
+### Changed
+
+- 插件版本升至 2.3.0，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
+
 ## [2.2.0] - 2026-12-15
 
 ### Changed

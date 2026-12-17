@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-3fb950">
+  <img alt="version 2.3.0" src="https://img.shields.io/badge/version-2.3.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -24,7 +24,7 @@ Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思
 | NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, and fill in abbreviated or under-explained content by web search | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | Course-note atomization and clustering: structure-aware chunking, concurrent core-entity extraction, per-lecture Markdown entity lists, cross-lecture synonym merging, topic clustering, and local self-checks | `skills/MachinaNotarum/SKILL.md` |
-| RationisVolume | Readability and comprehension work: structural rewrite, detail pruning and filler removal for human notes, tiered semantic compression for large AI-generated Markdown, lossless layout restructuring, and evidence-based logic threads that locate logical gaps, suggest an explanation order, and optionally draw a node diagram | `skills/RationisVolume/SKILL.md` |
+| RationisVolume | Readability and comprehension work: structural rewrite, detail pruning and filler removal for human notes, tiered semantic compression for large AI-generated Markdown, lossless layout restructuring, H3-chunked order refinement that reorders content inside each `###` section with light transitions while keeping the H1/H2 structure, and evidence-based logic threads that locate logical gaps, suggest an explanation order, and optionally draw a node diagram | `skills/RationisVolume/SKILL.md` |
 
 ### Commands
 
@@ -70,16 +70,18 @@ Syntacis/
 │   │   └── assets/           # chunk.example.toml · atomize.example.toml · cluster.example.toml
 │   └── RationisVolume/       # tracked directly
 │       ├── SKILL.md
-│       └── references/
-│           ├── down/         # RationisVolume-compress.md · RationisVolume-squeeze.md
-│           └── flat/         # RationisVolume-readable.md · RationisVolume-logic.md
+│       ├── scripts/          # refine_notes.py
+│       ├── references/
+│       │   ├── down/         # RationisVolume-compress.md · RationisVolume-squeeze.md
+│       │   └── flat/         # RationisVolume-readable.md · RationisVolume-logic.md · RationisVolume-refine.md
+│       └── assets/           # refine.example.toml
 ├── shared/                   # internal shared specs (not skills, not user-invocable)
 │   ├── overview/
 │   │   ├── overview.md       # core idea, workflow and quick intro for AI
 │   │   └── syntacis-workflow.svg # three-phase workflow overview figure
 │   ├── fileops/
 │   │   ├── fileops.md        # new/overwrite rules
-│   │   ├── backup.md         # backup/restore (only squeeze, compress)
+│   │   ├── backup.md         # backup/restore (only compress, squeeze, refine)
 │   │   └── divide&conquer.md # divide&conquer chunking (wash, standardize, enrich, readable)
 │   └── twophase/
 │       └── twophase.md       # report-then-execute flow (compress, squeeze, readable, dedupe add, structure, organize)
@@ -114,4 +116,4 @@ Syntacis/
 - TexturaNexus: no additional runtime dependencies.
 - NovumVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `depict.toml`).
 - MachinaNotarum: Python 3.11+, `pydantic`, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `atomize.toml` and `cluster.toml`).
-- RationisVolume: no additional runtime dependencies.
+- RationisVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `refine.toml`).

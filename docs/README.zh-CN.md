@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-3fb950">
+  <img alt="version 2.3.0" src="https://img.shields.io/badge/version-2.3.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -24,7 +24,7 @@
 | NovumVolume | 已有笔记增补：把子笔记合并进母笔记，为图片批量生成描述，联网补充完善略写内容 | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、图片引用格式化、文件追踪 | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | 课程笔记原子化与聚类：结构感知切块、并发抽取核心实体、每讲一份 Markdown 实体清单、跨讲同义归并、主题分簇、本地自检 | `skills/MachinaNotarum/SKILL.md` |
-| RationisVolume | 笔记可读性整理与理解：重构人工笔记的标题骨架，按判据剪枝并清理无信息量空话，对 AI 生成的大量 Markdown 按档位做机械语义压缩，无损重构版面形态，从单篇或多篇笔记整理有依据的逻辑线、定位逻辑断裂与待补内容、给出讲解顺序建议，并可选生成逻辑节点图 | `skills/RationisVolume/SKILL.md` |
+| RationisVolume | 笔记可读性整理与理解：重构人工笔记的标题骨架，按判据剪枝并清理无信息量空话，对 AI 生成的大量 Markdown 按档位做机械语义压缩，无损重构版面形态，按三级标题分块调整块内内容顺序并少量补充衔接且保留一、二级标题与章节结构，从单篇或多篇笔记整理有依据的逻辑线、定位逻辑断裂与待补内容、给出讲解顺序建议，并可选生成逻辑节点图 | `skills/RationisVolume/SKILL.md` |
 
 ### 命令
 
@@ -70,16 +70,18 @@ Syntacis/
 │   │   └── assets/           # chunk.example.toml · atomize.example.toml · cluster.example.toml
 │   └── RationisVolume/       # 直接跟踪
 │       ├── SKILL.md
-│       └── references/
-│           ├── down/         # RationisVolume-compress.md · RationisVolume-squeeze.md
-│           └── flat/         # RationisVolume-readable.md · RationisVolume-logic.md
+│       ├── scripts/          # refine_notes.py
+│       ├── references/
+│       │   ├── down/         # RationisVolume-compress.md · RationisVolume-squeeze.md
+│       │   └── flat/         # RationisVolume-readable.md · RationisVolume-logic.md · RationisVolume-refine.md
+│       └── assets/           # refine.example.toml
 ├── shared/                   # 内部共享规范（非技能，不可单独调用）
 │   ├── overview/
 │   │   ├── overview.md       # 核心思想与整体工作流（供 AI 快速了解与介绍）
 │   │   └── syntacis-workflow.svg # 三阶段工作流总览图
 │   ├── fileops/
 │   │   ├── fileops.md        # 新建与覆盖写入规则
-│   │   ├── backup.md         # 备份与还原（仅 squeeze、compress）
+│   │   ├── backup.md         # 备份与还原（仅 compress、squeeze、refine）
 │   │   └── divide&conquer.md # divide&conquer 分块处理（wash、standardize、enrich、readable）
 │   └── twophase/
 │       └── twophase.md       # 两阶段流程（compress、squeeze、readable、去重add、structure、organize）
@@ -114,4 +116,4 @@ Syntacis/
 - TexturaNexus：无额外运行时依赖。
 - NovumVolume：Python 3.11+、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `depict.toml` 的 `api_key_env` 为准）
 - MachinaNotarum：Python 3.11+、`pydantic`、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `atomize.toml` 与 `cluster.toml` 的 `api_key_env` 为准）
-- RationisVolume：无额外运行时依赖。
+- RationisVolume：Python 3.11+、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `refine.toml` 的 `api_key_env` 为准）

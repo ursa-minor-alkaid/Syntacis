@@ -24,6 +24,7 @@
 
 - AI 生成、未经人工审阅的大量 Markdown：改用 `squeeze`
 - 只调整顺序与结构、不改内容：改用 `OrdiNotarum-standardize`
+- 一、二级结构成立，只需调整三级标题块内部的内容顺序并少量补充衔接：改用 `refine`
 - 需要补充内容、展开缩写：改用 `NovumVolume-enrich`
 - 提取、去噪、导出：改用 `OrdiNotarum`
 - 代码、配置文件、脚本、日志、纯数据表格

@@ -32,6 +32,7 @@
 
 - 精简冗长笔记、重排标题骨架、清理空话：改用 `compress` 或 `squeeze`
 - 调整版面形态、拆文字墙、改写列表与表格：改用 `readable`
+- 三级标题块内部内容顺序混乱、需要调整顺序并少量补充衔接：改用 `refine`
 - 直接调整原笔记的章节顺序或标题层级：改用 `OrdiNotarum-standardize`
 - 补写略写内容、缩写或残缺公式：改用 `NovumVolume-enrich`；本模块只指出缺什么，不提供答案
 - 从 PDF、PPT、Word、图片提取或清洗笔记：改用 `OrdiNotarum`
