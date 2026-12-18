@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.3.1" src="https://img.shields.io/badge/version-2.3.1-3fb950">
+  <img alt="version 2.5.0" src="https://img.shields.io/badge/version-2.5.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -32,12 +32,13 @@ Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思
 |---|---|---|
 | `/NoteTrans` | Translate a note in place and annotate proper nouns | `commands/NoteTrans.md` |
 | `/NoteWritten` | Rewrite a note in written, concise language without changing content | `commands/NoteWritten.md` |
+| `/NoteExplain` | Explain a note in plain, detailed language for readers who struggle with attention and reading | `commands/NoteExplain.md` |
 
 ## Workflow
 
 <p align="center"><img src="docs/assets/syntacis-workflow-en.svg" alt="Syntacis three-phase workflow overview: skills, modules, slash commands and human review" width="960"></p>
 
-Five skills, two slash commands and human review cooperate across three phases: Phase 1 preprocesses folders, images and the text pipeline; Phase 2 enriches content, merges and prunes, and improves readability; Phase 3 builds `compiled` and `clusters` in `machina` and runs a standalone `logic` review that finds gaps, checks heading order, maps old and new numbering, and narrates the note; `logic` reads the note by default and references `machina` outputs only when the user asks, and its result together with the readability result feeds human logic review. `written`, `squeeze` and `enrich` are optional dashed nodes that can be included or skipped.
+Five skills, three slash commands and human review cooperate across three phases: Phase 1 preprocesses folders, images and the text pipeline; Phase 2 enriches content, merges and prunes, improves readability and refines order inside `###` blocks; Phase 3 builds `compiled` and `clusters` in `machina` and runs a standalone `logic` review that finds gaps, checks heading order, maps old and new numbering, and narrates the note; `logic` reads the note by default and references `machina` outputs only when the user asks, and its result together with the readability result feeds human logic review, after which `/NoteExplain` can explain the reviewed note in plain language. `written`, `squeeze` and `enrich` are optional dashed nodes that can be included or skipped.
 
 ## Layout
 

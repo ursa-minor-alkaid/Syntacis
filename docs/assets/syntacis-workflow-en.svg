@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 908" role="img" aria-labelledby="fig-title fig-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 942" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Syntacis Note Workflow Overview</title>
-  <desc id="fig-desc">Three-phase view of how the five Syntacis skills, two slash commands and human review cooperate. Phase 1 includes initialization, image formatting and placement, extraction and cleaning, optional written rewrite, standardization, translation and image deletion. Phase 2 includes image content enrichment, merging and pruning, and readability improvement. Phase 3 includes machina with compiled and clusters nested inside its card, logic providing gap, order and narrative review, and human logic review receiving input from both readability improvement and logic; logic references machina outputs only when the user asks. Each node's top-left badge marks its source; dashed capsules are optional small nodes.</desc>
+  <desc id="fig-desc">Three-phase view of how the five Syntacis skills, three slash commands and human review cooperate. Phase 1 includes initialization, image formatting and placement, extraction and cleaning, optional written rewrite, standardization, translation and image deletion. Phase 2 includes image content enrichment, merging and pruning, readability improvement and block-order refinement. Phase 3 includes machina with compiled and clusters nested inside its card, logic providing gap, order and narrative review, human logic review receiving input from readability improvement through block-order refinement and from logic, and the dashed Explain slash capsule placed below human logic review; logic references machina outputs only when the user asks. Each node's top-left badge marks its source; dashed capsules are optional small nodes.</desc>
   <style>
     svg {
       --paper: #FAF3E3;
@@ -139,9 +139,9 @@
   <g id="header">
     <rect class="eyebrow" x="32" y="32" width="208" height="24" rx="12"/>
     <text class="eyebrow-text" x="46" y="48">SYNTACIS / WORKFLOW MAP</text>
-    <text class="header-meta" x="928" y="48">3 PHASES · 5 SKILLS · 2 SLASH</text>
+    <text class="header-meta" x="928" y="48">3 PHASES · 5 SKILLS · 3 SLASH</text>
     <text class="fig-title" x="32" y="82">Syntacis Note Workflow: From Raw Material to a Logic Review</text>
-    <text class="fig-sub" x="34" y="103">Five skills, two slash commands and human review, joined by three phases into one note-processing path</text>
+    <text class="fig-sub" x="34" y="103">Five skills, three slash commands and human review, joined by three phases into one note-processing path</text>
   </g>
 
   <g id="phase-1">
@@ -215,9 +215,9 @@
     <rect class="panel" x="33" y="404" width="894" height="184" rx="12"/>
     <rect class="phase-tab" x="48" y="418" width="88" height="24" rx="12"/>
     <text class="phase-tab-text" x="92" y="434">PHASE 2</text>
-    <text class="phase-note" x="148" y="434">Content enrichment · compression &amp; restructuring</text>
+    <text class="phase-note" x="148" y="434">Content enrichment · compression · block refinement</text>
 
-    <text class="brief" x="56" y="482">
+    <text class="brief" x="56" y="466">
       <tspan x="56" dy="0">Fill content gaps first,</tspan>
       <tspan x="56" dy="20">then prune and improve readability.</tspan>
     </text>
@@ -259,13 +259,21 @@
       <text class="node-title" x="460" y="539">Improve readability</text>
       <text class="node-sub sub-rationis" x="460" y="557">readable</text>
     </g>
+
+    <g id="node-refine">
+      <rect class="card edge-rationis" x="180" y="508" width="160" height="64" rx="8"/>
+      <rect class="bg-rationis" x="192" y="500" width="72" height="20" rx="10"/>
+      <text class="badge-text" x="228" y="514">rationis</text>
+      <text class="node-title" x="260" y="539">Refine block order</text>
+      <text class="node-sub sub-rationis" x="260" y="557">refine</text>
+    </g>
   </g>
 
   <g id="phase-3">
-    <rect class="panel" x="33" y="604" width="894" height="212" rx="12"/>
+    <rect class="panel" x="33" y="604" width="894" height="246" rx="12"/>
     <rect class="phase-tab" x="48" y="618" width="88" height="24" rx="12"/>
     <text class="phase-tab-text" x="92" y="634">PHASE 3</text>
-    <text class="phase-note" x="172" y="634">Clustering · logic review · human review</text>
+    <text class="phase-note" x="172" y="634">Clustering · logic review · human review &amp; explain</text>
 
     <g id="node-human-logic">
       <path class="manual" d="M78 688 H218 L228 698 V742 L218 752 H78 L68 742 V698 Z"/>
@@ -273,6 +281,13 @@
       <text class="badge-text fg-butter" x="109" y="694">manual</text>
       <text class="node-title" x="148" y="719">Human logic review</text>
       <text class="node-sub sub-manual" x="148" y="737">manual</text>
+    </g>
+
+    <g id="node-explain">
+      <rect class="pill-slash" x="92" y="782" width="112" height="38" rx="19"/>
+      <rect class="bg-slash" x="102" y="774" width="50" height="20" rx="10"/>
+      <text class="badge-text" x="127" y="788">slash</text>
+      <text class="pill-text pill-text-slash" x="148" y="810">explain</text>
     </g>
 
     <g id="node-logic">
@@ -307,32 +322,33 @@
     <path class="link" d="M812 230 V506"/>
     <path class="link" d="M732 540 H702"/>
     <path class="link" d="M580 540 H542"/>
-    <path class="link" d="M380 540 H160 Q148 540 148 552 V686"/>
+    <path class="link" d="M380 540 H342"/>
+    <path class="link" d="M180 540 H160 Q148 540 148 552 V686"/>
     <path class="link" d="M640 572 V670"/>
     <path class="link-opt" d="M472 720 H446"/>
     <path class="link" d="M260 720 H230"/>
   </g>
 
   <g id="legend">
-    <rect class="panel" x="33" y="835" width="894" height="40" rx="12"/>
-    <text class="legend-label" x="50" y="859">Source</text>
+    <rect class="panel" x="33" y="869" width="894" height="40" rx="12"/>
+    <text class="legend-label" x="50" y="893">Source</text>
 
-    <rect class="bg-ordi" x="104" y="843" width="44" height="24" rx="12"/>
-    <text class="legend-chip-text" x="126" y="859">ordi</text>
-    <rect class="bg-textura" x="156" y="843" width="64" height="24" rx="12"/>
-    <text class="legend-chip-text" x="188" y="859">textura</text>
-    <rect class="bg-novum" x="228" y="843" width="50" height="24" rx="12"/>
-    <text class="legend-chip-text fg-ink" x="253" y="859">novum</text>
-    <rect class="bg-rationis" x="286" y="843" width="72" height="24" rx="12"/>
-    <text class="legend-chip-text" x="322" y="859">rationis</text>
-    <rect class="bg-machina" x="366" y="843" width="64" height="24" rx="12"/>
-    <text class="legend-chip-text" x="398" y="859">machina</text>
-    <rect class="bg-slash" x="438" y="843" width="50" height="24" rx="12"/>
-    <text class="legend-chip-text" x="463" y="859">slash</text>
-    <path class="bg-manual" d="M502 843 H548 L554 849 V861 L548 867 H502 L496 861 V849 Z"/>
-    <text class="legend-chip-text fg-butter" x="525" y="859">manual</text>
+    <rect class="bg-ordi" x="104" y="877" width="44" height="24" rx="12"/>
+    <text class="legend-chip-text" x="126" y="893">ordi</text>
+    <rect class="bg-textura" x="156" y="877" width="64" height="24" rx="12"/>
+    <text class="legend-chip-text" x="188" y="893">textura</text>
+    <rect class="bg-novum" x="228" y="877" width="50" height="24" rx="12"/>
+    <text class="legend-chip-text fg-ink" x="253" y="893">novum</text>
+    <rect class="bg-rationis" x="286" y="877" width="72" height="24" rx="12"/>
+    <text class="legend-chip-text" x="322" y="893">rationis</text>
+    <rect class="bg-machina" x="366" y="877" width="64" height="24" rx="12"/>
+    <text class="legend-chip-text" x="398" y="893">machina</text>
+    <rect class="bg-slash" x="438" y="877" width="50" height="24" rx="12"/>
+    <text class="legend-chip-text" x="463" y="893">slash</text>
+    <path class="bg-manual" d="M502 877 H548 L554 883 V895 L548 901 H502 L496 895 V883 Z"/>
+    <text class="legend-chip-text fg-butter" x="525" y="893">manual</text>
 
-    <rect class="legend-opt" x="578" y="845" width="36" height="20" rx="10"/>
-    <text class="legend-note" x="628" y="859">Dashed capsules: optional, include or skip.</text>
+    <rect class="legend-opt" x="578" y="879" width="36" height="20" rx="10"/>
+    <text class="legend-note" x="628" y="893">Dashed capsules: optional, include or skip.</text>
   </g>
 </svg>

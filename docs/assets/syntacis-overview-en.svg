@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Syntacis at a Glance: Skills, Modules and Commands</title>
-  <desc id="fig-desc">Five skills with their paths, modules and one-line roles, plus two slash commands; OrdiNotarum is a Git submodule, while NovumVolume, TexturaNexus, MachinaNotarum and RationisVolume are tracked directly</desc>
+  <desc id="fig-desc">Five skills with their paths, modules and one-line roles, plus three slash commands; OrdiNotarum is a Git submodule, while NovumVolume, TexturaNexus, MachinaNotarum and RationisVolume are tracked directly</desc>
   <style>
     svg {
       --paper: #FAF3E3;
@@ -98,9 +98,9 @@
   <g id="header">
     <rect class="eyebrow" x="32" y="32" width="208" height="24" rx="12"/>
     <text class="eyebrow-text" x="46" y="48">SYNTACIS / OVERVIEW</text>
-    <text class="header-meta" x="928" y="48">5 SKILLS · 2 COMMANDS</text>
+    <text class="header-meta" x="928" y="48">5 SKILLS · 3 COMMANDS</text>
     <text class="fig-title" x="32" y="82">Syntacis at a Glance: Skills, Modules and Commands</text>
-    <text class="fig-sub" x="34" y="103">Five skills with their modules, plus two slash commands</text>
+    <text class="fig-sub" x="34" y="103">Five skills with their modules, plus three slash commands</text>
   </g>
 
   <g id="section-skills">
@@ -174,11 +174,11 @@
     <rect class="section-pill" x="32" y="490" width="100" height="24" rx="12"/>
     <text class="section-pill-text" x="82" y="506">COMMANDS</text>
     <text class="section-title" x="144" y="506">Slash commands</text>
-    <text class="section-meta" x="928" y="506">2 commands</text>
+    <text class="section-meta" x="928" y="506">3 commands</text>
   </g>
 
   <g id="cmd-notetrans">
-    <rect class="card edge-slash" x="33" y="531" width="438" height="62" rx="8"/>
+    <rect class="card edge-slash" x="33" y="531" width="286" height="62" rx="8"/>
     <rect class="bg-slash" x="45" y="523" width="50" height="20" rx="10"/>
     <text class="badge-text" x="70" y="537">slash</text>
     <text class="cmd" x="52" y="563">/NoteTrans</text>
@@ -186,10 +186,18 @@
   </g>
 
   <g id="cmd-notewritten">
-    <rect class="card edge-slash" x="489" y="531" width="438" height="62" rx="8"/>
-    <rect class="bg-slash" x="501" y="523" width="50" height="20" rx="10"/>
-    <text class="badge-text" x="526" y="537">slash</text>
-    <text class="cmd" x="508" y="563">/NoteWritten</text>
-    <text class="role" x="508" y="582">Rewrite in written style, content unchanged</text>
+    <rect class="card edge-slash" x="337" y="531" width="286" height="62" rx="8"/>
+    <rect class="bg-slash" x="349" y="523" width="50" height="20" rx="10"/>
+    <text class="badge-text" x="374" y="537">slash</text>
+    <text class="cmd" x="356" y="563">/NoteWritten</text>
+    <text class="role" x="356" y="582">Rewrite in written style, content unchanged</text>
+  </g>
+
+  <g id="cmd-noteexplain">
+    <rect class="card edge-slash" x="641" y="531" width="286" height="62" rx="8"/>
+    <rect class="bg-slash" x="653" y="523" width="50" height="20" rx="10"/>
+    <text class="badge-text" x="678" y="537">slash</text>
+    <text class="cmd" x="660" y="563">/NoteExplain</text>
+    <text class="role" x="660" y="582">Explain the file plainly, with careful detail</text>
   </g>
 </svg>

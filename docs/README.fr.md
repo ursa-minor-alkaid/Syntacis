@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.3.1" src="https://img.shields.io/badge/version-2.3.1-3fb950">
+  <img alt="version 2.5.0" src="https://img.shields.io/badge/version-2.5.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -32,12 +32,13 @@ Intention du projet et notes de maintenance (en chinois) : [项目思想](项目
 |---|---|---|
 | `/NoteTrans` | Traduire une note sur place et annoter les noms propres | `commands/NoteTrans.md` |
 | `/NoteWritten` | Réécrire une note dans une langue écrite et concise, sans modifier le contenu | `commands/NoteWritten.md` |
+| `/NoteExplain` | Expliquer une note en langage clair et détaillé, adapté aux lecteurs ayant des difficultés d’attention et de lecture | `commands/NoteExplain.md` |
 
 ## Flux de travail
 
 <p align="center"><img src="assets/syntacis-workflow-en.svg" alt="Schéma du flux de travail Syntacis en trois phases : compétences, modules, commandes slash et relecture humaine" width="960"></p>
 
-Cinq compétences, deux commandes slash et la relecture humaine coopèrent sur trois phases : la phase 1 prétraite les dossiers, les images et le pipeline de texte ; la phase 2 enrichit le contenu, fusionne et élague, puis améliore la lisibilité ; la phase 3 agrège `compiled` et `clusters` dans `machina` et lance une lecture logique autonome par `logic`, qui repère les lacunes, vérifie l'ordre des titres, associe les anciens et nouveaux numéros et narre la note ; `logic` lit la note par défaut et ne consulte les productions de `machina` que si l'utilisateur le demande ; son résultat et celui de la lisibilité alimentent la relecture humaine. `written`, `squeeze` et `enrich` sont des nœuds facultatifs en pointillés, à inclure ou à omettre.
+Cinq compétences, trois commandes slash et la relecture humaine coopèrent sur trois phases : la phase 1 prétraite les dossiers, les images et le pipeline de texte ; la phase 2 enrichit le contenu, fusionne et élague, améliore la lisibilité et affine l’ordre à l’intérieur des blocs `###` ; la phase 3 agrège `compiled` et `clusters` dans `machina` et lance une lecture logique autonome par `logic`, qui repère les lacunes, vérifie l'ordre des titres, associe les anciens et nouveaux numéros et narre la note ; `logic` lit la note par défaut et ne consulte les productions de `machina` que si l'utilisateur le demande ; son résultat et celui de la lisibilité alimentent la relecture humaine, après quoi `/NoteExplain` peut expliquer la note relue en langage simple. `written`, `squeeze` et `enrich` sont des nœuds facultatifs en pointillés, à inclure ou à omettre.
 
 ## Arborescence
 

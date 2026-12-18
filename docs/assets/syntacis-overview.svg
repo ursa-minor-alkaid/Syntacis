@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Syntacis 插件总览：技能、模块与命令</title>
-  <desc id="fig-desc">按技能列出五个技能的路径、内部模块与职责说明，并列出两个斜杠命令；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 由父仓库直接跟踪</desc>
+  <desc id="fig-desc">按技能列出五个技能的路径、内部模块与职责说明，并列出三个斜杠命令；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 由父仓库直接跟踪</desc>
   <style>
     svg {
       --paper: #FAF3E3;
@@ -98,9 +98,9 @@
   <g id="header">
     <rect class="eyebrow" x="32" y="32" width="208" height="24" rx="12"/>
     <text class="eyebrow-text" x="46" y="48">SYNTACIS / 插件总览</text>
-    <text class="header-meta" x="926" y="48">5 个技能 · 2 个命令</text>
+    <text class="header-meta" x="926" y="48">5 个技能 · 3 个命令</text>
     <text class="fig-title" x="32" y="82">Syntacis 插件总览：技能、模块与命令</text>
-    <text class="fig-sub" x="34" y="103">五个技能及其内部模块，加上两个斜杠命令</text>
+    <text class="fig-sub" x="34" y="103">五个技能及其内部模块，加上三个斜杠命令</text>
   </g>
 
   <g id="section-skills">
@@ -174,11 +174,11 @@
     <rect class="section-pill" x="32" y="490" width="56" height="24" rx="12"/>
     <text class="section-pill-text" x="60" y="506">命令</text>
     <text class="section-title" x="100" y="506">斜杠命令</text>
-    <text class="section-meta" x="926" y="506">2 个命令</text>
+    <text class="section-meta" x="926" y="506">3 个命令</text>
   </g>
 
   <g id="cmd-notetrans">
-    <rect class="card edge-slash" x="33" y="531" width="438" height="62" rx="8"/>
+    <rect class="card edge-slash" x="33" y="531" width="286" height="62" rx="8"/>
     <rect class="bg-slash" x="45" y="523" width="50" height="20" rx="10"/>
     <text class="badge-text" x="70" y="537">slash</text>
     <text class="cmd" x="52" y="563">/NoteTrans</text>
@@ -186,10 +186,18 @@
   </g>
 
   <g id="cmd-notewritten">
-    <rect class="card edge-slash" x="489" y="531" width="438" height="62" rx="8"/>
-    <rect class="bg-slash" x="501" y="523" width="50" height="20" rx="10"/>
-    <text class="badge-text" x="526" y="537">slash</text>
-    <text class="cmd" x="508" y="563">/NoteWritten</text>
-    <text class="role" x="508" y="582">书面化表述，不改动内容</text>
+    <rect class="card edge-slash" x="337" y="531" width="286" height="62" rx="8"/>
+    <rect class="bg-slash" x="349" y="523" width="50" height="20" rx="10"/>
+    <text class="badge-text" x="374" y="537">slash</text>
+    <text class="cmd" x="356" y="563">/NoteWritten</text>
+    <text class="role" x="356" y="582">书面化表述，不改动内容</text>
+  </g>
+
+  <g id="cmd-noteexplain">
+    <rect class="card edge-slash" x="641" y="531" width="286" height="62" rx="8"/>
+    <rect class="bg-slash" x="653" y="523" width="50" height="20" rx="10"/>
+    <text class="badge-text" x="678" y="537">slash</text>
+    <text class="cmd" x="660" y="563">/NoteExplain</text>
+    <text class="role" x="660" y="582">通俗讲解文件内容，照顾细节理解</text>
   </g>
 </svg>

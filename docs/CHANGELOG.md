@@ -1,11 +1,16 @@
 # Changelog
 
-## [Unreleased]
+## [2.5.0] - 2026-12-15
+
+### Added
+
+- 新增斜杠命令 `/NoteExplain`（`commands/NoteExplain.md`）：以领域权威讲解者身份、面向注意力与阅读存在困难的学生，用通俗细致的语言讲解用户提供的笔记或问题；三份 README 命令表、总览与工作流 SVG、共享工作流概览同步登记。
 
 ### Changed
 
+- 插件版本升至 2.5.0，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
 - RationisVolume 将 `logic` 重定义为逻辑审读（`references/flat/RationisVolume-logic.md`）：一次只处理一篇笔记，输入只读，只输出逻辑缺口、顺序调整与叙事线三节；缺口逐条写位置、缺什么、一句话解释与为什么缺了；顺序检查覆盖全文、二至四级标题、标题块与点内，按 `readable` 规则给出新顺序与新旧编号对应；叙事线按清晰、易懂、细致的要求展开，禁止报菜名式罗列。删除旧的主线、分支、关系类型、六类断裂、回忆提示、来源范围与节点图；MachinaNotarum 产物改为默认不读取，仅在用户主动提起时参考。
-- 同步更新 `skills/RationisVolume/SKILL.md`、`readable`、`refine`、`MachinaNotarum/SKILL.md`、`shared/fileops/fileops.md`、`shared/overview/overview.md`、`plugin.json`、三份 README、总览 SVG、工作流 SVG 与共享工作流副本、`docs/ROADMAP.md` 与 `docs/决策记录.md`。未新增模块、脚本或共享规范，不改版本号。
+- 同步更新 `skills/RationisVolume/SKILL.md`、`readable`、`refine`、`MachinaNotarum/SKILL.md`、`shared/fileops/fileops.md`、`shared/overview/overview.md`、`plugin.json`、三份 README、总览 SVG、工作流 SVG 与共享工作流副本、`docs/ROADMAP.md` 与 `docs/决策记录.md`。未新增模块、脚本或共享规范。
 
 ## [2.3.1] - 2026-12-15
 

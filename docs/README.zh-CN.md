@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.3.1" src="https://img.shields.io/badge/version-2.3.1-3fb950">
+  <img alt="version 2.5.0" src="https://img.shields.io/badge/version-2.5.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -32,12 +32,13 @@
 |---|---|---|
 | `/NoteTrans` | 就地翻译笔记并标注专有名词 | `commands/NoteTrans.md` |
 | `/NoteWritten` | 把笔记书面化，表述清晰简洁，不改内容 | `commands/NoteWritten.md` |
+| `/NoteExplain` | 用通俗、细致的语言讲解笔记内容，照顾注意力与阅读困难 | `commands/NoteExplain.md` |
 
 ## 工作流
 
 <p align="center"><img src="assets/syntacis-workflow.svg" alt="Syntacis 三阶段工作流总览：技能模块、斜杠命令与人工节点的协作关系" width="960"></p>
 
-五个技能、两个斜杠命令与人工判断沿三个 phase 协作：Phase 1 完成目录、图片与文本管线预处理；Phase 2 做内容增补、合并剪枝与可读性提升；Phase 3 中，`machina` 汇聚 `compiled` 与 `clusters`，`logic` 默认读取笔记并给出逻辑缺口、顺序调整与叙事讲解，仅在用户指定时参考 `machina` 产物，其结果与可读性提升的结果一起汇入人工梳理逻辑。`written`、`squeeze`、`enrich` 是虚线可选小节点，可放入工作流或省略。
+五个技能、三个斜杠命令与人工判断沿三个 phase 协作：Phase 1 完成目录、图片与文本管线预处理；Phase 2 做内容增补、合并剪枝、可读性提升与三级标题块内顺序精修；Phase 3 中，`machina` 汇聚 `compiled` 与 `clusters`，`logic` 默认读取笔记并给出逻辑缺口、顺序调整与叙事讲解，仅在用户指定时参考 `machina` 产物，其结果与可读性提升的结果一起汇入人工梳理逻辑，随后可按需用 `/NoteExplain` 通俗讲解。`written`、`squeeze`、`enrich` 是虚线可选小节点，可放入工作流或省略。
 
 ## 目录
 
