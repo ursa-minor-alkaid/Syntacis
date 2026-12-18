@@ -24,7 +24,7 @@
 | NovumVolume | 已有笔记增补：把子笔记合并进母笔记，为图片批量生成描述，联网补充完善略写内容 | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、图片引用格式化、文件追踪 | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | 课程笔记原子化与聚类：结构感知切块、并发抽取核心实体、每讲一份 Markdown 实体清单、跨讲同义归并、主题分簇、本地自检 | `skills/MachinaNotarum/SKILL.md` |
-| RationisVolume | 笔记可读性整理与理解：重构人工笔记的标题骨架，按判据剪枝并清理无信息量空话，对 AI 生成的大量 Markdown 按档位做机械语义压缩，无损重构版面形态，按三级标题分块调整块内内容顺序并少量补充衔接且保留一、二级标题与章节结构，从单篇或多篇笔记整理有依据的逻辑线、定位逻辑断裂与待补内容、给出讲解顺序建议，并可选生成逻辑节点图 | `skills/RationisVolume/SKILL.md` |
+| RationisVolume | 笔记可读性整理与理解：重构人工笔记的标题骨架，按判据剪枝并清理无信息量空话，对 AI 生成的大量 Markdown 按档位做机械语义压缩，无损重构版面形态，按三级标题分块调整块内内容顺序并少量补充衔接且保留一、二级标题与章节结构，对单篇笔记做逻辑审读：指出逻辑缺口，检查全文与二至四级标题及点内顺序，按标题编号规则给出新顺序与新旧编号对应，并把调整后的全文讲成清晰、易懂、细致的叙事 | `skills/RationisVolume/SKILL.md` |
 
 ### 命令
 
@@ -37,7 +37,7 @@
 
 <p align="center"><img src="assets/syntacis-workflow.svg" alt="Syntacis 三阶段工作流总览：技能模块、斜杠命令与人工节点的协作关系" width="960"></p>
 
-五个技能、两个斜杠命令与人工判断沿三个 phase 协作：Phase 1 完成目录、图片与文本管线预处理；Phase 2 做内容增补、合并剪枝与可读性提升；Phase 3 由 `machina` 汇聚 `compiled` 与 `clusters`，`logic` 给出逻辑参考，并与可读性提升的结果一起汇入人工梳理逻辑。`written`、`squeeze`、`enrich` 是虚线可选小节点，可放入工作流或省略。
+五个技能、两个斜杠命令与人工判断沿三个 phase 协作：Phase 1 完成目录、图片与文本管线预处理；Phase 2 做内容增补、合并剪枝与可读性提升；Phase 3 中，`machina` 汇聚 `compiled` 与 `clusters`，`logic` 默认读取笔记并给出逻辑缺口、顺序调整与叙事讲解，仅在用户指定时参考 `machina` 产物，其结果与可读性提升的结果一起汇入人工梳理逻辑。`written`、`squeeze`、`enrich` 是虚线可选小节点，可放入工作流或省略。
 
 ## 目录
 

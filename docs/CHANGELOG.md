@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- RationisVolume 将 `logic` 重定义为逻辑审读（`references/flat/RationisVolume-logic.md`）：一次只处理一篇笔记，输入只读，只输出逻辑缺口、顺序调整与叙事线三节；缺口逐条写位置、缺什么、一句话解释与为什么缺了；顺序检查覆盖全文、二至四级标题、标题块与点内，按 `readable` 规则给出新顺序与新旧编号对应；叙事线按清晰、易懂、细致的要求展开，禁止报菜名式罗列。删除旧的主线、分支、关系类型、六类断裂、回忆提示、来源范围与节点图；MachinaNotarum 产物改为默认不读取，仅在用户主动提起时参考。
+- 同步更新 `skills/RationisVolume/SKILL.md`、`readable`、`refine`、`MachinaNotarum/SKILL.md`、`shared/fileops/fileops.md`、`shared/overview/overview.md`、`plugin.json`、三份 README、总览 SVG、工作流 SVG 与共享工作流副本、`docs/ROADMAP.md` 与 `docs/决策记录.md`。未新增模块、脚本或共享规范，不改版本号。
+
 ## [2.3.1] - 2026-12-15
 
 ### Added

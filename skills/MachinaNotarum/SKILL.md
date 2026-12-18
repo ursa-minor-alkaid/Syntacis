@@ -9,7 +9,7 @@ description: 把已清洗的课程 Markdown/TXT 切成结构块，用脚本并�
 
 输入是已经完成格式转换、去噪、标准化与中文翻译的课程 Markdown 或 TXT。产出是 `<run>/compiled/<序号>.md`，每讲一份按小节分组的核心实体清单，以及 `<run>/clusters/` 下的全局术语索引、主题簇清单与原子映射。每条原子只有一个模型字段 `atom`（核心实体名词短语）；`id`、`chunk_id`、`doc`、`order`、`section_path` 由代码写死，留在账本里供溯源。需要完整 JSONL 时加 `--jsonl-dir` 另存。
 
-PPT、PDF、录音转写、噪声清理、翻译、逻辑串联与成品笔记都不在范围内。用户提出这些需求时，说明本技能不含该阶段并停止。同一小节内的重复实体会被去掉，跨讲去重与主题聚类由阶段 3 完成，逻辑线整理交给 `RationisVolume` 的 `logic` 模块；该模块只读 `compiled/` 与 `clusters/` 产物，不回写本技能产物。
+PPT、PDF、录音转写、噪声清理、翻译、逻辑串联与成品笔记都不在范围内。用户提出这些需求时，说明本技能不含该阶段并停止。同一小节内的重复实体会被去掉，跨讲去重与主题聚类由阶段 3 完成。逻辑审读交给 `RationisVolume` 的 `logic` 模块；该模块默认只读原笔记，只在用户主动提起时才参考本技能的 `compiled/` 与 `clusters/` 产物，不写回本技能产物。
 
 ## 变量
 
@@ -186,7 +186,7 @@ python "<skill>/scripts/cluster_atoms.py" "<run>/atomize/atomize_cache.jsonl" `
 | 跨讲合并术语数、阈值边界对数、失败与未判定批次、Token 与估算费用 | `cluster/cluster-report.txt` |
 | 全局术语索引、主题簇清单、原子映射 | `clusters/terms.md`、`clusters/clusters.md`、`clusters/cluster_map.jsonl` |
 
-还要说清遗留风险：atom 粒度可能偏粗或偏碎，概括标签不逐字对应原文，图片内容按规则忽略，同一小节去重可能误合并措辞相同的实体，相似度阈值可能漏掉写法差异大的同义术语，簇为单层单归属。产物只提供实体清单与主题分组，不包含逻辑关系；需要逻辑线时由 `RationisVolume` 的 `logic` 模块读取这些产物后另行整理。
+还要说清遗留风险：atom 粒度可能偏粗或偏碎，概括标签不逐字对应原文，图片内容按规则忽略，同一小节去重可能误合并措辞相同的实体，相似度阈值可能漏掉写法差异大的同义术语，簇为单层单归属。产物只提供实体清单与主题分组，不包含逻辑关系；用户主动提起时，这些产物可供 `RationisVolume` 的 `logic` 模块统一术语与核对覆盖，但不能充当逻辑缺口或顺序判断的证据；`logic` 默认只读原笔记。
 
 ---
 
@@ -221,4 +221,4 @@ python "<skill>/scripts/cluster_atoms.py" "<run>/atomize/atomize_cache.jsonl" `
 
 ## 边界
 
-原子只有 `atom` 一个模型字段，写名词短语，不写定义展开、断言句、自测题、GAP 或图片说明。英文术语、分子名、基因名、药物名与数值必须与原文一致，不得捏造。`<img>` 与纯图片内容忽略，不猜图里的知识。原子只由 `atomize.py` 产出，不手工改 `compiled/`；`clusters/` 同样只由 `cluster_atoms.py` 产出，不手工改。要换行为就改配置或 Prompt，改完重跑该批块或该批次。跨讲去重与主题聚类由阶段 3 完成。逻辑串联与成品笔记不在本技能范围内；逻辑线由 `RationisVolume` 的 `logic` 模块只读消费本技能产物后另行整理，不写回 `compiled/` 或 `clusters/`。`scripts/` 下的算法脚本不改；需要换行为时改配置或提示词。
+原子只有 `atom` 一个模型字段，写名词短语，不写定义展开、断言句、自测题、GAP 或图片说明。英文术语、分子名、基因名、药物名与数值必须与原文一致，不得捏造。`<img>` 与纯图片内容忽略，不猜图里的知识。原子只由 `atomize.py` 产出，不手工改 `compiled/`；`clusters/` 同样只由 `cluster_atoms.py` 产出，不手工改。要换行为就改配置或 Prompt，改完重跑该批块或该批次。跨讲去重与主题聚类由阶段 3 完成。逻辑串联与成品笔记不在本技能范围内；需要逻辑审读时由 `RationisVolume` 的 `logic` 负责，该模块默认只读原笔记，只在用户主动提起时参考本技能产物，不写回 `compiled/` 或 `clusters/`。`scripts/` 下的算法脚本不改；需要换行为时改配置或提示词。

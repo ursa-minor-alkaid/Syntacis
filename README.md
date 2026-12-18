@@ -24,7 +24,7 @@ Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思
 | NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, and fill in abbreviated or under-explained content by web search | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | Course-note atomization and clustering: structure-aware chunking, concurrent core-entity extraction, per-lecture Markdown entity lists, cross-lecture synonym merging, topic clustering, and local self-checks | `skills/MachinaNotarum/SKILL.md` |
-| RationisVolume | Readability and comprehension work: structural rewrite, detail pruning and filler removal for human notes, tiered semantic compression for large AI-generated Markdown, lossless layout restructuring, H3-chunked order refinement that reorders content inside each `###` section with light transitions while keeping the H1/H2 structure, and evidence-based logic threads that locate logical gaps, suggest an explanation order, and optionally draw a node diagram | `skills/RationisVolume/SKILL.md` |
+| RationisVolume | Readability and comprehension work: structural rewrite, detail pruning and filler removal for human notes, tiered semantic compression for large AI-generated Markdown, lossless layout restructuring, H3-chunked order refinement that reorders content inside each `###` section with light transitions while keeping the H1/H2 structure, and standalone logic review of one note that finds logical gaps, checks whole-note and H2-H4 heading order, proposes a new order with old/new numbering, and presents the reordered note as a clear, easy-to-follow, detailed narrative | `skills/RationisVolume/SKILL.md` |
 
 ### Commands
 
@@ -37,7 +37,7 @@ Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思
 
 <p align="center"><img src="docs/assets/syntacis-workflow-en.svg" alt="Syntacis three-phase workflow overview: skills, modules, slash commands and human review" width="960"></p>
 
-Five skills, two slash commands and human review cooperate across three phases: Phase 1 preprocesses folders, images and the text pipeline; Phase 2 enriches content, merges and prunes, and improves readability; Phase 3 aggregates `compiled` and `clusters` in `machina`, adds a logic reference from `logic`, and hands the readability result and the logic reference to human logic review. `written`, `squeeze` and `enrich` are optional dashed nodes that can be included or skipped.
+Five skills, two slash commands and human review cooperate across three phases: Phase 1 preprocesses folders, images and the text pipeline; Phase 2 enriches content, merges and prunes, and improves readability; Phase 3 builds `compiled` and `clusters` in `machina` and runs a standalone `logic` review that finds gaps, checks heading order, maps old and new numbering, and narrates the note; `logic` reads the note by default and references `machina` outputs only when the user asks, and its result together with the readability result feeds human logic review. `written`, `squeeze` and `enrich` are optional dashed nodes that can be included or skipped.
 
 ## Layout
 

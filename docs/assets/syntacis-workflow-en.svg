@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 908" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Syntacis Note Workflow Overview</title>
-  <desc id="fig-desc">Three-phase view of how the five Syntacis skills, two slash commands and human review cooperate. Phase 1 includes initialization, image formatting and placement, extraction and cleaning, optional written rewrite, standardization, translation and image deletion. Phase 2 includes image content enrichment, merging and pruning, and readability improvement. Phase 3 includes machina with compiled and clusters nested inside its card, logic providing a logic reference, and human logic review receiving input from both readability improvement and logic. Each node's top-left badge marks its source; dashed capsules are optional small nodes.</desc>
+  <desc id="fig-desc">Three-phase view of how the five Syntacis skills, two slash commands and human review cooperate. Phase 1 includes initialization, image formatting and placement, extraction and cleaning, optional written rewrite, standardization, translation and image deletion. Phase 2 includes image content enrichment, merging and pruning, and readability improvement. Phase 3 includes machina with compiled and clusters nested inside its card, logic providing gap, order and narrative review, and human logic review receiving input from both readability improvement and logic; logic references machina outputs only when the user asks. Each node's top-left badge marks its source; dashed capsules are optional small nodes.</desc>
   <style>
     svg {
       --paper: #FAF3E3;
@@ -115,6 +115,10 @@
       fill: none; stroke: var(--ink); stroke-width: 1.5;
       stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow);
     }
+    .link-opt {
+      fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3;
+      stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow);
+    }
     .arrow-head { fill: var(--ink); }
 
     .legend-label { fill: var(--ink); font-size: 12px; font-weight: 600; }
@@ -136,7 +140,7 @@
     <rect class="eyebrow" x="32" y="32" width="208" height="24" rx="12"/>
     <text class="eyebrow-text" x="46" y="48">SYNTACIS / WORKFLOW MAP</text>
     <text class="header-meta" x="928" y="48">3 PHASES · 5 SKILLS · 2 SLASH</text>
-    <text class="fig-title" x="32" y="82">Syntacis Note Workflow: From Raw Material to a Logic Thread</text>
+    <text class="fig-title" x="32" y="82">Syntacis Note Workflow: From Raw Material to a Logic Review</text>
     <text class="fig-sub" x="34" y="103">Five skills, two slash commands and human review, joined by three phases into one note-processing path</text>
   </g>
 
@@ -261,7 +265,7 @@
     <rect class="panel" x="33" y="604" width="894" height="212" rx="12"/>
     <rect class="phase-tab" x="48" y="618" width="88" height="24" rx="12"/>
     <text class="phase-tab-text" x="92" y="634">PHASE 3</text>
-    <text class="phase-note" x="172" y="634">Clustering · logic reference · human review</text>
+    <text class="phase-note" x="172" y="634">Clustering · logic review · human review</text>
 
     <g id="node-human-logic">
       <path class="manual" d="M78 688 H218 L228 698 V742 L218 752 H78 L68 742 V698 Z"/>
@@ -275,7 +279,7 @@
       <rect class="card edge-rationis" x="260" y="686" width="184" height="68" rx="8"/>
       <rect class="bg-rationis" x="272" y="678" width="72" height="20" rx="10"/>
       <text class="badge-text" x="308" y="692">rationis</text>
-      <text class="node-title" x="352" y="717">LLM logic reference</text>
+      <text class="node-title" x="352" y="717">LLM logic review</text>
       <text class="node-sub sub-rationis" x="352" y="735">logic</text>
     </g>
 
@@ -284,7 +288,7 @@
       <rect class="bg-machina" x="484" y="664" width="64" height="20" rx="10"/>
       <text class="badge-text" x="516" y="678">machina</text>
       <text class="node-title start" x="488" y="702">machina</text>
-      <text class="node-sub sub-machina start" x="556" y="702">Aggregates outputs for logic.</text>
+      <text class="node-sub sub-machina start" x="556" y="702">Outputs feed logic on request.</text>
       <text class="node-sub sub-machina start" x="488" y="722">chunk · atomize · cluster</text>
       <rect class="artifact" x="700" y="716" width="94" height="24" rx="12"/>
       <text class="artifact-text" x="747" y="732">compiled</text>
@@ -305,7 +309,7 @@
     <path class="link" d="M580 540 H542"/>
     <path class="link" d="M380 540 H160 Q148 540 148 552 V686"/>
     <path class="link" d="M640 572 V670"/>
-    <path class="link" d="M472 720 H446"/>
+    <path class="link-opt" d="M472 720 H446"/>
     <path class="link" d="M260 720 H230"/>
   </g>
 
