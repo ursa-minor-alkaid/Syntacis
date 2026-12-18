@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.5.0" src="https://img.shields.io/badge/version-2.5.0-3fb950">
+  <img alt="version 2.5.1" src="https://img.shields.io/badge/version-2.5.1-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -117,4 +117,4 @@ Syntacis/
 - TexturaNexus: no additional runtime dependencies.
 - NovumVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `depict.toml`).
 - MachinaNotarum: Python 3.11+, `pydantic`, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `atomize.toml` and `cluster.toml`).
-- RationisVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `refine.toml`).
+- RationisVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `DEEPSEEK_API_KEY`, per `api_key_env` in `refine.toml`).

@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.5.0" src="https://img.shields.io/badge/version-2.5.0-3fb950">
+  <img alt="version 2.5.1" src="https://img.shields.io/badge/version-2.5.1-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
 </p>
 
@@ -117,4 +117,4 @@ Syntacis/
 - TexturaNexus：无额外运行时依赖。
 - NovumVolume：Python 3.11+、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `depict.toml` 的 `api_key_env` 为准）
 - MachinaNotarum：Python 3.11+、`pydantic`、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `atomize.toml` 与 `cluster.toml` 的 `api_key_env` 为准）
-- RationisVolume：Python 3.11+、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `refine.toml` 的 `api_key_env` 为准）
+- RationisVolume：Python 3.11+、`openai`；需要密钥环境变量（默认 `DEEPSEEK_API_KEY`，以 `refine.toml` 的 `api_key_env` 为准）

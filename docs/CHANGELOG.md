@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.5.1] - 2026-12-15
+
+### Changed
+
+- 插件版本升至 2.5.1，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
+- RationisVolume 的 `refine` 默认接口改为 DeepSeek：`base_url` 默认 `https://api.deepseek.com/v1`，`api_key_env` 默认 `DEEPSEEK_API_KEY`，文本模型默认 `deepseek-flash`（DeepSeek V4.1 Flash），`temperature` 默认 `1.0`、`max_output_tokens` 默认 `32768`、`timeout` 默认 `240` 秒；脚本内建模板、配置模板、`RationisVolume-refine.md`、`docs/接口配置.md` 与三份 README 的依赖说明同步更新。
+- `refine` 的默认系统提示词改为按主题归拢段落与列表项、核心内容在前、以段落和列表项为整体调序、只在主题切换处补少量过渡，原顺序已清楚时保留原顺序；拼装时统一二至四级标题前空行与相邻二级标题块之间的分隔线，代码块不参与版式调整；脚本、配置模板与参考文档同步更新。
+
 ## [2.5.0] - 2026-12-15
 
 ### Added

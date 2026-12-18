@@ -33,9 +33,9 @@ refine_notes.py —— 顺序精修（RationisVolume-refine 功能）
     --no-auto-install     缺少依赖库时不自动安装
     --install-deps        只安装依赖后退出
 
-密钥配置（只读环境变量，不落盘；环境变量名可在 [api] api_key_env 中修改）：
-    [Environment]::SetEnvironmentVariable("OPENAI_API_KEY", "你的密钥", "User")
-    重开终端 / Trae 后生效；临时用可写 $env:OPENAI_API_KEY = "你的密钥"
+密钥配置（只读环境变量，不落盘；环境变量名可在 [api] api_key_env 中修改，默认 DEEPSEEK_API_KEY）：
+    [Environment]::SetEnvironmentVariable("DEEPSEEK_API_KEY", "你的密钥", "User")
+    重开终端 / Trae 后生效；临时用可写 $env:DEEPSEEK_API_KEY = "你的密钥"
 
 输出：
     - {output.dir}/notes/<笔记标识>/chunks/chunk_NNNN.md   分块小文件（处理结果直接覆盖）
@@ -113,26 +113,29 @@ RUN_DIR = PROJECT_ROOT / "ai" / "RationisVolume"
 DEFAULT_CONFIG_PATH = RUN_DIR / "refine.toml"
 
 DEFAULT_SYSTEM_PROMPT = (
-    "整理给出的 Markdown 分块，调整句、段和列表项的先后顺序，使内容连贯、易读、流畅、清晰。\n"
-    "只在当前三级标题块内整理顺序；开头保留原三级标题行，不新增、删除或改写一级至三级标题。"
-    "可以改写句子与衔接，允许少量补充过渡或解释性文字，不得新增事实、数据、引用，不得添加过多内容，不得删去原有信息。\n"
+    "整理给出的 Markdown 分块，让读者能按顺序抓住本块的核心内容：同一主题的段落或列表项放在一起，"
+    "核心内容在前，说明、例子与限制条件在后；步骤、时间线及与编号对应的列表保持原顺序。\n"
+    "以段落和列表项为整体调序，不拆散、不合并；段落内只在各句独立、互换后指代与衔接仍清楚时调整句序。"
+    "只在主题切换处补少量过渡，不逐句加连接词或无信息量的引导句；原顺序已清楚时保留原顺序。\n"
+    "只在当前三级标题块内整理，开头保留原三级标题行，不新增、删除或改写一级至三级标题。"
+    "可以改写句子、新增衔接，不得增加过多的事实、数据、引用或例子，不得删去原有信息。\n"
     "保留代码块、公式、表格、数字与单位、专有名词与术语、引用、链接、图片、警告与限制条件；不翻译，不改变原意。\n"
     "原样输出处理后的 Markdown 分块，不要添加前缀、说明、署名或生成来源说明，不要用整体代码围栏包裹。"
 )
 
 DEFAULT_CONFIG: dict = {
     "api": {
-        "base_url": "",
-        "api_key_env": "OPENAI_API_KEY",
-        "timeout": 120.0,
+        "base_url": "https://api.deepseek.com/v1",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "timeout": 240.0,
         "max_retries": 3,
         "backoff_base": 1.5,
         "backoff_cap": 30.0,
     },
     "model": {
-        "name": "gpt-4o-mini",
-        "temperature": 0.2,
-        "max_output_tokens": 4096,
+        "name": "deepseek-flash",
+        "temperature": 1.0,
+        "max_output_tokens": 32768,
     },
     "prompt": {
         "system": DEFAULT_SYSTEM_PROMPT,
@@ -156,18 +159,18 @@ CONFIG_TEMPLATE = f'''# refine 配置模板
 
 # ───────────── 接口与密钥 ─────────────
 [api]
-base_url = ""                    # 空则用 OpenAI 官方地址；中转或本地模型填完整的 /v1 地址
-api_key_env = "OPENAI_API_KEY"   # 只读环境变量，配置文件里不写明文密钥
-timeout = 120.0                  # 单次请求超时（秒）
+base_url = "https://api.deepseek.com/v1"  # DeepSeek 接口；空则用 OpenAI 官方地址，中转或本地模型填完整的 /v1 地址
+api_key_env = "DEEPSEEK_API_KEY"          # 只读环境变量，配置文件里不写明文密钥
+timeout = 240.0                  # 单次请求超时（秒）；默认开启思考模式，单块耗时较长
 max_retries = 3                  # 429 / 5xx / 超时的重试次数
 backoff_base = 1.5               # 指数退避基数：第 n 次重试等 backoff_base 的 n 次方秒
 backoff_cap = 30.0               # 单次退避上限（秒）
 
 # ───────────── 模型 ─────────────
 [model]
-name = "gpt-4o-mini"       # 文本对话模型；可按需换成其他 OpenAI 兼容模型
-temperature = 0.2
-max_output_tokens = 4096   # 思考类模型的推理 token 也计入该预算，勿设太小；0 为不传该参数
+name = "deepseek-flash"    # DeepSeek V4.1 Flash（旧名 deepseek-v4-flash 同样指向该模型）；可换成其他 OpenAI 兼容模型
+temperature = 1.0          # 思考模式下不生效；非思考模式或其他模型可按需调低
+max_output_tokens = 32768  # 思考类模型的推理 token 也计入该预算，勿设太小；0 为不传该参数
 
 # ───────────── 系统提示词（可直接修改）─────────────
 [prompt]
@@ -195,6 +198,7 @@ FENCE_CLOSE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})[ \t]*$")
 HEADING_RE = re.compile(r"^( {0,3})(#{1,6})(?:[ \t]+.*|[ \t]*)$")
 HEADING_PREFIX_RE = re.compile(r"^ {0,3}#{1,6}[ \t]*")
 HEADING_SUFFIX_RE = re.compile(r"[ \t]+#+[ \t]*$")
+THEMATIC_BREAK_RE = re.compile(r"^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$")
 
 
 class RefineError(Exception):
@@ -653,6 +657,40 @@ def prepare_artifacts(note: NoteState) -> None:
     write_manifest(note)
 
 
+def normalize_merged_layout(lines: list[str]) -> list[str]:
+    """统一拼装后的版式：二至四级标题前恰好一个空行，相邻二级标题块间用 --- 分隔。"""
+    fm_end = frontmatter_end(lines)
+    headings = top_level_headings(lines, fm_end)
+    heading_levels = {idx: lvl for idx, lvl, _ in headings}
+    separator_before: set[int] = set()
+    prev_top_lvl = None
+    for idx, lvl, _ in headings:
+        if lvl <= 2:
+            if lvl == 2 and prev_top_lvl == 2:
+                separator_before.add(idx)
+            prev_top_lvl = lvl
+
+    out: list[str] = []
+    for i, line in enumerate(lines):
+        lvl = heading_levels.get(i)
+        if lvl is None or lvl not in (2, 3, 4):
+            out.append(line)
+            continue
+        while out and not out[-1].strip():
+            out.pop()
+        if i in separator_before:
+            if out and THEMATIC_BREAK_RE.match(out[-1]):
+                out.pop()
+                while out and not out[-1].strip():
+                    out.pop()
+            if out:
+                out.extend(("", "---", ""))
+        elif out:
+            out.append("")
+        out.append(line)
+    return out
+
+
 def merge_note(note: NoteState) -> tuple[bytes | None, str | None]:
     """按清单顺序拼装固定段与分块，返回 (完整字节, 错误说明)。"""
     seg_texts: list[str] = []
@@ -673,8 +711,8 @@ def merge_note(note: NoteState) -> tuple[bytes | None, str | None]:
         if first_line.rstrip() != chunk.heading_line.rstrip():
             return None, f"分块 {chunk.cid} 的三级标题行与原文不一致"
         seg_texts.append(chunk_text)
-    merged_text = "\n".join(seg_texts)
-    merged_lines = merged_text.split("\n")
+    merged_lines = normalize_merged_layout("\n".join(seg_texts).split("\n"))
+    merged_text = "\n".join(merged_lines)
     merged_headings = [(lvl, line) for _, lvl, line in
                        top_level_headings(merged_lines, frontmatter_end(merged_lines))
                        if lvl <= 3]
