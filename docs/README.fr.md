@@ -4,6 +4,7 @@
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
   <img alt="version 2.5.1" src="https://img.shields.io/badge/version-2.5.1-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
+  <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img alt="License: MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red.svg"></a>
 </p>
 
 <p align="center"><a href="../README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | Français</p>
@@ -118,3 +119,7 @@ Syntacis/
 - NovumVolume : Python 3.11+, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `depict.toml`).
 - MachinaNotarum : Python 3.11+, `pydantic`, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `atomize.toml` et `cluster.toml`).
 - RationisVolume : Python 3.11+, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `DEEPSEEK_API_KEY`, définie par `api_key_env` dans `refine.toml`).
+
+## Licence
+
+Ce dépôt est sous [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc/blob/main/LICENSE). Cette licence source-available reprend les termes MIT en excluant Anthropic, PBC et les parties définies dans `LICENSE`. Le texte complet se trouve dans [LICENSE](../LICENSE).

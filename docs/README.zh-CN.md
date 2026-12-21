@@ -4,6 +4,7 @@
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
   <img alt="version 2.5.1" src="https://img.shields.io/badge/version-2.5.1-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
+  <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img alt="License: MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red.svg"></a>
 </p>
 
 <p align="center"><a href="../README.md">English</a> | 简体中文 | <a href="README.fr.md">Français</a></p>
@@ -118,3 +119,7 @@ Syntacis/
 - NovumVolume：Python 3.11+、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `depict.toml` 的 `api_key_env` 为准）
 - MachinaNotarum：Python 3.11+、`pydantic`、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `atomize.toml` 与 `cluster.toml` 的 `api_key_env` 为准）
 - RationisVolume：Python 3.11+、`openai`；需要密钥环境变量（默认 `DEEPSEEK_API_KEY`，以 `refine.toml` 的 `api_key_env` 为准）
+
+## 协议
+
+本仓库采用 [MIT + NO CLAUDE License（MITNC-1.0）](https://github.com/the-shop/mitnc/blob/main/LICENSE)。该协议为源码可用（source-available）协议，在 MIT 条款基础上排除 Anthropic, PBC 及 `LICENSE` 中定义的排除方，并非 OSI 开源协议。完整文本见 [LICENSE](../LICENSE)。

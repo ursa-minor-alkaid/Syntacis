@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- 新增根目录 `LICENSE`，采用 MIT + NO CLAUDE License（MITNC-1.0），版权归属 `Errui`，文本来源为 `https://github.com/the-shop/mitnc`。该协议为源码可用（source-available）协议，在 MIT 条款基础上排除 Anthropic, PBC 及 `LICENSE` 中定义的排除方。三份 README 增加协议徽章与协议说明。
+
 ## [2.5.1] - 2026-12-15
 
 ### Changed
