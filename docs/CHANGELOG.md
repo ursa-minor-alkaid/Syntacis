@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [2.6.0] - 2026-12-25
 
 ### Added
 
@@ -10,6 +10,7 @@
 
 ### Changed
 
+- 插件版本升至 2.6.0，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
 - 插件打包标准移除 Claude 适配，不再生成 `.claude-plugin/plugin.json`；新增 Z Code（`.zcode-plugin/plugin.json`）、Kimi Code（`.kimi-plugin/plugin.json`）与 TRAE（`.agents/plugins/marketplace.json`，复用 `.codex-plugin/plugin.json` 的 `skills` 声明）的适配。三份 README 的分发说明与 `docs/开发指南.md` 的打包约定同步更新，并写明不对 Claude 适配。
 
 ### Fixed
