@@ -49,6 +49,8 @@ Syntacis/
 ├── .gitmodules
 ├── AGENTS.md                # 协作约束
 ├── commands/                # 斜杠命令
+├── scripts/                 # 仓库级工具：package.py（构建发布包）
+├── .github/workflows/       # GitHub Actions：release.yml（推送后打包并发布到 Release）
 ├── skills/
 │   ├── OrdiNotarum/          # Git 子模块
 │   │   ├── SKILL.md
@@ -106,7 +108,7 @@ Syntacis/
 - 已克隆的父仓库：`git submodule update --init --recursive`
 - 客户端加载：读取根目录的 `plugin.json`，扫描 `skills/` 的直接子目录，把含 `SKILL.md` 的目录视为技能。
 - 更新子模块：在 `skills/OrdiNotarum` 内提交并推送后，回到本仓库执行 `git add skills/OrdiNotarum` 并提交，更新 gitlink；`skills/NovumVolume`、`skills/TexturaNexus`、`skills/MachinaNotarum` 与 `skills/RationisVolume` 直接在本仓库内修改并提交。
-- 分发：GitHub 自动生成的源码归档不含子模块内容，发布包需在已初始化子模块的工作区中打包；归档顶层保留 Agent Plugins 1.0 布局，适配 Z Code、Kimi Code、TRAE、Qoder、Cursor、Codex/ChatGPT、Antigravity 与 CodeBuddy。本插件不对 Claude 适配，也不提供 Claude Code 清单。
+- 分发：GitHub 自动生成的源码归档不含子模块内容，发布包需在已初始化子模块的工作区中打包；归档顶层保留 Agent Plugins 1.0 布局，适配 Z Code、Kimi Code、TRAE、Qoder、Cursor、Codex/ChatGPT、Antigravity 与 CodeBuddy。本插件不对 Claude 适配，也不提供 Claude Code 清单。推送改动 `plugin.json` 的提交会触发 `.github/workflows/release.yml`，构建 `syntacis-<version>.zip` 并上传到标签为 `v<version>` 的 GitHub Release（同名资产会覆盖）。
 
 ## 依赖
 

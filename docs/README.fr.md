@@ -49,6 +49,8 @@ Syntacis/
 ├── .gitmodules
 ├── AGENTS.md                # contraintes de collaboration
 ├── commands/                # commandes slash
+├── scripts/                 # outils du dépôt : package.py (construire l'archive de version)
+├── .github/workflows/       # GitHub Actions : release.yml (construire et publier sur push)
 ├── skills/
 │   ├── OrdiNotarum/          # sous-module Git
 │   │   ├── SKILL.md
@@ -106,7 +108,7 @@ Syntacis/
 - Dépôt déjà cloné : `git submodule update --init --recursive`
 - Chargement par le client : lire `plugin.json` à la racine, parcourir les sous-répertoires directs de `skills/` et traiter tout répertoire contenant `SKILL.md` comme une compétence.
 - Mise à jour du sous-module : valider et pousser dans `skills/OrdiNotarum`, puis exécuter `git add skills/OrdiNotarum` dans ce dépôt et valider le gitlink mis à jour ; `skills/NovumVolume`, `skills/TexturaNexus`, `skills/MachinaNotarum` et `skills/RationisVolume` sont modifiées et validées directement dans ce dépôt.
-- Distribution : les archives source générées par GitHub n'incluent pas le contenu des sous-modules ; les paquets de version doivent être construits depuis une copie de travail dont les sous-modules sont initialisés, et le paquet conserve la disposition Agent Plugins 1.0 à la racine de l'archive avec une adaptation pour Z Code, Kimi Code, TRAE, Qoder, Cursor, Codex/ChatGPT, Antigravity et CodeBuddy. L'extension n'est pas adaptée à Claude et ne fournit aucun manifeste Claude Code.
+- Distribution : les archives source générées par GitHub n'incluent pas le contenu des sous-modules ; les paquets de version doivent être construits depuis une copie de travail dont les sous-modules sont initialisés, et le paquet conserve la disposition Agent Plugins 1.0 à la racine de l'archive avec une adaptation pour Z Code, Kimi Code, TRAE, Qoder, Cursor, Codex/ChatGPT, Antigravity et CodeBuddy. L'extension n'est pas adaptée à Claude et ne fournit aucun manifeste Claude Code. Un push modifiant `plugin.json` déclenche `.github/workflows/release.yml`, qui construit `syntacis-<version>.zip` et le dépose dans la GitHub Release taguée `v<version>` (l'actif existant est remplacé).
 
 ## Dépendances
 

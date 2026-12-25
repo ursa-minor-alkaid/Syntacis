@@ -49,6 +49,8 @@ Syntacis/
 ├── .gitmodules
 ├── AGENTS.md                # collaboration constraints
 ├── commands/                # slash commands
+├── scripts/                 # repo-level tools: package.py (build release zip)
+├── .github/workflows/       # GitHub Actions: release.yml (build and publish on push)
 ├── skills/
 │   ├── OrdiNotarum/          # Git submodule
 │   │   ├── SKILL.md
@@ -106,7 +108,7 @@ Syntacis/
 - Existing clone: `git submodule update --init --recursive`
 - Client loading: read `plugin.json` at the root, scan direct subdirectories of `skills/`, and treat every directory containing `SKILL.md` as a skill.
 - Updating the submodule: commit and push inside `skills/OrdiNotarum`, then run `git add skills/OrdiNotarum` in this repository and commit the updated gitlink. `skills/TexturaNexus`, `skills/NovumVolume`, `skills/MachinaNotarum` and `skills/RationisVolume` are edited and committed directly in this repository.
-- Distribution: GitHub source archives do not include submodule contents, so build release packages from a worktree with initialized submodules; the archive keeps the Agent Plugins 1.0 layout at its root and is adapted for Z Code, Kimi Code, TRAE, Qoder, Cursor, Codex/ChatGPT, Antigravity and CodeBuddy. The plugin does not support Claude and ships no Claude Code manifest.
+- Distribution: GitHub source archives do not include submodule contents, so build release packages from a worktree with initialized submodules; the archive keeps the Agent Plugins 1.0 layout at its root and is adapted for Z Code, Kimi Code, TRAE, Qoder, Cursor, Codex/ChatGPT, Antigravity and CodeBuddy. The plugin does not support Claude and ships no Claude Code manifest. Pushing a commit that changes `plugin.json` runs `.github/workflows/release.yml`, which builds `syntacis-<version>.zip` and uploads it to the GitHub Release tagged `v<version>` (an existing asset is replaced).
 
 ## Dependencies
 
