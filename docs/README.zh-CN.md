@@ -21,7 +21,7 @@
 
 | 技能 | 用途 | 入口 |
 |---|---|---|
-| OrdiNotarum | 通用笔记整理：提取、去噪、规范化、导出 | `skills/OrdiNotarum/SKILL.md` |
+| OrdiNotarum | 通用笔记整理：提取、去噪、规范化、导出、B 站与 YouTube 音视频下载、通义听悟转写 | `skills/OrdiNotarum/SKILL.md` |
 | NovumVolume | 已有笔记增补：把子笔记合并进母笔记，为图片批量生成描述，联网补充完善略写内容 | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、图片引用格式化、文件追踪 | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | 课程笔记原子化与聚类：结构感知切块、并发抽取核心实体、每讲一份 Markdown 实体清单、跨讲同义归并、主题分簇、本地自检 | `skills/MachinaNotarum/SKILL.md` |
@@ -53,7 +53,7 @@ Syntacis/
 │   ├── OrdiNotarum/          # Git 子模块
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   ├── scripts/
+│   │   ├── scripts/          # fetch_media.py · tingwu_transcribe.js
 │   │   └── local/            # 已忽略
 │   ├── NovumVolume/          # 直接跟踪
 │   │   ├── SKILL.md
@@ -115,6 +115,8 @@ Syntacis/
 - `md2pdf.py`：markdown-it-py、Markdown Preview Enhanced 扩展、Chrome 或 Edge
 - `md2docx.py`：python-docx、markdown-it-py
 - `mineru_api.py`：仅标准库；需要环境变量 `MINERU_API_TOKEN`
+- `fetch_media.py`：yt-dlp、ffmpeg
+- `tingwu_transcribe.js`：Node.js、playwright
 - TexturaNexus：无额外运行时依赖。
 - NovumVolume：Python 3.11+、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `depict.toml` 的 `api_key_env` 为准）
 - MachinaNotarum：Python 3.11+、`pydantic`、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `atomize.toml` 与 `cluster.toml` 的 `api_key_env` 为准）

@@ -21,7 +21,7 @@ Intention du projet et notes de maintenance (en chinois) : [项目思想](项目
 
 | Compétence | Rôle | Point d'entrée |
 |---|---|---|
-| OrdiNotarum | Organisation générale des notes : extraction, débruitage, normalisation, export | `skills/OrdiNotarum/SKILL.md` |
+| OrdiNotarum | Organisation générale des notes : extraction, débruitage, normalisation, export, téléchargement audio/vidéo depuis Bilibili et YouTube, transcription avec Tongyi Tingwu | `skills/OrdiNotarum/SKILL.md` |
 | NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, complétion des contenus abrégés par recherche web | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | Structure de projet : vérification de la structure PARA, regroupement par similarité, mise en forme des références d'images, suivi de fichiers | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | Atomisation et regroupement de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, fusion des synonymes entre séances, regroupement thématique, autocontrôles locaux | `skills/MachinaNotarum/SKILL.md` |
@@ -53,7 +53,7 @@ Syntacis/
 │   ├── OrdiNotarum/          # sous-module Git
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   ├── scripts/
+│   │   ├── scripts/          # fetch_media.py · tingwu_transcribe.js
 │   │   └── local/            # ignoré
 │   ├── NovumVolume/          # suivi directement
 │   │   ├── SKILL.md
@@ -115,6 +115,8 @@ Syntacis/
 - `md2pdf.py` : markdown-it-py, extension Markdown Preview Enhanced, Chrome ou Edge
 - `md2docx.py` : python-docx, markdown-it-py
 - `mineru_api.py` : bibliothèque standard uniquement ; nécessite la variable d'environnement `MINERU_API_TOKEN`
+- `fetch_media.py` : yt-dlp, ffmpeg
+- `tingwu_transcribe.js` : Node.js, playwright
 - TexturaNexus : aucune dépendance d'exécution supplémentaire.
 - NovumVolume : Python 3.11+, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `depict.toml`).
 - MachinaNotarum : Python 3.11+, `pydantic`, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `atomize.toml` et `cluster.toml`).

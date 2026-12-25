@@ -118,8 +118,8 @@
     <text class="tag tag-git-text" x="406" y="165">Git 子模块</text>
     <text class="name" x="52" y="193">OrdiNotarum</text>
     <text class="path" x="452" y="193">skills/OrdiNotarum</text>
-    <text class="mods" x="52" y="215">模块 wash · standardize · extract · export</text>
-    <text class="role" x="52" y="235">提取 · 去噪 · 规范化 · 导出</text>
+    <text class="mods" x="52" y="215">模块 wash · standardize · extract · export · media</text>
+    <text class="role" x="52" y="235">提取 · 去噪 · 规范化 · 导出 · 音视频下载与转写</text>
   </g>
 
   <g id="skill-NovumVolume">

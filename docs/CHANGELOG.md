@@ -5,6 +5,7 @@
 ### Added
 
 - 新增根目录 `LICENSE`，采用 MIT + NO CLAUDE License（MITNC-1.0），版权归属 `Errui`，文本来源为 `https://github.com/the-shop/mitnc`。该协议为源码可用（source-available）协议，在 MIT 条款基础上排除 Anthropic, PBC 及 `LICENSE` 中定义的排除方。三份 README 增加协议徽章与协议说明。
+- OrdiNotarum 新增媒体模块（`media`，`references/OrdiNotarum-media.md`）：使用 `scripts/fetch_media.py`（yt-dlp 与 ffmpeg）下载 B 站与 YouTube 音视频并转为音频，使用 `scripts/tingwu_transcribe.js`（Node.js 与 playwright）驱动通义听悟网页端完成转写并导出 docx；视频音频输出到 `<project_root>/archives/视频、音频资料下载/{课程名称}/`，docx 输出到 `<project_root>/archives/视频文字提取稿/`，Markdown 输出到 `<project_root>/resources/{课程名称}-视频文字提取稿/`，登录态与状态保存在 `<project_root>/local/tingwu/`。同步更新两张总览 SVG、`plugin.json` 描述与关键词、三份 README 的技能表、目录树与依赖说明、`docs/接口配置.md`。
 
 ### Changed
 

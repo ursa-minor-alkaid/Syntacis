@@ -21,7 +21,7 @@ Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思
 
 | Skill | Purpose | Entry point |
 |---|---|---|
-| OrdiNotarum | General note organization: extraction, denoising, standardization, export | `skills/OrdiNotarum/SKILL.md` |
+| OrdiNotarum | General note organization: extraction, denoising, standardization, export, Bilibili and YouTube audio/video download, and Tongyi Tingwu transcription | `skills/OrdiNotarum/SKILL.md` |
 | NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, and fill in abbreviated or under-explained content by web search | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | Course-note atomization and clustering: structure-aware chunking, concurrent core-entity extraction, per-lecture Markdown entity lists, cross-lecture synonym merging, topic clustering, and local self-checks | `skills/MachinaNotarum/SKILL.md` |
@@ -53,7 +53,7 @@ Syntacis/
 │   ├── OrdiNotarum/          # Git submodule
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   ├── scripts/
+│   │   ├── scripts/          # fetch_media.py · tingwu_transcribe.js
 │   │   └── local/            # ignored
 │   ├── NovumVolume/          # tracked directly
 │   │   ├── SKILL.md
@@ -115,6 +115,8 @@ Syntacis/
 - `md2pdf.py`: markdown-it-py, Markdown Preview Enhanced extension, Chrome or Edge
 - `md2docx.py`: python-docx, markdown-it-py
 - `mineru_api.py`: standard library only; requires the `MINERU_API_TOKEN` environment variable
+- `fetch_media.py`: yt-dlp, ffmpeg
+- `tingwu_transcribe.js`: Node.js, playwright
 - TexturaNexus: no additional runtime dependencies.
 - NovumVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `depict.toml`).
 - MachinaNotarum: Python 3.11+, `pydantic`, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `atomize.toml` and `cluster.toml`).
