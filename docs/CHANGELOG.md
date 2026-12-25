@@ -6,6 +6,10 @@
 
 - 新增根目录 `LICENSE`，采用 MIT + NO CLAUDE License（MITNC-1.0），版权归属 `Errui`，文本来源为 `https://github.com/the-shop/mitnc`。该协议为源码可用（source-available）协议，在 MIT 条款基础上排除 Anthropic, PBC 及 `LICENSE` 中定义的排除方。三份 README 增加协议徽章与协议说明。
 
+### Changed
+
+- 插件打包标准移除 Claude 适配，不再生成 `.claude-plugin/plugin.json`；新增 Z Code（`.zcode-plugin/plugin.json`）、Kimi Code（`.kimi-plugin/plugin.json`）与 TRAE（`.agents/plugins/marketplace.json`，复用 `.codex-plugin/plugin.json` 的 `skills` 声明）的适配。三份 README 的分发说明与 `docs/开发指南.md` 的打包约定同步更新，并写明不对 Claude 适配。
+
 ## [2.5.1] - 2026-12-15
 
 ### Changed

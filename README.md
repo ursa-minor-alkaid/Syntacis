@@ -106,7 +106,7 @@ Syntacis/
 - Existing clone: `git submodule update --init --recursive`
 - Client loading: read `plugin.json` at the root, scan direct subdirectories of `skills/`, and treat every directory containing `SKILL.md` as a skill.
 - Updating the submodule: commit and push inside `skills/OrdiNotarum`, then run `git add skills/OrdiNotarum` in this repository and commit the updated gitlink. `skills/TexturaNexus`, `skills/NovumVolume`, `skills/MachinaNotarum` and `skills/RationisVolume` are edited and committed directly in this repository.
-- Distribution: GitHub source archives do not include submodule contents. Build release packages from a worktree with initialized submodules; the archive keeps the Agent Plugins 1.0 layout at its root and adds client manifests for Claude Code, Qoder, Cursor, Codex/ChatGPT, Antigravity and CodeBuddy.
+- Distribution: GitHub source archives do not include submodule contents, so build release packages from a worktree with initialized submodules; the archive keeps the Agent Plugins 1.0 layout at its root and is adapted for Z Code, Kimi Code, TRAE, Qoder, Cursor, Codex/ChatGPT, Antigravity and CodeBuddy. The plugin does not support Claude and ships no Claude Code manifest.
 
 ## Dependencies
 
