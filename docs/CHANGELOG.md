@@ -12,6 +12,10 @@
 
 - 插件打包标准移除 Claude 适配，不再生成 `.claude-plugin/plugin.json`；新增 Z Code（`.zcode-plugin/plugin.json`）、Kimi Code（`.kimi-plugin/plugin.json`）与 TRAE（`.agents/plugins/marketplace.json`，复用 `.codex-plugin/plugin.json` 的 `skills` 声明）的适配。三份 README 的分发说明与 `docs/开发指南.md` 的打包约定同步更新，并写明不对 Claude 适配。
 
+### Fixed
+
+- OrdiNotarum `media` 模块修正：`fetch_media.py` 默认只处理网址指定的单个视频，新增 `--season` 展开合集、新增 `--audio-only` 只下音频并跳过合并与转码；ffmpeg 路径通过 `--ffmpeg-location` 传给 yt-dlp，下载后校验产物媒体流；修正 Windows 下 yt-dlp 按本地代码页输出路径导致的文件识别失败。`tingwu_transcribe.js` 的默认输入同时接受 `*.mp3` 与 `*.m4a`。`extract_docx.py` 的标题样式集合补入「大标题」，听悟导出稿的首行标题不再降为普通段落。
+
 ## [2.5.1] - 2026-12-15
 
 ### Changed
