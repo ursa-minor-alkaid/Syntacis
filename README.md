@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.5.1" src="https://img.shields.io/badge/version-2.5.1-3fb950">
+  <img alt="version 2.6.0" src="https://img.shields.io/badge/version-2.6.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
   <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img alt="License: MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red.svg"></a>
 </p>
@@ -21,7 +21,7 @@ Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思
 
 | Skill | Purpose | Entry point |
 |---|---|---|
-| OrdiNotarum | General note organization: extraction, denoising, standardization, export | `skills/OrdiNotarum/SKILL.md` |
+| OrdiNotarum | General note organization: extraction, denoising, standardization, export, Bilibili and YouTube audio/video download, and Tongyi Tingwu transcription | `skills/OrdiNotarum/SKILL.md` |
 | NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, and fill in abbreviated or under-explained content by web search | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | Course-note atomization and clustering: structure-aware chunking, concurrent core-entity extraction, per-lecture Markdown entity lists, cross-lecture synonym merging, topic clustering, and local self-checks | `skills/MachinaNotarum/SKILL.md` |
@@ -49,11 +49,13 @@ Syntacis/
 ├── .gitmodules
 ├── AGENTS.md                # collaboration constraints
 ├── commands/                # slash commands
+├── scripts/                 # repo-level tools: package.py (build release zip)
+├── .github/workflows/       # GitHub Actions: release.yml (build and publish on push)
 ├── skills/
 │   ├── OrdiNotarum/          # Git submodule
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   ├── scripts/
+│   │   ├── scripts/          # fetch_media.py · tingwu_transcribe.js
 │   │   └── local/            # ignored
 │   ├── NovumVolume/          # tracked directly
 │   │   ├── SKILL.md
@@ -106,7 +108,7 @@ Syntacis/
 - Existing clone: `git submodule update --init --recursive`
 - Client loading: read `plugin.json` at the root, scan direct subdirectories of `skills/`, and treat every directory containing `SKILL.md` as a skill.
 - Updating the submodule: commit and push inside `skills/OrdiNotarum`, then run `git add skills/OrdiNotarum` in this repository and commit the updated gitlink. `skills/TexturaNexus`, `skills/NovumVolume`, `skills/MachinaNotarum` and `skills/RationisVolume` are edited and committed directly in this repository.
-- Distribution: GitHub source archives do not include submodule contents, so build release packages from a worktree with initialized submodules; the archive keeps the Agent Plugins 1.0 layout at its root and is adapted for Z Code, Kimi Code, TRAE, Qoder, Cursor, Codex/ChatGPT, Antigravity and CodeBuddy. The plugin does not support Claude and ships no Claude Code manifest.
+- Distribution: GitHub source archives do not include submodule contents, so build release packages from a worktree with initialized submodules; the archive keeps the Agent Plugins 1.0 layout at its root and is adapted for Z Code, Kimi Code, TRAE, Qoder, Cursor, Codex/ChatGPT, Antigravity and CodeBuddy. The plugin does not support Claude and ships no Claude Code manifest. Pushing a commit that changes `plugin.json` runs `.github/workflows/release.yml`, which builds `syntacis-<version>.zip` and uploads it to the GitHub Release tagged `v<version>` (an existing asset is replaced).
 
 ## Dependencies
 
@@ -115,6 +117,8 @@ Syntacis/
 - `md2pdf.py`: markdown-it-py, Markdown Preview Enhanced extension, Chrome or Edge
 - `md2docx.py`: python-docx, markdown-it-py
 - `mineru_api.py`: standard library only; requires the `MINERU_API_TOKEN` environment variable
+- `fetch_media.py`: yt-dlp, ffmpeg
+- `tingwu_transcribe.js`: Node.js, playwright
 - TexturaNexus: no additional runtime dependencies.
 - NovumVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `depict.toml`).
 - MachinaNotarum: Python 3.11+, `pydantic`, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `atomize.toml` and `cluster.toml`).

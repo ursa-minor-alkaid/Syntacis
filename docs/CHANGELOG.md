@@ -1,14 +1,21 @@
 # Changelog
 
-## [Unreleased]
+## [2.6.0] - 2026-12-25
 
 ### Added
 
 - 新增根目录 `LICENSE`，采用 MIT + NO CLAUDE License（MITNC-1.0），版权归属 `Errui`，文本来源为 `https://github.com/the-shop/mitnc`。该协议为源码可用（source-available）协议，在 MIT 条款基础上排除 Anthropic, PBC 及 `LICENSE` 中定义的排除方。三份 README 增加协议徽章与协议说明。
+- OrdiNotarum 新增媒体模块（`media`，`references/OrdiNotarum-media.md`）：使用 `scripts/fetch_media.py`（yt-dlp 与 ffmpeg）下载 B 站与 YouTube 音视频并转为音频，使用 `scripts/tingwu_transcribe.js`（Node.js 与 playwright）驱动通义听悟网页端完成转写并导出 docx；视频音频输出到 `<project_root>/archives/视频、音频资料下载/{课程名称}/`，docx 输出到 `<project_root>/archives/视频文字提取稿/`，Markdown 输出到 `<project_root>/resources/{课程名称}-视频文字提取稿/`，登录态与状态保存在 `<project_root>/local/tingwu/`。同步更新两张总览 SVG、`plugin.json` 描述与关键词、三份 README 的技能表、目录树与依赖说明、`docs/接口配置.md`。
+- 新增仓库级打包脚本 `scripts/package.py`（原 `local/exports/package.py` 迁入，输出仍为 `local/exports/syntacis-<version>.zip`）与 GitHub Actions 工作流 `.github/workflows/release.yml`：推送改动 `plugin.json` 的提交时自动构建发布包并上传到标签为 `v<version>` 的 GitHub Release，Release 不存在时创建标签与发布，已存在时覆盖资产。三份 README 的目录树与分发说明同步更新。
 
 ### Changed
 
+- 插件版本升至 2.6.0，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
 - 插件打包标准移除 Claude 适配，不再生成 `.claude-plugin/plugin.json`；新增 Z Code（`.zcode-plugin/plugin.json`）、Kimi Code（`.kimi-plugin/plugin.json`）与 TRAE（`.agents/plugins/marketplace.json`，复用 `.codex-plugin/plugin.json` 的 `skills` 声明）的适配。三份 README 的分发说明与 `docs/开发指南.md` 的打包约定同步更新，并写明不对 Claude 适配。
+
+### Fixed
+
+- OrdiNotarum `media` 模块修正：`fetch_media.py` 默认只处理网址指定的单个视频，新增 `--season` 展开合集、新增 `--audio-only` 只下音频并跳过合并与转码；ffmpeg 路径通过 `--ffmpeg-location` 传给 yt-dlp，下载后校验产物媒体流；修正 Windows 下 yt-dlp 按本地代码页输出路径导致的文件识别失败。`tingwu_transcribe.js` 的默认输入同时接受 `*.mp3` 与 `*.m4a`。`extract_docx.py` 的标题样式集合补入「大标题」，听悟导出稿的首行标题不再降为普通段落。
 
 ## [2.5.1] - 2026-12-15
 

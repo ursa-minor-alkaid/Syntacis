@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.5.1" src="https://img.shields.io/badge/version-2.5.1-3fb950">
+  <img alt="version 2.6.0" src="https://img.shields.io/badge/version-2.6.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
   <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img alt="License: MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red.svg"></a>
 </p>
@@ -21,7 +21,7 @@ Intention du projet et notes de maintenance (en chinois) : [项目思想](项目
 
 | Compétence | Rôle | Point d'entrée |
 |---|---|---|
-| OrdiNotarum | Organisation générale des notes : extraction, débruitage, normalisation, export | `skills/OrdiNotarum/SKILL.md` |
+| OrdiNotarum | Organisation générale des notes : extraction, débruitage, normalisation, export, téléchargement audio/vidéo depuis Bilibili et YouTube, transcription avec Tongyi Tingwu | `skills/OrdiNotarum/SKILL.md` |
 | NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, complétion des contenus abrégés par recherche web | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | Structure de projet : vérification de la structure PARA, regroupement par similarité, mise en forme des références d'images, suivi de fichiers | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | Atomisation et regroupement de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, fusion des synonymes entre séances, regroupement thématique, autocontrôles locaux | `skills/MachinaNotarum/SKILL.md` |
@@ -49,11 +49,13 @@ Syntacis/
 ├── .gitmodules
 ├── AGENTS.md                # contraintes de collaboration
 ├── commands/                # commandes slash
+├── scripts/                 # outils du dépôt : package.py (construire l'archive de version)
+├── .github/workflows/       # GitHub Actions : release.yml (construire et publier sur push)
 ├── skills/
 │   ├── OrdiNotarum/          # sous-module Git
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   ├── scripts/
+│   │   ├── scripts/          # fetch_media.py · tingwu_transcribe.js
 │   │   └── local/            # ignoré
 │   ├── NovumVolume/          # suivi directement
 │   │   ├── SKILL.md
@@ -106,7 +108,7 @@ Syntacis/
 - Dépôt déjà cloné : `git submodule update --init --recursive`
 - Chargement par le client : lire `plugin.json` à la racine, parcourir les sous-répertoires directs de `skills/` et traiter tout répertoire contenant `SKILL.md` comme une compétence.
 - Mise à jour du sous-module : valider et pousser dans `skills/OrdiNotarum`, puis exécuter `git add skills/OrdiNotarum` dans ce dépôt et valider le gitlink mis à jour ; `skills/NovumVolume`, `skills/TexturaNexus`, `skills/MachinaNotarum` et `skills/RationisVolume` sont modifiées et validées directement dans ce dépôt.
-- Distribution : les archives source générées par GitHub n'incluent pas le contenu des sous-modules ; les paquets de version doivent être construits depuis une copie de travail dont les sous-modules sont initialisés, et le paquet conserve la disposition Agent Plugins 1.0 à la racine de l'archive avec une adaptation pour Z Code, Kimi Code, TRAE, Qoder, Cursor, Codex/ChatGPT, Antigravity et CodeBuddy. L'extension n'est pas adaptée à Claude et ne fournit aucun manifeste Claude Code.
+- Distribution : les archives source générées par GitHub n'incluent pas le contenu des sous-modules ; les paquets de version doivent être construits depuis une copie de travail dont les sous-modules sont initialisés, et le paquet conserve la disposition Agent Plugins 1.0 à la racine de l'archive avec une adaptation pour Z Code, Kimi Code, TRAE, Qoder, Cursor, Codex/ChatGPT, Antigravity et CodeBuddy. L'extension n'est pas adaptée à Claude et ne fournit aucun manifeste Claude Code. Un push modifiant `plugin.json` déclenche `.github/workflows/release.yml`, qui construit `syntacis-<version>.zip` et le dépose dans la GitHub Release taguée `v<version>` (l'actif existant est remplacé).
 
 ## Dépendances
 
@@ -115,6 +117,8 @@ Syntacis/
 - `md2pdf.py` : markdown-it-py, extension Markdown Preview Enhanced, Chrome ou Edge
 - `md2docx.py` : python-docx, markdown-it-py
 - `mineru_api.py` : bibliothèque standard uniquement ; nécessite la variable d'environnement `MINERU_API_TOKEN`
+- `fetch_media.py` : yt-dlp, ffmpeg
+- `tingwu_transcribe.js` : Node.js, playwright
 - TexturaNexus : aucune dépendance d'exécution supplémentaire.
 - NovumVolume : Python 3.11+, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `depict.toml`).
 - MachinaNotarum : Python 3.11+, `pydantic`, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `atomize.toml` et `cluster.toml`).

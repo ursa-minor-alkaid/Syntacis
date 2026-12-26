@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.5.1" src="https://img.shields.io/badge/version-2.5.1-3fb950">
+  <img alt="version 2.6.0" src="https://img.shields.io/badge/version-2.6.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
   <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img alt="License: MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red.svg"></a>
 </p>
@@ -21,7 +21,7 @@
 
 | 技能 | 用途 | 入口 |
 |---|---|---|
-| OrdiNotarum | 通用笔记整理：提取、去噪、规范化、导出 | `skills/OrdiNotarum/SKILL.md` |
+| OrdiNotarum | 通用笔记整理：提取、去噪、规范化、导出、B 站与 YouTube 音视频下载、通义听悟转写 | `skills/OrdiNotarum/SKILL.md` |
 | NovumVolume | 已有笔记增补：把子笔记合并进母笔记，为图片批量生成描述，联网补充完善略写内容 | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | 项目结构整理：PARA 结构检查、聚类分类、图片引用格式化、文件追踪 | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | 课程笔记原子化与聚类：结构感知切块、并发抽取核心实体、每讲一份 Markdown 实体清单、跨讲同义归并、主题分簇、本地自检 | `skills/MachinaNotarum/SKILL.md` |
@@ -49,11 +49,13 @@ Syntacis/
 ├── .gitmodules
 ├── AGENTS.md                # 协作约束
 ├── commands/                # 斜杠命令
+├── scripts/                 # 仓库级工具：package.py（构建发布包）
+├── .github/workflows/       # GitHub Actions：release.yml（推送后打包并发布到 Release）
 ├── skills/
 │   ├── OrdiNotarum/          # Git 子模块
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   ├── scripts/
+│   │   ├── scripts/          # fetch_media.py · tingwu_transcribe.js
 │   │   └── local/            # 已忽略
 │   ├── NovumVolume/          # 直接跟踪
 │   │   ├── SKILL.md
@@ -106,7 +108,7 @@ Syntacis/
 - 已克隆的父仓库：`git submodule update --init --recursive`
 - 客户端加载：读取根目录的 `plugin.json`，扫描 `skills/` 的直接子目录，把含 `SKILL.md` 的目录视为技能。
 - 更新子模块：在 `skills/OrdiNotarum` 内提交并推送后，回到本仓库执行 `git add skills/OrdiNotarum` 并提交，更新 gitlink；`skills/NovumVolume`、`skills/TexturaNexus`、`skills/MachinaNotarum` 与 `skills/RationisVolume` 直接在本仓库内修改并提交。
-- 分发：GitHub 自动生成的源码归档不含子模块内容，发布包需在已初始化子模块的工作区中打包；归档顶层保留 Agent Plugins 1.0 布局，适配 Z Code、Kimi Code、TRAE、Qoder、Cursor、Codex/ChatGPT、Antigravity 与 CodeBuddy。本插件不对 Claude 适配，也不提供 Claude Code 清单。
+- 分发：GitHub 自动生成的源码归档不含子模块内容，发布包需在已初始化子模块的工作区中打包；归档顶层保留 Agent Plugins 1.0 布局，适配 Z Code、Kimi Code、TRAE、Qoder、Cursor、Codex/ChatGPT、Antigravity 与 CodeBuddy。本插件不对 Claude 适配，也不提供 Claude Code 清单。推送改动 `plugin.json` 的提交会触发 `.github/workflows/release.yml`，构建 `syntacis-<version>.zip` 并上传到标签为 `v<version>` 的 GitHub Release（同名资产会覆盖）。
 
 ## 依赖
 
@@ -115,6 +117,8 @@ Syntacis/
 - `md2pdf.py`：markdown-it-py、Markdown Preview Enhanced 扩展、Chrome 或 Edge
 - `md2docx.py`：python-docx、markdown-it-py
 - `mineru_api.py`：仅标准库；需要环境变量 `MINERU_API_TOKEN`
+- `fetch_media.py`：yt-dlp、ffmpeg
+- `tingwu_transcribe.js`：Node.js、playwright
 - TexturaNexus：无额外运行时依赖。
 - NovumVolume：Python 3.11+、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `depict.toml` 的 `api_key_env` 为准）
 - MachinaNotarum：Python 3.11+、`pydantic`、`openai`；需要密钥环境变量（默认 `OPENAI_API_KEY`，以 `atomize.toml` 与 `cluster.toml` 的 `api_key_env` 为准）
