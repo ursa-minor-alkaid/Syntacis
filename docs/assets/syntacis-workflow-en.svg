@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 942" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Syntacis Note Workflow Overview</title>
-  <desc id="fig-desc">Three-phase view of how the five Syntacis skills, three slash commands and human review cooperate. Phase 1 includes initialization, image formatting and placement, extraction and cleaning, optional written rewrite, standardization, translation and image deletion. Phase 2 includes image content enrichment, merging and pruning, readability improvement and block-order refinement. Phase 3 includes machina with compiled and clusters nested inside its card, logic providing gap, order and narrative review, human logic review receiving input from readability improvement through block-order refinement and from logic, and the dashed Explain slash capsule placed below human logic review; logic references machina outputs only when the user asks. Each node's top-left badge marks its source; dashed capsules are optional small nodes.</desc>
+  <desc id="fig-desc">Three-phase view of how the five Syntacis skills, three slash commands and human review cooperate. Phase 1 includes initialization, image formatting and placement, media download and transcription, extraction and cleaning, optional written rewrite, standardization, translation and image deletion. Phase 2 includes image content enrichment, merging and pruning, readability improvement and block-order refinement. Phase 3 includes machina with compiled and clusters nested inside its card, logic providing gap, order and narrative review, human logic review receiving input from readability improvement through block-order refinement and from logic, and the dashed Explain slash capsule placed below human logic review; logic references machina outputs only when the user asks. Each node's top-left badge marks its source; dashed capsules are optional small nodes.</desc>
   <style>
     svg {
       --paper: #FAF3E3;
@@ -13,6 +13,7 @@
       --butter: #FFE7A3;
 
       --ordi: #C84327;
+      --ordi-soft: #FBE5DF;
       --ordi-ink: #7A2414;
 
       --textura: #0B7C79;
@@ -100,10 +101,12 @@
     .pill-rationis { fill: var(--rationis-soft); stroke: var(--rationis); stroke-width: 1.5; stroke-dasharray: 5 4; }
     .pill-novum { fill: var(--novum-soft); stroke: var(--novum-line); stroke-width: 1.5; stroke-dasharray: 5 4; }
     .pill-slash { fill: var(--slash-soft); stroke: var(--slash); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .pill-ordi { fill: var(--ordi-soft); stroke: var(--ordi); stroke-width: 1.5; stroke-dasharray: 5 4; }
     .pill-text { font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-anchor: middle; }
     .pill-text-rationis { fill: var(--rationis-ink); }
     .pill-text-novum { fill: var(--novum-ink); }
     .pill-text-slash { fill: var(--slash-ink); }
+    .pill-text-ordi { fill: var(--ordi-ink); }
 
     .artifact { fill: var(--machina-soft); stroke: var(--machina); stroke-width: 1.5; }
     .artifact-text {
@@ -148,7 +151,7 @@
     <rect class="panel" x="33" y="116" width="894" height="272" rx="12"/>
     <rect class="phase-tab" x="48" y="130" width="88" height="24" rx="12"/>
     <text class="phase-tab-text" x="92" y="146">PHASE 1</text>
-    <text class="phase-note" x="148" y="146">Preprocessing: folders, images, text pipeline</text>
+    <text class="phase-note" x="148" y="146">Preprocessing: folders, images, media, text pipeline</text>
 
     <g id="node-init">
       <rect class="card edge-textura" x="56" y="174" width="356" height="56" rx="8"/>
@@ -203,11 +206,18 @@
       <text class="node-sub sub-manual" x="597" y="307">manual</text>
     </g>
 
+    <g id="opt-media">
+      <rect class="pill-ordi" x="56" y="336" width="104" height="38" rx="19"/>
+      <rect class="bg-ordi" x="66" y="328" width="44" height="20" rx="10"/>
+      <text class="badge-text" x="88" y="342">ordi</text>
+      <text class="pill-text pill-text-ordi" x="108" y="364">media</text>
+    </g>
+
     <g id="opt-written">
-      <rect class="pill-slash" x="82" y="336" width="104" height="38" rx="19"/>
-      <rect class="bg-slash" x="92" y="328" width="50" height="20" rx="10"/>
-      <text class="badge-text" x="117" y="342">slash</text>
-      <text class="pill-text pill-text-slash" x="134" y="364">written</text>
+      <rect class="pill-slash" x="176" y="336" width="104" height="38" rx="19"/>
+      <rect class="bg-slash" x="186" y="328" width="50" height="20" rx="10"/>
+      <text class="badge-text" x="211" y="342">slash</text>
+      <text class="pill-text pill-text-slash" x="228" y="364">written</text>
     </g>
   </g>
 
