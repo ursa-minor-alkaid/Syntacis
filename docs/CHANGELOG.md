@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.6.1] - 2026-12-26
+
+### Changed
+
+- 插件版本升至 2.6.1，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
+- OrdiNotarum `media` 模块的下载脚本默认改为只下载最佳音频流（跳过视频下载、合并与转码，保留原始音频如 `.m4a`）；新增 `--with-video` 按需下载最低画质视频并抽 MP3，`--audio-only` 保留为兼容别名；同步 `OrdiNotarum-media.md`、`SKILL.md`、README 与 `docs/接口配置.md`。
+- `tingwu_transcribe.js` 在 MP3 帧头估算失败时改用 ffprobe 估算时长，使默认 m4a 路径也能做额度预检与 `--max-hours` 统计。
+
 ## [2.6.0] - 2026-12-25
 
 ### Added

@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-- 版本 2.6.0，五个技能与三个斜杠命令已入库；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 由父仓库直接跟踪
+- 版本 2.6.1，五个技能与三个斜杠命令已入库；OrdiNotarum 为 Git 子模块，NovumVolume、TexturaNexus、MachinaNotarum 与 RationisVolume 由父仓库直接跟踪
 - 课程笔记聚类已落地：MachinaNotarum 阶段 3
 - 版面排版重构（`readable`）已落地
 - 逻辑审读模块（`logic`）已落地：读取单篇笔记，定位逻辑缺口，检查全文与二至四级标题及点内顺序，给出新顺序与新旧编号对应，并生成清晰、易懂、细致的叙事讲解；MachinaNotarum 产物仅在用户指定时参考
