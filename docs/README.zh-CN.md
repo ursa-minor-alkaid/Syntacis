@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.6.1" src="https://img.shields.io/badge/version-2.6.1-3fb950">
+  <img alt="version 2.6.2" src="https://img.shields.io/badge/version-2.6.2-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
   <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img alt="License: MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red.svg"></a>
 </p>
