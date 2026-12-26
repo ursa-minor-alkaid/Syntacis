@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- 文档同步，补齐 2.5.0 之后滞后的概览与说明：`shared/overview/overview.md` 的定位、`OrdiNotarum` 模块列与 Phase 1 登记音视频下载与转写模块（`media`）；`docs/ROADMAP.md` 的当前状态补入 `media`、`scripts/package.py` 与 `.github/workflows/release.yml` 发布链路和 MITNC-1.0 协议；三份 README 的目录树移除已不再入库的 `AGENTS.md`、补入 `LICENSE`、去掉指向本地维护文档的链接，工作流说明补入 `media`；`docs/接口配置.md` 的无需密钥脚本说明补入 `fetch_media.py`。
+- OrdiNotarum 子模块的 `README.md` 把 MinerU 配置教程的指针从已合并的 `docs/mineru-接口配置教程.md` 改为 `docs/接口配置.md`，并更新徽章日期。
+
+### Fixed
+
+- CHANGELOG 中 2.2.0、2.3.0、2.3.1、2.5.0 与 2.5.1 的发布日期与发布提交对齐（分别为 2026-12-17 与 2026-12-18）。
+
 ## [2.6.2] - 2026-12-26
 
 ### Changed
@@ -32,7 +43,7 @@
 
 - OrdiNotarum `media` 模块修正：`fetch_media.py` 默认只处理网址指定的单个视频，新增 `--season` 展开合集、新增 `--audio-only` 只下音频并跳过合并与转码；ffmpeg 路径通过 `--ffmpeg-location` 传给 yt-dlp，下载后校验产物媒体流；修正 Windows 下 yt-dlp 按本地代码页输出路径导致的文件识别失败。`tingwu_transcribe.js` 的默认输入同时接受 `*.mp3` 与 `*.m4a`。`extract_docx.py` 的标题样式集合补入「大标题」，听悟导出稿的首行标题不再降为普通段落。
 
-## [2.5.1] - 2026-12-15
+## [2.5.1] - 2026-12-18
 
 ### Changed
 
@@ -40,7 +51,7 @@
 - RationisVolume 的 `refine` 默认接口改为 DeepSeek：`base_url` 默认 `https://api.deepseek.com/v1`，`api_key_env` 默认 `DEEPSEEK_API_KEY`，文本模型默认 `deepseek-flash`（DeepSeek V4.1 Flash），`temperature` 默认 `1.0`、`max_output_tokens` 默认 `32768`、`timeout` 默认 `240` 秒；脚本内建模板、配置模板、`RationisVolume-refine.md`、`docs/接口配置.md` 与三份 README 的依赖说明同步更新。
 - `refine` 的默认系统提示词改为按主题归拢段落与列表项、核心内容在前、以段落和列表项为整体调序、只在主题切换处补少量过渡，原顺序已清楚时保留原顺序；拼装时统一二至四级标题前空行与相邻二级标题块之间的分隔线，代码块不参与版式调整；脚本、配置模板与参考文档同步更新。
 
-## [2.5.0] - 2026-12-15
+## [2.5.0] - 2026-12-18
 
 ### Added
 
@@ -52,7 +63,7 @@
 - RationisVolume 将 `logic` 重定义为逻辑审读（`references/flat/RationisVolume-logic.md`）：一次只处理一篇笔记，输入只读，只输出逻辑缺口、顺序调整与叙事线三节；缺口逐条写位置、缺什么、一句话解释与为什么缺了；顺序检查覆盖全文、二至四级标题、标题块与点内，按 `readable` 规则给出新顺序与新旧编号对应；叙事线按清晰、易懂、细致的要求展开，禁止报菜名式罗列。删除旧的主线、分支、关系类型、六类断裂、回忆提示、来源范围与节点图；MachinaNotarum 产物改为默认不读取，仅在用户主动提起时参考。
 - 同步更新 `skills/RationisVolume/SKILL.md`、`readable`、`refine`、`MachinaNotarum/SKILL.md`、`shared/fileops/fileops.md`、`shared/overview/overview.md`、`plugin.json`、三份 README、总览 SVG、工作流 SVG 与共享工作流副本、`docs/ROADMAP.md` 与 `docs/决策记录.md`。未新增模块、脚本或共享规范。
 
-## [2.3.1] - 2026-12-15
+## [2.3.1] - 2026-12-18
 
 ### Added
 
@@ -63,7 +74,7 @@
 
 - 插件版本升至 2.3.1，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
 
-## [2.3.0] - 2026-12-15
+## [2.3.0] - 2026-12-18
 
 ### Added
 
@@ -74,7 +85,7 @@
 
 - 插件版本升至 2.3.0，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
 
-## [2.2.0] - 2026-12-15
+## [2.2.0] - 2026-12-17
 
 ### Changed
 

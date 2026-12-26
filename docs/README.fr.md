@@ -13,7 +13,7 @@ Extension de notes et d'organisation de structure de projet, construite autour d
 
 <p align="center"><img src="assets/syntacis-overview-en.svg" alt="Syntacis at a Glance: Skills, Modules and Commands" width="960"></p>
 
-Intention du projet et notes de maintenance (en chinois) : [项目思想](项目思想.md) · [开发指南](开发指南.md) · [接口配置](接口配置.md)
+Intention du projet et notes de maintenance (en chinois) : [项目思想](项目思想.md) · [接口配置](接口配置.md)
 
 ## Composants
 
@@ -39,7 +39,7 @@ Intention du projet et notes de maintenance (en chinois) : [项目思想](项目
 
 <p align="center"><img src="assets/syntacis-workflow-en.svg" alt="Schéma du flux de travail Syntacis en trois phases : compétences, modules, commandes slash et relecture humaine" width="960"></p>
 
-Cinq compétences, trois commandes slash et la relecture humaine coopèrent sur trois phases : la phase 1 prétraite les dossiers, les images et le pipeline de texte ; la phase 2 enrichit le contenu, fusionne et élague, améliore la lisibilité et affine l’ordre à l’intérieur des blocs `###` ; la phase 3 agrège `compiled` et `clusters` dans `machina` et lance une lecture logique autonome par `logic`, qui repère les lacunes, vérifie l'ordre des titres, associe les anciens et nouveaux numéros et narre la note ; `logic` lit la note par défaut et ne consulte les productions de `machina` que si l'utilisateur le demande ; son résultat et celui de la lisibilité alimentent la relecture humaine, après quoi `/NoteExplain` peut expliquer la note relue en langage simple. `written`, `squeeze` et `enrich` sont des nœuds facultatifs en pointillés, à inclure ou à omettre.
+Cinq compétences, trois commandes slash et la relecture humaine coopèrent sur trois phases : la phase 1 prétraite les dossiers, les images, les médias et le pipeline de texte ; la phase 2 enrichit le contenu, fusionne et élague, améliore la lisibilité et affine l’ordre à l’intérieur des blocs `###` ; la phase 3 agrège `compiled` et `clusters` dans `machina` et lance une lecture logique autonome par `logic`, qui repère les lacunes, vérifie l'ordre des titres, associe les anciens et nouveaux numéros et narre la note ; `logic` lit la note par défaut et ne consulte les productions de `machina` que si l'utilisateur le demande ; son résultat et celui de la lisibilité alimentent la relecture humaine, après quoi `/NoteExplain` peut expliquer la note relue en langage simple. `media`, `written`, `squeeze` et `enrich` sont des nœuds facultatifs en pointillés, à inclure ou à omettre.
 
 ## Arborescence
 
@@ -47,7 +47,7 @@ Cinq compétences, trois commandes slash et la relecture humaine coopèrent sur 
 Syntacis/
 ├── plugin.json
 ├── .gitmodules
-├── AGENTS.md                # contraintes de collaboration
+├── LICENSE                  # MIT + NO CLAUDE License (MITNC-1.0)
 ├── commands/                # commandes slash
 ├── scripts/                 # outils du dépôt : package.py (construire l'archive de version)
 ├── .github/workflows/       # GitHub Actions : release.yml (construire et publier sur push)
@@ -96,7 +96,6 @@ Syntacis/
 │   ├── ROADMAP.md
 │   ├── 项目思想.md
 │   ├── 接口配置.md
-│   ├── 开发指南.md
 │   └── assets/              # figures du README
 ├── README.md
 └── .gitignore

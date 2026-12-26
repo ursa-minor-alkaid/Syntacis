@@ -13,7 +13,7 @@
 
 <p align="center"><img src="assets/syntacis-overview.svg" alt="Syntacis 插件总览：技能、模块与命令" width="960"></p>
 
-项目主旨与维护说明：[项目思想](项目思想.md) · [开发指南](开发指南.md) · [接口配置](接口配置.md)
+项目主旨与维护说明：[项目思想](项目思想.md) · [接口配置](接口配置.md)
 
 ## 组件
 
@@ -39,7 +39,7 @@
 
 <p align="center"><img src="assets/syntacis-workflow.svg" alt="Syntacis 三阶段工作流总览：技能模块、斜杠命令与人工节点的协作关系" width="960"></p>
 
-五个技能、三个斜杠命令与人工判断沿三个 phase 协作：Phase 1 完成目录、图片与文本管线预处理；Phase 2 做内容增补、合并剪枝、可读性提升与三级标题块内顺序精修；Phase 3 中，`machina` 汇聚 `compiled` 与 `clusters`，`logic` 默认读取笔记并给出逻辑缺口、顺序调整与叙事讲解，仅在用户指定时参考 `machina` 产物，其结果与可读性提升的结果一起汇入人工梳理逻辑，随后可按需用 `/NoteExplain` 通俗讲解。`written`、`squeeze`、`enrich` 是虚线可选小节点，可放入工作流或省略。
+五个技能、三个斜杠命令与人工判断沿三个 phase 协作：Phase 1 完成目录、图片、音视频与文本管线预处理；Phase 2 做内容增补、合并剪枝、可读性提升与三级标题块内顺序精修；Phase 3 中，`machina` 汇聚 `compiled` 与 `clusters`，`logic` 默认读取笔记并给出逻辑缺口、顺序调整与叙事讲解，仅在用户指定时参考 `machina` 产物，其结果与可读性提升的结果一起汇入人工梳理逻辑，随后可按需用 `/NoteExplain` 通俗讲解。`media`、`written`、`squeeze`、`enrich` 是虚线可选小节点，可放入工作流或省略。
 
 ## 目录
 
@@ -47,7 +47,7 @@
 Syntacis/
 ├── plugin.json
 ├── .gitmodules
-├── AGENTS.md                # 协作约束
+├── LICENSE                  # MIT + NO CLAUDE License（MITNC-1.0）
 ├── commands/                # 斜杠命令
 ├── scripts/                 # 仓库级工具：package.py（构建发布包）
 ├── .github/workflows/       # GitHub Actions：release.yml（推送后打包并发布到 Release）
@@ -96,7 +96,6 @@ Syntacis/
 │   ├── ROADMAP.md
 │   ├── 项目思想.md
 │   ├── 接口配置.md
-│   ├── 开发指南.md
 │   └── assets/              # README 配图
 ├── README.md
 └── .gitignore

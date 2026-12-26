@@ -13,7 +13,7 @@ A note and project-structure plugin organized around the Agent Plugins 1.0 layou
 
 <p align="center"><img src="docs/assets/syntacis-overview-en.svg" alt="Syntacis at a Glance: Skills, Modules and Commands" width="960"></p>
 
-Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思想.md) · [开发指南](docs/开发指南.md) · [接口配置](docs/接口配置.md)
+Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思想.md) · [接口配置](docs/接口配置.md)
 
 ## Components
 
@@ -39,7 +39,7 @@ Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思
 
 <p align="center"><img src="docs/assets/syntacis-workflow-en.svg" alt="Syntacis three-phase workflow overview: skills, modules, slash commands and human review" width="960"></p>
 
-Five skills, three slash commands and human review cooperate across three phases: Phase 1 preprocesses folders, images and the text pipeline; Phase 2 enriches content, merges and prunes, improves readability and refines order inside `###` blocks; Phase 3 builds `compiled` and `clusters` in `machina` and runs a standalone `logic` review that finds gaps, checks heading order, maps old and new numbering, and narrates the note; `logic` reads the note by default and references `machina` outputs only when the user asks, and its result together with the readability result feeds human logic review, after which `/NoteExplain` can explain the reviewed note in plain language. `written`, `squeeze` and `enrich` are optional dashed nodes that can be included or skipped.
+Five skills, three slash commands and human review cooperate across three phases: Phase 1 preprocesses folders, images, media and the text pipeline; Phase 2 enriches content, merges and prunes, improves readability and refines order inside `###` blocks; Phase 3 builds `compiled` and `clusters` in `machina` and runs a standalone `logic` review that finds gaps, checks heading order, maps old and new numbering, and narrates the note; `logic` reads the note by default and references `machina` outputs only when the user asks, and its result together with the readability result feeds human logic review, after which `/NoteExplain` can explain the reviewed note in plain language. `media`, `written`, `squeeze` and `enrich` are optional dashed nodes that can be included or skipped.
 
 ## Layout
 
@@ -47,7 +47,7 @@ Five skills, three slash commands and human review cooperate across three phases
 Syntacis/
 ├── plugin.json
 ├── .gitmodules
-├── AGENTS.md                # collaboration constraints
+├── LICENSE                  # MIT + NO CLAUDE License (MITNC-1.0)
 ├── commands/                # slash commands
 ├── scripts/                 # repo-level tools: package.py (build release zip)
 ├── .github/workflows/       # GitHub Actions: release.yml (build and publish on push)
@@ -96,7 +96,6 @@ Syntacis/
 │   ├── ROADMAP.md
 │   ├── 项目思想.md
 │   ├── 接口配置.md
-│   ├── 开发指南.md
 │   └── assets/               # README figures
 ├── README.md
 └── .gitignore
