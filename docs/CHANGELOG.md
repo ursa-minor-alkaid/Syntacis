@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- 共享分块规范 `shared/fileops/divide&conquer.md` 由逐窗串行调度子智能体改为并行派发与统一汇总：子智能体可用时全部窗口在同一条回复内一次派出，每个窗口一个子智能体，不设每波数量上限，环境限制并发数或一轮容纳不下时按窗口顺序分波；跨窗追踪表、约定表与全局大纲改为派发前一次性备齐并供全部窗口共用，前窗尾部片段由主 agent 从原文摘取后随任务传入；失败的窗口在本波返回后合并成一波重派一次，仍失败才由主 agent 接管；全部返回后先核对回执、归并跨窗差异，再按窗口顺序拼装写回。同步更新 `OrdiNotarum-wash.md`、`OrdiNotarum-standardize.md`（子模块；子智能体改为返回按目标板块分段的片段，不再并发写入目标文件）、`NovumVolume-enrich.md`、`RationisVolume-readable.md`、`OrdiNotarum`、`NovumVolume` 与 `RationisVolume` 的 `SKILL.md` 以及 OrdiNotarum 的 README。
+
 ## [2.6.1] - 2026-12-26
 
 ### Changed
