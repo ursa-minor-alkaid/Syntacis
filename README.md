@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.6.2" src="https://img.shields.io/badge/version-2.6.2-3fb950">
+  <img alt="version 2.7.0" src="https://img.shields.io/badge/version-2.7.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
   <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img alt="License: MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red.svg"></a>
 </p>
@@ -22,7 +22,7 @@ Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思
 | Skill | Purpose | Entry point |
 |---|---|---|
 | OrdiNotarum | General note organization: extraction, denoising, standardization, export, Bilibili and YouTube audio/video download, and Tongyi Tingwu transcription | `skills/OrdiNotarum/SKILL.md` |
-| NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, and fill in abbreviated or under-explained content by web search | `skills/NovumVolume/SKILL.md` |
+| NovumVolume | Existing-note augmentation: merge child notes into established notes, generate image descriptions, automatically search and insert illustrations by content, and fill in abbreviated or under-explained content by web search | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | Project structure: PARA-based structure checks, clustering, image reference formatting, file tracking | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | Course-note atomization and clustering: structure-aware chunking, concurrent core-entity extraction, per-lecture Markdown entity lists, cross-lecture synonym merging, topic clustering, and local self-checks | `skills/MachinaNotarum/SKILL.md` |
 | RationisVolume | Readability and comprehension work: structural rewrite, detail pruning and filler removal for human notes, tiered semantic compression for large AI-generated Markdown, lossless layout restructuring, H3-chunked order refinement that reorders content inside each `###` section with light transitions while keeping the H1/H2 structure, and standalone logic review of one note that finds logical gaps, checks whole-note and H2-H4 heading order, proposes a new order with old/new numbering, and presents the reordered note as a clear, easy-to-follow, detailed narrative | `skills/RationisVolume/SKILL.md` |
@@ -39,7 +39,7 @@ Project rationale and maintenance notes (Chinese): [项目思想](docs/项目思
 
 <p align="center"><img src="docs/assets/syntacis-workflow-en.svg" alt="Syntacis three-phase workflow overview: skills, modules, slash commands and human review" width="960"></p>
 
-Five skills, three slash commands and human review cooperate across three phases: Phase 1 preprocesses folders, images, media and the text pipeline; Phase 2 enriches content, merges and prunes, improves readability and refines order inside `###` blocks; Phase 3 builds `compiled` and `clusters` in `machina` and runs a standalone `logic` review that finds gaps, checks heading order, maps old and new numbering, and narrates the note; `logic` reads the note by default and references `machina` outputs only when the user asks, and its result together with the readability result feeds human logic review, after which `/NoteExplain` can explain the reviewed note in plain language. `media`, `written`, `squeeze` and `enrich` are optional dashed nodes that can be included or skipped.
+Five skills, three slash commands and human review cooperate across three phases: Phase 1 preprocesses folders, images, media and the text pipeline, and after manual image deletion runs the optional `illustrate` node to search and insert illustrations by content (two per point), after which `imgformat` unifies their format; Phase 2 enriches content, merges and prunes, improves readability and refines order inside `###` blocks; Phase 3 builds `compiled` and `clusters` in `machina` and runs a standalone `logic` review that finds gaps, checks heading order, maps old and new numbering, and narrates the note; `logic` reads the note by default and references `machina` outputs only when the user asks, and its result together with the readability result feeds human logic review, after which `/NoteExplain` can explain the reviewed note in plain language. `media`, `written`, `squeeze` and `enrich` are optional dashed nodes that can be included or skipped, and `illustrate` is a standalone optional node.
 
 ## Layout
 
@@ -60,7 +60,7 @@ Syntacis/
 │   ├── NovumVolume/          # tracked directly
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   ├── scripts/
+│   │   ├── scripts/          # depict_images.py · illustrate_images.py
 │   │   └── assets/
 │   ├── TexturaNexus/         # tracked directly
 │   │   ├── SKILL.md
@@ -119,7 +119,7 @@ Syntacis/
 - `fetch_media.py`: yt-dlp, ffmpeg
 - `tingwu_transcribe.js`: Node.js, playwright
 - TexturaNexus: no additional runtime dependencies.
-- NovumVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `depict.toml`).
+- NovumVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `depict.toml`); `illustrate_images.py` uses the standard library only and needs no API key.
 - MachinaNotarum: Python 3.11+, `pydantic`, `openai`; requires an API-key environment variable (default `OPENAI_API_KEY`, per `api_key_env` in `atomize.toml` and `cluster.toml`).
 - RationisVolume: Python 3.11+, `openai`; requires an API-key environment variable (default `DEEPSEEK_API_KEY`, per `api_key_env` in `refine.toml`).
 

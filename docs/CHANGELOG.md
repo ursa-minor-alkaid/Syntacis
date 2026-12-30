@@ -1,11 +1,17 @@
 # Changelog
 
-## [Unreleased]
+## [2.7.0] - 2026-12-30
+
+### Added
+
+- NovumVolume 新增 `illustrate` 模块（`references/NovumVolume-illustrate.md` 与 `SKILL.md`）：按内容自动检索并插入配图，每点两张，经 `imgformat` 统一格式；新增检索脚本 `scripts/illustrate_images.py`，调用 Wikimedia Commons API 与 Openverse API，仅标准库、无需密钥，带硬过滤与下载，产物为 `candidates.json` 与 `images/`；工作流与总览 SVG 新增对应节点。
 
 ### Changed
 
 - 文档同步，补齐 2.5.0 之后滞后的概览与说明：`shared/overview/overview.md` 的定位、`OrdiNotarum` 模块列与 Phase 1 登记音视频下载与转写模块（`media`）；`docs/ROADMAP.md` 的当前状态补入 `media`、`scripts/package.py` 与 `.github/workflows/release.yml` 发布链路和 MITNC-1.0 协议；三份 README 的目录树移除已不再入库的 `AGENTS.md`、补入 `LICENSE`、去掉指向本地维护文档的链接，工作流说明补入 `media`；`docs/接口配置.md` 的无需密钥脚本说明补入 `fetch_media.py`。
 - OrdiNotarum 子模块的 `README.md` 把 MinerU 配置教程的指针从已合并的 `docs/mineru-接口配置教程.md` 改为 `docs/接口配置.md`，并更新徽章日期。
+- `imgformat` 统一格式时保留 `title` 属性（来源记录），其余属性仍剥离；`shared/twophase/twophase.md` 的使用者清单与 `local/scripts/check_release.py` 的登记加入 `illustrate`。
+- 插件版本升至 2.7.0，三份 README 的版本徽章与 `docs/ROADMAP.md` 同步更新。
 
 ### Fixed
 

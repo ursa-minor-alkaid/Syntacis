@@ -1,6 +1,6 @@
 # 内部两阶段流程规范
 
-内部共享规范，非技能，不面向用户单独调用。仅 `RationisVolume` 的 `compress`、`squeeze`、`readable`，`NovumVolume` 的去重 `add`，`TexturaNexus` 的 `structure` 与 `organize` 读取并执行本文件。其他模块不得引用本文件，也不得执行两阶段流程，其流程以自身规则为准。
+内部共享规范，非技能，不面向用户单独调用。仅 `RationisVolume` 的 `compress`、`squeeze`、`readable`，`NovumVolume` 的去重 `add` 与 `illustrate`，`TexturaNexus` 的 `structure` 与 `organize` 读取并执行本文件。其他模块不得引用本文件，也不得执行两阶段流程，其流程以自身规则为准。
 
 ## 强制两阶段
 

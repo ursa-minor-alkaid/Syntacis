@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Agent Plugins 1.0" src="https://img.shields.io/badge/Agent%20Plugins-1.0-2f6feb">
-  <img alt="version 2.6.2" src="https://img.shields.io/badge/version-2.6.2-3fb950">
+  <img alt="version 2.7.0" src="https://img.shields.io/badge/version-2.7.0-3fb950">
   <img alt="5 skills" src="https://img.shields.io/badge/skills-5-8957e5">
   <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img alt="License: MITNC-1.0" src="https://img.shields.io/badge/License-MITNC--1.0-red.svg"></a>
 </p>
@@ -22,7 +22,7 @@ Intention du projet et notes de maintenance (en chinois) : [项目思想](项目
 | Compétence | Rôle | Point d'entrée |
 |---|---|---|
 | OrdiNotarum | Organisation générale des notes : extraction, débruitage, normalisation, export, téléchargement audio/vidéo depuis Bilibili et YouTube, transcription avec Tongyi Tingwu | `skills/OrdiNotarum/SKILL.md` |
-| NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, complétion des contenus abrégés par recherche web | `skills/NovumVolume/SKILL.md` |
+| NovumVolume | Enrichissement de notes existantes : fusion de notes enfants dans une note mère, génération de descriptions d'images, recherche et insertion automatiques d'illustrations selon le contenu, complétion des contenus abrégés par recherche web | `skills/NovumVolume/SKILL.md` |
 | TexturaNexus | Structure de projet : vérification de la structure PARA, regroupement par similarité, mise en forme des références d'images, suivi de fichiers | `skills/TexturaNexus/SKILL.md` |
 | MachinaNotarum | Atomisation et regroupement de notes de cours : découpage sensible à la structure, extraction concurrente d'entités clés, une liste Markdown d'entités par séance, fusion des synonymes entre séances, regroupement thématique, autocontrôles locaux | `skills/MachinaNotarum/SKILL.md` |
 | RationisVolume | Travail axé sur la lisibilité et la compréhension : réécriture structurelle, élagage des détails et suppression des formules creuses pour les notes humaines, compression sémantique par paliers pour les longs Markdown générés par IA, restructuration de mise en page sans perte, affinage de l'ordre par blocs de titre de niveau 3 qui réordonne le contenu dans chaque section `###` avec de légères transitions tout en conservant la structure des titres de niveau 1 et 2, et lecture logique autonome d'une note qui repère les lacunes logiques, vérifie l'ordre de l'ensemble et des titres de niveaux 2 à 4, propose un nouvel ordre avec correspondance des anciens et nouveaux numéros, puis présente la note réordonnée en un récit clair, accessible et détaillé | `skills/RationisVolume/SKILL.md` |
@@ -39,7 +39,7 @@ Intention du projet et notes de maintenance (en chinois) : [项目思想](项目
 
 <p align="center"><img src="assets/syntacis-workflow-en.svg" alt="Schéma du flux de travail Syntacis en trois phases : compétences, modules, commandes slash et relecture humaine" width="960"></p>
 
-Cinq compétences, trois commandes slash et la relecture humaine coopèrent sur trois phases : la phase 1 prétraite les dossiers, les images, les médias et le pipeline de texte ; la phase 2 enrichit le contenu, fusionne et élague, améliore la lisibilité et affine l’ordre à l’intérieur des blocs `###` ; la phase 3 agrège `compiled` et `clusters` dans `machina` et lance une lecture logique autonome par `logic`, qui repère les lacunes, vérifie l'ordre des titres, associe les anciens et nouveaux numéros et narre la note ; `logic` lit la note par défaut et ne consulte les productions de `machina` que si l'utilisateur le demande ; son résultat et celui de la lisibilité alimentent la relecture humaine, après quoi `/NoteExplain` peut expliquer la note relue en langage simple. `media`, `written`, `squeeze` et `enrich` sont des nœuds facultatifs en pointillés, à inclure ou à omettre.
+Cinq compétences, trois commandes slash et la relecture humaine coopèrent sur trois phases : la phase 1 prétraite les dossiers, les images, les médias et le pipeline de texte, puis après la suppression manuelle des images le nœud facultatif `illustrate` recherche et insère des illustrations selon le contenu (deux par point), avant que `imgformat` n'uniformise leur format ; la phase 2 enrichit le contenu, fusionne et élague, améliore la lisibilité et affine l’ordre à l’intérieur des blocs `###` ; la phase 3 agrège `compiled` et `clusters` dans `machina` et lance une lecture logique autonome par `logic`, qui repère les lacunes, vérifie l'ordre des titres, associe les anciens et nouveaux numéros et narre la note ; `logic` lit la note par défaut et ne consulte les productions de `machina` que si l'utilisateur le demande ; son résultat et celui de la lisibilité alimentent la relecture humaine, après quoi `/NoteExplain` peut expliquer la note relue en langage simple. `media`, `written`, `squeeze` et `enrich` sont des nœuds facultatifs en pointillés, à inclure ou à omettre ; `illustrate` est un nœud facultatif indépendant.
 
 ## Arborescence
 
@@ -60,7 +60,7 @@ Syntacis/
 │   ├── NovumVolume/          # suivi directement
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   ├── scripts/
+│   │   ├── scripts/          # depict_images.py · illustrate_images.py
 │   │   └── assets/
 │   ├── TexturaNexus/         # suivi directement
 │   │   ├── SKILL.md
@@ -119,7 +119,7 @@ Syntacis/
 - `fetch_media.py` : yt-dlp, ffmpeg
 - `tingwu_transcribe.js` : Node.js, playwright
 - TexturaNexus : aucune dépendance d'exécution supplémentaire.
-- NovumVolume : Python 3.11+, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `depict.toml`).
+- NovumVolume : Python 3.11+, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `depict.toml`) ; `illustrate_images.py` n'utilise que la bibliothèque standard et ne nécessite aucune clé.
 - MachinaNotarum : Python 3.11+, `pydantic`, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `OPENAI_API_KEY`, définie par `api_key_env` dans `atomize.toml` et `cluster.toml`).
 - RationisVolume : Python 3.11+, `openai` ; nécessite une variable d'environnement pour la clé d'API (par défaut `DEEPSEEK_API_KEY`, définie par `api_key_env` dans `refine.toml`).
 
