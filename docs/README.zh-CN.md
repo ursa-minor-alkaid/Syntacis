@@ -39,7 +39,7 @@
 
 <p align="center"><img src="assets/syntacis-workflow.svg" alt="Syntacis 三阶段工作流总览：技能模块、斜杠命令与人工节点的协作关系" width="960"></p>
 
-五个技能、三个斜杠命令与人工判断沿三个 phase 协作：Phase 1 完成目录、图片、音视频与文本管线预处理，人工删图后可由 `illustrate` 按内容检索并插入配图（每点两张），再经 `imgformat` 统一格式；Phase 2 做内容增补、合并剪枝、可读性提升与三级标题块内顺序精修；Phase 3 中，`machina` 汇聚 `compiled` 与 `clusters`，`logic` 默认读取笔记并给出逻辑缺口、顺序调整与叙事讲解，仅在用户指定时参考 `machina` 产物，其结果与可读性提升的结果一起汇入人工梳理逻辑，随后可按需用 `/NoteExplain` 通俗讲解。`media`、`written`、`squeeze`、`enrich` 是虚线可选小节点，可放入工作流或省略；`illustrate` 是独立可选节点，可按需调用。
+五个技能、三个斜杠命令与人工判断沿三个 phase 协作：Phase 1 完成目录、图片、音视频与文本管线预处理，人工删图后可由 `illustrate` 按内容检索并插入配图（每点两张），再经 `imgformat` 统一格式；Phase 2 做内容增补、合并剪枝、可读性提升与三级标题块内顺序精修；Phase 3 中，`machina` 汇聚 `compiled` 与 `clusters`，`logic` 默认读取笔记并给出逻辑缺口、顺序调整与叙事讲解，仅在用户指定时参考 `machina` 产物，其结果与可读性提升的结果一起汇入人工梳理逻辑，随后可按需用 `/NoteExplain` 通俗讲解。`media`、`written`、`squeeze`、`enrich`、`illustrate` 是虚线可选小节点，可放入工作流或省略。
 
 ## 目录
 

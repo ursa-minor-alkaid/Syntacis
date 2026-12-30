@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 998" role="img" aria-labelledby="fig-title fig-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 942" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Syntacis 笔记工作流总览</title>
-  <desc id="fig-desc">按三个 phase 展示 Syntacis 五个技能、三个斜杠命令与人工判断的协作关系：phase 1 包含初始化、图片格式化、音视频下载与转写、提取清洗、书面化、标准化、翻译与删图；phase 2 包含补充图片内容、合并剪枝、可读性提升与块内顺序精修；phase 3 包含把 compiled 与 clusters 收在卡片内的 machina、给出逻辑缺口、顺序调整与叙事讲解的 logic、承接块内顺序精修与 logic 结果的人工梳理逻辑，以及位于人工梳理逻辑下方的 Explain 斜杠虚线胶囊；machina 产物只在用户指定时供 logic 参考。各节点左上角徽章标注来源，虚线胶囊为可选小节点。</desc>
+  <desc id="fig-desc">按三个 phase 展示 Syntacis 五个技能、三个斜杠命令与人工判断的协作关系：phase 1 包含初始化、图片格式化、音视频下载与转写、提取清洗、书面化、标准化、翻译、删图与自动配图；phase 2 包含补充图片内容、合并剪枝、可读性提升与块内顺序精修；phase 3 包含把 compiled 与 clusters 收在卡片内的 machina、给出逻辑缺口、顺序调整与叙事讲解的 logic、承接块内顺序精修与 logic 结果的人工梳理逻辑，以及位于人工梳理逻辑下方的 Explain 斜杠虚线胶囊；machina 产物只在用户指定时供 logic 参考。各节点左上角徽章标注来源，虚线胶囊为可选小节点。</desc>
   <style>
     svg {
       --paper: #FAF3E3;
@@ -148,7 +148,7 @@
   </g>
 
   <g id="phase-1">
-    <rect class="panel" x="33" y="116" width="894" height="328" rx="12"/>
+    <rect class="panel" x="33" y="116" width="894" height="272" rx="12"/>
     <rect class="phase-tab" x="48" y="130" width="88" height="24" rx="12"/>
     <text class="phase-tab-text" x="92" y="146">PHASE 1</text>
     <text class="phase-note" x="148" y="146">预处理：目录、图片、音视频与文本管线</text>
@@ -207,11 +207,10 @@
     </g>
 
     <g id="node-illustrate">
-      <rect class="card edge-novum" x="526" y="356" width="120" height="64" rx="8"/>
-      <rect class="bg-novum" x="538" y="348" width="50" height="20" rx="10"/>
-      <text class="badge-text fg-ink" x="563" y="362">novum</text>
-      <text class="node-title" x="586" y="387">自动配图</text>
-      <text class="node-sub sub-novum" x="586" y="405">illustrate</text>
+      <rect class="pill-novum" x="530" y="336" width="112" height="38" rx="19"/>
+      <rect class="bg-novum" x="540" y="328" width="50" height="20" rx="10"/>
+      <text class="badge-text fg-ink" x="565" y="342">novum</text>
+      <text class="pill-text pill-text-novum" x="586" y="364">illustrate</text>
     </g>
 
     <g id="opt-media">
@@ -230,105 +229,105 @@
   </g>
 
   <g id="phase-2">
-    <rect class="panel" x="33" y="460" width="894" height="184" rx="12"/>
-    <rect class="phase-tab" x="48" y="474" width="88" height="24" rx="12"/>
-    <text class="phase-tab-text" x="92" y="490">PHASE 2</text>
-    <text class="phase-note" x="148" y="490">内容增补 · 压缩重构 · 块内精修</text>
+    <rect class="panel" x="33" y="404" width="894" height="184" rx="12"/>
+    <rect class="phase-tab" x="48" y="418" width="88" height="24" rx="12"/>
+    <text class="phase-tab-text" x="92" y="434">PHASE 2</text>
+    <text class="phase-note" x="148" y="434">内容增补 · 压缩重构 · 块内精修</text>
 
-    <text class="brief" x="56" y="538">
+    <text class="brief" x="56" y="482">
       <tspan x="56" dy="0">先补全内容，</tspan>
       <tspan x="56" dy="20">再合并剪枝、提升可读性。</tspan>
     </text>
 
     <g id="node-enrich-pill">
-      <rect class="pill-novum" x="720" y="506" width="92" height="38" rx="19"/>
-      <rect class="bg-novum" x="730" y="498" width="50" height="20" rx="10"/>
-      <text class="badge-text fg-ink" x="755" y="512">novum</text>
-      <text class="pill-text pill-text-novum" x="766" y="534">enrich</text>
+      <rect class="pill-novum" x="720" y="450" width="92" height="38" rx="19"/>
+      <rect class="bg-novum" x="730" y="442" width="50" height="20" rx="10"/>
+      <text class="badge-text fg-ink" x="755" y="456">novum</text>
+      <text class="pill-text pill-text-novum" x="766" y="478">enrich</text>
     </g>
 
     <g id="node-squeeze">
-      <rect class="pill-rationis" x="592" y="506" width="112" height="38" rx="19"/>
-      <rect class="bg-rationis" x="602" y="498" width="72" height="20" rx="10"/>
-      <text class="badge-text" x="638" y="512">rationis</text>
-      <text class="pill-text pill-text-rationis" x="648" y="534">squeeze</text>
+      <rect class="pill-rationis" x="592" y="450" width="112" height="38" rx="19"/>
+      <rect class="bg-rationis" x="602" y="442" width="72" height="20" rx="10"/>
+      <text class="badge-text" x="638" y="456">rationis</text>
+      <text class="pill-text pill-text-rationis" x="648" y="478">squeeze</text>
     </g>
 
     <g id="node-supplement">
-      <rect class="card edge-novum" x="748" y="564" width="144" height="64" rx="8"/>
-      <rect class="bg-novum" x="760" y="556" width="50" height="20" rx="10"/>
-      <text class="badge-text fg-ink" x="785" y="570">novum</text>
-      <text class="node-title" x="820" y="595">补充图片内容</text>
-      <text class="node-sub sub-novum" x="820" y="613">enrich</text>
+      <rect class="card edge-novum" x="748" y="508" width="144" height="64" rx="8"/>
+      <rect class="bg-novum" x="760" y="500" width="50" height="20" rx="10"/>
+      <text class="badge-text fg-ink" x="785" y="514">novum</text>
+      <text class="node-title" x="820" y="539">补充图片内容</text>
+      <text class="node-sub sub-novum" x="820" y="557">enrich</text>
     </g>
 
     <g id="node-compress">
-      <rect class="card edge-rationis" x="572" y="564" width="136" height="64" rx="8"/>
-      <rect class="bg-rationis" x="584" y="556" width="72" height="20" rx="10"/>
-      <text class="badge-text" x="620" y="570">rationis</text>
-      <text class="node-title" x="640" y="595">合并、剪枝</text>
-      <text class="node-sub sub-rationis" x="640" y="613">compress</text>
+      <rect class="card edge-rationis" x="572" y="508" width="136" height="64" rx="8"/>
+      <rect class="bg-rationis" x="584" y="500" width="72" height="20" rx="10"/>
+      <text class="badge-text" x="620" y="514">rationis</text>
+      <text class="node-title" x="640" y="539">合并、剪枝</text>
+      <text class="node-sub sub-rationis" x="640" y="557">compress</text>
     </g>
 
     <g id="node-readable">
-      <rect class="card edge-rationis" x="416" y="564" width="116" height="64" rx="8"/>
-      <rect class="bg-rationis" x="428" y="556" width="72" height="20" rx="10"/>
-      <text class="badge-text" x="464" y="570">rationis</text>
-      <text class="node-title" x="474" y="595">可读性提升</text>
-      <text class="node-sub sub-rationis" x="474" y="613">readable</text>
+      <rect class="card edge-rationis" x="416" y="508" width="116" height="64" rx="8"/>
+      <rect class="bg-rationis" x="428" y="500" width="72" height="20" rx="10"/>
+      <text class="badge-text" x="464" y="514">rationis</text>
+      <text class="node-title" x="474" y="539">可读性提升</text>
+      <text class="node-sub sub-rationis" x="474" y="557">readable</text>
     </g>
 
     <g id="node-refine">
-      <rect class="card edge-rationis" x="260" y="564" width="116" height="64" rx="8"/>
-      <rect class="bg-rationis" x="272" y="556" width="72" height="20" rx="10"/>
-      <text class="badge-text" x="308" y="570">rationis</text>
-      <text class="node-title" x="318" y="595">块内顺序精修</text>
-      <text class="node-sub sub-rationis" x="318" y="613">refine</text>
+      <rect class="card edge-rationis" x="260" y="508" width="116" height="64" rx="8"/>
+      <rect class="bg-rationis" x="272" y="500" width="72" height="20" rx="10"/>
+      <text class="badge-text" x="308" y="514">rationis</text>
+      <text class="node-title" x="318" y="539">块内顺序精修</text>
+      <text class="node-sub sub-rationis" x="318" y="557">refine</text>
     </g>
   </g>
 
   <g id="phase-3">
-    <rect class="panel" x="33" y="660" width="894" height="246" rx="12"/>
-    <rect class="phase-tab" x="48" y="674" width="88" height="24" rx="12"/>
-    <text class="phase-tab-text" x="92" y="690">PHASE 3</text>
-    <text class="phase-note" x="172" y="690">聚类 · 逻辑审读 · 人工梳理与讲解</text>
+    <rect class="panel" x="33" y="604" width="894" height="246" rx="12"/>
+    <rect class="phase-tab" x="48" y="618" width="88" height="24" rx="12"/>
+    <text class="phase-tab-text" x="92" y="634">PHASE 3</text>
+    <text class="phase-note" x="172" y="634">聚类 · 逻辑审读 · 人工梳理与讲解</text>
 
     <g id="node-human-logic">
-      <path class="manual" d="M78 744 H218 L228 754 V798 L218 808 H78 L68 798 V754 Z"/>
-      <rect class="bg-manual" x="80" y="736" width="58" height="20" rx="10"/>
-      <text class="badge-text fg-butter" x="109" y="750">manual</text>
-      <text class="node-title" x="148" y="775">自行梳理逻辑</text>
-      <text class="node-sub sub-manual" x="148" y="793">manual</text>
+      <path class="manual" d="M78 688 H218 L228 698 V742 L218 752 H78 L68 742 V698 Z"/>
+      <rect class="bg-manual" x="80" y="680" width="58" height="20" rx="10"/>
+      <text class="badge-text fg-butter" x="109" y="694">manual</text>
+      <text class="node-title" x="148" y="719">自行梳理逻辑</text>
+      <text class="node-sub sub-manual" x="148" y="737">manual</text>
     </g>
 
     <g id="node-explain">
-      <rect class="pill-slash" x="92" y="838" width="112" height="38" rx="19"/>
-      <rect class="bg-slash" x="102" y="830" width="50" height="20" rx="10"/>
-      <text class="badge-text" x="127" y="844">slash</text>
-      <text class="pill-text pill-text-slash" x="148" y="866">explain</text>
+      <rect class="pill-slash" x="92" y="782" width="112" height="38" rx="19"/>
+      <rect class="bg-slash" x="102" y="774" width="50" height="20" rx="10"/>
+      <text class="badge-text" x="127" y="788">slash</text>
+      <text class="pill-text pill-text-slash" x="148" y="810">explain</text>
     </g>
 
     <g id="node-logic">
-      <rect class="card edge-rationis" x="260" y="742" width="184" height="68" rx="8"/>
-      <rect class="bg-rationis" x="272" y="734" width="72" height="20" rx="10"/>
-      <text class="badge-text" x="308" y="748">rationis</text>
-      <text class="node-title" x="352" y="773">LLM 逻辑审读与讲解</text>
-      <text class="node-sub sub-rationis" x="352" y="791">logic</text>
+      <rect class="card edge-rationis" x="260" y="686" width="184" height="68" rx="8"/>
+      <rect class="bg-rationis" x="272" y="678" width="72" height="20" rx="10"/>
+      <text class="badge-text" x="308" y="692">rationis</text>
+      <text class="node-title" x="352" y="717">LLM 逻辑审读与讲解</text>
+      <text class="node-sub sub-rationis" x="352" y="735">logic</text>
     </g>
 
     <g id="node-machina">
-      <rect class="card edge-machina" x="472" y="728" width="336" height="116" rx="8"/>
-      <rect class="bg-machina" x="484" y="720" width="64" height="20" rx="10"/>
-      <text class="badge-text" x="516" y="734">machina</text>
-      <text class="node-title start" x="488" y="758">machina</text>
-      <text class="node-sub sub-machina start" x="556" y="758">产物可按用户指定供 logic 参考。</text>
-      <text class="node-sub sub-machina start" x="488" y="778">chunk · atomize · cluster</text>
-      <rect class="artifact" x="700" y="772" width="94" height="24" rx="12"/>
-      <text class="artifact-text" x="747" y="788">compiled</text>
-      <rect class="artifact" x="700" y="804" width="94" height="24" rx="12"/>
-      <text class="artifact-text" x="747" y="820">clusters</text>
-      <path class="link" d="M674 784 H698"/>
-      <path class="link" d="M674 816 H698"/>
+      <rect class="card edge-machina" x="472" y="672" width="336" height="116" rx="8"/>
+      <rect class="bg-machina" x="484" y="664" width="64" height="20" rx="10"/>
+      <text class="badge-text" x="516" y="678">machina</text>
+      <text class="node-title start" x="488" y="702">machina</text>
+      <text class="node-sub sub-machina start" x="556" y="702">产物可按用户指定供 logic 参考。</text>
+      <text class="node-sub sub-machina start" x="488" y="722">chunk · atomize · cluster</text>
+      <rect class="artifact" x="700" y="716" width="94" height="24" rx="12"/>
+      <text class="artifact-text" x="747" y="732">compiled</text>
+      <rect class="artifact" x="700" y="748" width="94" height="24" rx="12"/>
+      <text class="artifact-text" x="747" y="764">clusters</text>
+      <path class="link" d="M674 728 H698"/>
+      <path class="link" d="M674 760 H698"/>
     </g>
   </g>
 
@@ -337,36 +336,36 @@
     <path class="link" d="M372 288 H406"/>
     <path class="link" d="M504 288 H538"/>
     <path class="link" d="M632 288 H658 Q670 288 670 276 V232 Q670 220 682 220 H736"/>
-    <path class="link" d="M820 230 V562"/>
-    <path class="link" d="M748 596 H710"/>
-    <path class="link" d="M572 596 H534"/>
-    <path class="link" d="M416 596 H378"/>
-    <path class="link" d="M260 596 H160 Q148 596 148 608 V742"/>
-    <path class="link" d="M640 628 V726"/>
-    <path class="link-opt" d="M472 776 H446"/>
-    <path class="link" d="M260 776 H230"/>
+    <path class="link" d="M820 230 V506"/>
+    <path class="link" d="M748 540 H710"/>
+    <path class="link" d="M572 540 H534"/>
+    <path class="link" d="M416 540 H378"/>
+    <path class="link" d="M260 540 H160 Q148 540 148 552 V686"/>
+    <path class="link" d="M640 572 V670"/>
+    <path class="link-opt" d="M472 720 H446"/>
+    <path class="link" d="M260 720 H230"/>
   </g>
 
   <g id="legend">
-    <rect class="panel" x="33" y="925" width="894" height="40" rx="12"/>
-    <text class="legend-label" x="50" y="949">来源</text>
+    <rect class="panel" x="33" y="869" width="894" height="40" rx="12"/>
+    <text class="legend-label" x="50" y="893">来源</text>
 
-    <rect class="bg-ordi" x="86" y="933" width="44" height="24" rx="12"/>
-    <text class="legend-chip-text" x="108" y="949">ordi</text>
-    <rect class="bg-textura" x="138" y="933" width="64" height="24" rx="12"/>
-    <text class="legend-chip-text" x="170" y="949">textura</text>
-    <rect class="bg-novum" x="210" y="933" width="50" height="24" rx="12"/>
-    <text class="legend-chip-text fg-ink" x="235" y="949">novum</text>
-    <rect class="bg-rationis" x="268" y="933" width="72" height="24" rx="12"/>
-    <text class="legend-chip-text" x="304" y="949">rationis</text>
-    <rect class="bg-machina" x="348" y="933" width="64" height="24" rx="12"/>
-    <text class="legend-chip-text" x="380" y="949">machina</text>
-    <rect class="bg-slash" x="420" y="933" width="50" height="24" rx="12"/>
-    <text class="legend-chip-text" x="445" y="949">slash</text>
-    <path class="bg-manual" d="M484 933 H530 L536 939 V951 L530 957 H484 L478 951 V939 Z"/>
-    <text class="legend-chip-text fg-butter" x="507" y="949">manual</text>
+    <rect class="bg-ordi" x="86" y="877" width="44" height="24" rx="12"/>
+    <text class="legend-chip-text" x="108" y="893">ordi</text>
+    <rect class="bg-textura" x="138" y="877" width="64" height="24" rx="12"/>
+    <text class="legend-chip-text" x="170" y="893">textura</text>
+    <rect class="bg-novum" x="210" y="877" width="50" height="24" rx="12"/>
+    <text class="legend-chip-text fg-ink" x="235" y="893">novum</text>
+    <rect class="bg-rationis" x="268" y="877" width="72" height="24" rx="12"/>
+    <text class="legend-chip-text" x="304" y="893">rationis</text>
+    <rect class="bg-machina" x="348" y="877" width="64" height="24" rx="12"/>
+    <text class="legend-chip-text" x="380" y="893">machina</text>
+    <rect class="bg-slash" x="420" y="877" width="50" height="24" rx="12"/>
+    <text class="legend-chip-text" x="445" y="893">slash</text>
+    <path class="bg-manual" d="M484 877 H530 L536 883 V895 L530 901 H484 L478 895 V883 Z"/>
+    <text class="legend-chip-text fg-butter" x="507" y="893">manual</text>
 
-    <rect class="legend-opt" x="560" y="935" width="36" height="20" rx="10"/>
-    <text class="legend-note" x="610" y="949">虚线胶囊为可选小节点，可放入工作流或省略</text>
+    <rect class="legend-opt" x="560" y="879" width="36" height="20" rx="10"/>
+    <text class="legend-note" x="610" y="893">虚线胶囊为可选小节点，可放入工作流或省略</text>
   </g>
 </svg>
